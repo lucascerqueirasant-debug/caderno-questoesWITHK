@@ -2236,6 +2236,379 @@
 }
 .dh-zoom-overlay img { max-width: 96vw; max-height: 92vh; border-radius: 8px; background: #fff; }
 
+
+    /* === ENTENDA O ASSUNTO · ANÁLISE CLÍNICA AUTOMÁTICA === */
+    .ea-panel {
+      margin-top: 16px;
+      margin-bottom: 16px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+    .ea-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .ea-header-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .ea-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ea-pill {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid transparent;
+    }
+    .ea-pill.ai {
+      background: var(--green-soft);
+      color: var(--green);
+    }
+    .ea-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+    .ea-btn-sm {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ea-btn-sm:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+      background: var(--accent-soft);
+    }
+    .ea-tabs {
+      display: flex;
+      gap: 4px;
+      padding: 8px 12px 0;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      overflow-x: auto;
+    }
+    .ea-tab-btn {
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 8px 12px;
+      border: none;
+      border-bottom: 2px solid transparent;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+      border-radius: 8px 8px 0 0;
+      transition: all 0.15s ease;
+    }
+    .ea-tab-btn:hover {
+      color: var(--text);
+      background: var(--surface-muted);
+    }
+    .ea-tab-btn.active {
+      color: var(--accent-text);
+      border-bottom-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ea-body {
+      padding: 16px;
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--text);
+    }
+    .ea-summary-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .ea-card {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+    .ea-card.highlight {
+      background: var(--accent-soft);
+      border-color: rgba(124, 58, 237, 0.25);
+    }
+    .ea-card-label {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .ea-card.highlight .ea-card-label {
+      color: var(--accent-text);
+    }
+    .ea-main-subject {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+      margin: 0;
+    }
+    .ea-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+    .ea-chip {
+      font-size: 12px;
+      font-weight: 500;
+      padding: 3px 9px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ea-section-block {
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+    .ea-section-block h5 {
+      margin: 0 0 8px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .ea-list {
+      margin: 0;
+      padding-left: 18px;
+      color: var(--text);
+    }
+    .ea-list li {
+      margin-bottom: 5px;
+    }
+    .ea-diff-item {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      background: var(--surface);
+    }
+    .ea-diff-item.is-correct {
+      background: var(--green-soft);
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+    .ea-diff-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+      font-weight: 600;
+      font-size: 13px;
+      margin-bottom: 4px;
+    }
+    .ea-diff-letter {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      border-radius: 6px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-right: 6px;
+    }
+    .ea-diff-item.is-correct .ea-diff-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .ea-diff-rationale {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-left: 28px;
+    }
+    .ea-diff-item.is-correct .ea-diff-rationale {
+      color: var(--text);
+    }
+    .ea-diff-tag {
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 6px;
+      background: var(--green);
+      color: #fff;
+      white-space: nowrap;
+    }
+    .ea-tree-group {
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      overflow: hidden;
+      margin-bottom: 10px;
+      background: var(--surface);
+    }
+    .ea-tree-group-head {
+      padding: 8px 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ea-tree-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 8px 12px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+    }
+    .ea-tree-row:last-child { border-bottom: none; }
+    .ea-mastery-btns {
+      display: flex;
+      gap: 5px;
+      flex-shrink: 0;
+    }
+    .ea-m-btn {
+      font-size: 11px;
+      font-weight: 600;
+      padding: 3px 8px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .ea-m-btn.active-review {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(180, 83, 9, 0.4);
+    }
+    .ea-m-btn.active-mastered {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(21, 128, 61, 0.4);
+    }
+    .ea-progress-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ea-progress-bar {
+      flex: 1;
+      height: 7px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      overflow: hidden;
+    }
+    .ea-progress-fill {
+      height: 100%;
+      background: var(--green);
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .ea-collapsed .ea-tabs,
+    .ea-collapsed .ea-body {
+      display: none;
+    }
+    .ea-modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 9999;
+      padding: 16px;
+    }
+    .ea-modal-backdrop.hidden { display: none; }
+    .ea-modal-box {
+      width: 100%;
+      max-width: 480px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.25);
+      color: var(--text);
+    }
+    .ea-modal-box h4 { margin: 0 0 8px; font-size: 16px; }
+    .ea-modal-box p { margin: 0 0 12px; font-size: 13px; color: var(--text-muted); line-height: 1.5; }
+    .ea-modal-input {
+      width: 100%;
+      box-sizing: border-box;
+      padding: 9px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 12px;
+    }
+    .ea-toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--text);
+      color: var(--bg);
+      padding: 9px 14px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+      z-index: 10000;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: all 0.2s ease;
+      pointer-events: none;
+    }
+    .ea-toast.show {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .ea-muted-note {
+      font-size: 12px;
+      color: var(--text-muted);
+      font-style: italic;
+      margin-top: 6px;
+    }
+
   </style>
 </head>
 <body>
@@ -2389,6 +2762,7 @@
               <button type="button" id="btnConfirm" class="primary">Confirmar resposta</button>
               <button type="button" id="btnRetryOne" class="hidden" style="border-color:rgba(185,28,28,0.35); color:var(--red); background:var(--red-soft);">↻ Refazer esta questão</button>
               <button type="button" id="btnReveal">Ver gabarito e comentário (C)</button>
+              <button type="button" id="btnQuickEntenda" class="accent-btn" title="Abrir análise automática de conhecimentos e teoria desta questão">🧠 Entenda o assunto</button>
             </div>
 
             <div class="explanation-box hidden" id="explanationBox">
@@ -2396,6 +2770,31 @@
               <p id="explanationText"></p>
               <p class="ref-text" id="referenceText"></p>
             </div>
+
+            <!-- ENTENDA O ASSUNTO (Análise Automática de Conhecimentos Médicos) -->
+            <div class="ea-panel" id="entendaAssuntoPanel">
+              <div class="ea-header">
+                <div class="ea-header-left">
+                  <span class="ea-title">🧠 Análise Clínica &amp; Entenda o Assunto</span>
+                  <span class="ea-pill" id="eaStatusPill">Análise contextual</span>
+                </div>
+                <div class="ea-header-actions">
+                  <button type="button" class="ea-btn-sm" id="eaBtnReanalyze" title="Executar análise novamente">↻ Reanalisar</button>
+                  <button type="button" class="ea-btn-sm" id="eaBtnConfig" title="Configurar análise aprofundada via API Gemini (opcional)">⚙ IA</button>
+                  <button type="button" class="ea-btn-sm" id="eaBtnToggleCollapse" title="Recolher ou expandir painel">Recolher</button>
+                </div>
+              </div>
+              <div class="ea-tabs" role="tablist" aria-label="Abas de análise do assunto">
+                <button type="button" class="ea-tab-btn active" data-ea-tab="entenda">Entenda o assunto</button>
+                <button type="button" class="ea-tab-btn" data-ea-tab="resumo">Mapa de conhecimentos</button>
+                <button type="button" class="ea-tab-btn" data-ea-tab="diferenciais">Diferenciais das alternativas</button>
+                <button type="button" class="ea-tab-btn" data-ea-tab="arvore">Árvore de tópicos</button>
+              </div>
+              <div class="ea-body" id="eaBody">
+                <p class="ea-muted-note">Abra uma questão para visualizar automaticamente os conhecimentos médicos envolvidos.</p>
+              </div>
+            </div>
+
 
             <div class="notes-box">
               <div class="notes-label">
@@ -10658,6 +11057,820 @@
       btn.addEventListener("click", () => dhSetTab(btn.dataset.dhTab));
     });
 
+
+    /* =========================================================================
+     * MÓDULO: ANÁLISE AUTOMÁTICA DE CONHECIMENTOS & ABA "ENTENDA O ASSUNTO"
+     * ========================================================================= */
+    (function initEntendaAssuntoModule() {
+      const EA_STORAGE_KEY = "cq_entenda_assunto_v1";
+
+      const eaState = {
+        activeTab: "entenda",
+        collapsed: false,
+        apiKey: "",
+        mastery: {}, // key: `${q.id}::${item}` -> "mastered" | "review"
+        cache: {}    // key: q.id -> analysis object
+      };
+
+      function eaLoad() {
+        try {
+          const raw = localStorage.getItem(EA_STORAGE_KEY);
+          if (!raw) return;
+          const saved = JSON.parse(raw);
+          if (saved.activeTab) eaState.activeTab = saved.activeTab;
+          if (typeof saved.collapsed === "boolean") eaState.collapsed = saved.collapsed;
+          if (typeof saved.apiKey === "string") eaState.apiKey = saved.apiKey;
+          if (saved.mastery && typeof saved.mastery === "object") eaState.mastery = saved.mastery;
+          if (saved.cache && typeof saved.cache === "object") eaState.cache = saved.cache;
+        } catch (e) { /* noop */ }
+      }
+
+      function eaSave() {
+        try {
+          // Mantém cache compacto (não explode localStorage)
+          const cacheKeys = Object.keys(eaState.cache);
+          const trimmedCache = {};
+          cacheKeys.slice(-150).forEach(k => { trimmedCache[k] = eaState.cache[k]; });
+          localStorage.setItem(EA_STORAGE_KEY, JSON.stringify({
+            activeTab: eaState.activeTab,
+            collapsed: eaState.collapsed,
+            apiKey: eaState.apiKey,
+            mastery: eaState.mastery,
+            cache: trimmedCache
+          }));
+        } catch (e) { /* noop */ }
+      }
+
+      function eaEsc(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function eaToast(msg) {
+        const el = document.getElementById("eaToast");
+        if (!el) return;
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(eaToast._t);
+        eaToast._t = setTimeout(() => el.classList.remove("show"), 2600);
+      }
+
+      // -----------------------------------------------------------------------
+      // Base de Conhecimento Clínico Contextual (alinhada aos módulos do site)
+      // -----------------------------------------------------------------------
+      const CLINICAL_GRAPH = [
+        {
+          id: "dpoc",
+          keywords: ["dpoc", "doença pulmonar obstrutiva", "enfisema", "bronquite crônica", "vef1", "gold", "exacerbação de dpoc", "tabagis"],
+          specialty: "Pneumologia",
+          primary: "DPOC — Fisiopatologia, Classificação e Manejo",
+          secondary: ["Espirometria (Relação VEF1/CVF)", "Exacerbação Aguda (GOLD)", "Oxigenoterapia Domiciliar", "Insuficiência Respiratória"],
+          concepts: ["Limitação fixa ao fluxo aéreo (VEF1/CVF < 0,70 pós-BD)", "Classificação GOLD ABE (sintomas + exacerbações)", "Hiperinsuflação dinâmica e aprisionamento aéreo", "Indicações de VNI e antibiótico na exacerbação"],
+          pathophysiology: [
+            "Inflamação crônica de pequenas vias aéreas e destruição alveolar (enfisema) levam à perda da retração elástica e ao colapso expiratório precoce.",
+            "Na exacerbação, o aumento da resistência ao fluxo e a taquipneia agravam a hiperinsuflação dinâmica (auto-PEEP), elevando o trabalho respiratório e podendo gerar acidose respiratória hipercápnica.",
+            "A hipoxemia decorre principalmente do desequilíbrio V/Q, justificando oxigenoterapia titulada (alvo SpO2 88–92%) para evitar depressão do drive ventilatório."
+          ],
+          diagnosis: [
+            "Confirmação espirométrica obrigatória: VEF1/CVF < 0,70 pós-broncodilatador.",
+            "Estratificação GOLD ABE: mMRC/CAT (sintomas) + histórico de exacerbações/hospitalizações no último ano.",
+            "Na exacerbação grave: gasometria arterial para avaliar pH, PaCO2 e indicação de VNI."
+          ],
+          treatment: [
+            "Manutenção: LAMA, LABA ou dupla broncodilatação (LABA+LAMA); CI (ICS) adicionado sobretudo se eosinófilos ≥ 300/µL ou exacerbações frequentes.",
+            "Exacerbação: SABA ± SAMA, corticoide sistêmico (prednisona 40 mg/dia por 5 dias), O2 alvo 88–92%, VNI se acidose respiratória (pH ≤ 7,35 e PaCO2 ≥ 45).",
+            "Cessação do tabagismo, vacinação (influenza, pneumocócica, COVID-19) e oxigenoterapia domiciliar quando PaO2 ≤ 55 mmHg."
+          ],
+          differentials: {
+            "asma": "Limitação variável ao fluxo aéreo, resposta significativa ao BD e início geralmente precoce/atópico.",
+            "insuficiência cardíaca": "Congestão pulmonar, ortopneia, BNP elevado e melhora com diuréticos.",
+            "tep": "Dispneia súbita com dor pleurítica e taquicardia; pensar quando não há melhora com terapia de DPOC.",
+            "bronquiectasias": "Tosse produtiva crônica de grande volume e dilatação brônquica na TCAR."
+          }
+        },
+        {
+          id: "asma",
+          keywords: ["asma", "sibilo", "broncoespasmo", "pico de fluxo", "pef", "gina", "crise asmática", "corticoide inalatório"],
+          specialty: "Pneumologia",
+          primary: "Asma — Controle, Escalonamento (GINA) e Crise Aguda",
+          secondary: ["Espirometria com Prova Broncodilatadora", "Escalonamento GINA", "Manejo da Crise Asmática", "Alergia e Atopia"],
+          concepts: ["Hiper-reatividade brônquica e inflamação eosinofílica (Th2)", "Reversibilidade ao BD (↑ VEF1 ≥ 12% e ≥ 200 mL)", "Proibição de SABA isolado no adulto/adolescente (GINA)", "Sinais de gravidade/iminência de fadiga na crise"],
+          pathophysiology: [
+            "A inflamação crônica mediada por mastócitos, eosinófilos e linfócitos Th2 (IL-4, IL-5, IL-13) promove edema de mucosa, hipersecreção de muco e contração do músculo liso brônquico.",
+            "Durante a crise, a obstrução expiratória difusa reduz o VEF1 e gera hiperinsuflação; a hiperventilação inicial causa alcalose respiratória, e a normalização ou subida da PaCO2 alerta para fadiga iminente."
+          ],
+          diagnosis: [
+            "Sintomas variáveis (sibilância, dispneia, tosse noturna/matinal, opressão torácica) + limitação variável ao fluxo aéreo.",
+            "Espirometria com aumento do VEF1 ≥ 12% e ≥ 200 mL pós-BD (em crianças, ≥ 12%).",
+            "Classificação de gravidade da crise: fala em frases/palavras, FR, FC, uso de musculatura acessória, SpO2 e PFE."
+          ],
+          treatment: [
+            "Controle (GINA Via 1 preferencial): corticoide inalatório (CI) + formoterol sob demanda ou de manutenção/resgate conforme etapa.",
+            "Crise aguda: SABA em altas doses + ipratrópio (se moderada/grave) + corticoide sistêmico precoce + O2 (alvo 93–95%).",
+            "Refratária/grave: sulfato de magnésio IV; considerar IOT se exaustão, rebaixamento ou instabilidade hemodinâmica."
+          ],
+          differentials: {
+            "dpoc": "Tabagismo importante e obstrução fixa/pouco reversível pós-broncodilatador.",
+            "anafilaxia": "Início agudo após gatilho com acometimento cutâneo, edema de vias aéreas e/ou hipotensão.",
+            "disfunção de pregas": "Estridor inspiratório predominante e curva inspiratória achatada na espirometria."
+          }
+        },
+        {
+          id: "pneumonia",
+          keywords: ["pneumonia", "pac", "curb-65", "curb65", "streptococcus pneumoniae", "pneumococo", "consolidação", "derrame parapneumônico", "broncopneumonia", "empyema", "empiema"],
+          specialty: "Pneumologia",
+          primary: "Pneumonia Adquirida na Comunidade (PAC) e Complicações",
+          secondary: ["Estratificação de Gravidade (CURB-65)", "Antibioticoterapia Empírica", "Derrame Parapneumônico", "Agentes Atípicos"],
+          concepts: ["Escore CURB-65 (Confusão, Ureia, FR, PA, Idade ≥ 65)", "Cobertura de pneumococo vs. atípicos vs. Pseudomonas", "Critérios de derrame pleural complicado/empiema", "Prevenção vacinal"],
+          pathophysiology: [
+            "Microaspiração ou inalação de patógenos supera os mecanismos de defesa alveolar, desencadeando exsudato neutrofílico e preenchimento dos alvéolos (consolidação).",
+            "A perfusão de unidades pulmonares não ventiladas gera shunt intrapulmonar e hipoxemia; a extensão da inflamação à pleura explica a dor ventilatório-dependente e o derrame parapneumônico."
+          ],
+          diagnosis: [
+            "Clínica compatível (febre, tosse produtiva, dispneia, dor pleurítica, estertores/sopro tubário) + infiltrado novo em exame de imagem.",
+            "CURB-65: 0–1 (ambulatorial), 2 (considerar internação), ≥ 3 (internação/avaliar UTI).",
+            "Toracocentese diagnóstica se derrame pleural ≥ 1 cm na incidência lateral ou ultrassom."
+          ],
+          treatment: [
+            "Ambulatorial sem comorbidades: beta-lactâmico (amoxicilina) ou macrolídeo conforme perfil local.",
+            "Ambulatorial com comorbidades: beta-lactâmico + macrolídeo (ou doxiciclina) ou quinolona respiratória.",
+            "Enfermaria/UTI: ceftriaxona + azitromicina (ou quinolona respiratória); ampliar cobertura se risco para Pseudomonas/MRSA."
+          ],
+          differentials: {
+            "tuberculose": "Evolução subaguda/crônica, emagrecimento, sudorese noturna e cavitação em ápices.",
+            "tep": "Dispneia súbita sem febre alta ou consolidação extensa típica; atenção a TVP.",
+            "neoplasia": "Massa/atelectasia persistente após tratamento adequado e perda ponderal."
+          }
+        },
+        {
+          id: "tep",
+          keywords: ["tep", "tromboembolismo pulmonar", "embolia pulmonar", "wells", "d-dímero", "angiotc", "tvp", "enoxaparina", "anticoagulação"],
+          specialty: "Pneumologia",
+          primary: "Tromboembolismo Pulmonar (TEP)",
+          secondary: ["Escores de Probabilidade (Wells/Genebra)", "D-dímero e Angio-TC", "Anticoagulação", "Instabilidade Hemodinâmica / Trombólise"],
+          concepts: ["Tríade de Virchow", "Valor preditivo negativo do D-dímero em baixa/intermediária probabilidade", "Sobrecarga aguda de VD e choque obstrutivo", "Trombólise sistêmica no TEP maciço"],
+          pathophysiology: [
+            "A migração de trombos (geralmente de veias profundas de MMII) oclui ramos da artéria pulmonar, aumentando subitamente a resistência vascular pulmonar e o espaço morto alveolar.",
+            "A elevação aguda da pós-carga do VD pode causar dilatação, desvio do septo interventricular para a esquerda, queda da pré-carga do VE e choque obstrutivo."
+          ],
+          diagnosis: [
+            "Aplicar escore de Wells antes de pedir exames.",
+            "Probabilidade baixa/intermediária: solicitar D-dímero (se negativo, exclui TEP; se positivo, angio-TC).",
+            "Alta probabilidade: ir direto para angio-TC de tórax (ou eco à beira-leito se instável)."
+          ],
+          treatment: [
+            "Estável: anticoagulação plena (DOACs preferidos, ou HBPM/warfarina conforme perfil renal/gestação).",
+            "Instável (choque/hipotensão persistente): suporte hemodinâmico + trombólise sistêmica (alteplase) se sem contraindicações."
+          ],
+          differentials: {
+            "iam": "Dor opressiva típica com supra/infra de ST e curva de troponina mais expressiva.",
+            "dissecção de aorta": "Dor lancinante súbita com irradiação dorsal e assimetria de pulsos/PA.",
+            "pneumotórax": "Timpanismo e murmúrio vesicular abolido unilateralmente."
+          }
+        },
+        {
+          id: "has_crise",
+          keywords: ["hipertensão", "has ", "crise hipertensiva", "emergência hipertensiva", "urgência hipertensiva", "nitroprussiato", "lesão de órgão-alvo", "losartana", "amlodipina", "anlodipino", "enalapril", "hipertensão secundária", "hiperaldosteronismo", "feocromocitoma", "estenose de artéria renal"],
+          specialty: "Nefrologia / Cardiologia",
+          primary: "Hipertensão Arterial — Diagnóstico, Tratamento e Crise Hipertensiva",
+          secondary: ["HAS Primária vs. Secundária", "Emergência vs. Urgência Hipertensiva", "Lesão de Órgão-Alvo (LOA)", "Farmacologia Anti-hipertensiva"],
+          concepts: ["Diferenciação clínica entre emergência (com LOA) e urgência (sem LOA)", "1ª linha: IECA/BRA, BCC diidropiridínico e tiazídico", "Proscrição da associação IECA + BRA", "Rastreio de HAS secundária (apneia, DRC, renovascular, hiperaldosteronismo, feocromocitoma)"],
+          pathophysiology: [
+            "A elevação crônica da resistência vascular periférica e a desregulação do SRAA promovem remodelamento arterial, hipertrofia ventricular esquerda e lesão endotelial microvascular (rim, retina, cérebro).",
+            "Na emergência hipertensiva, a pressão elevada supera os limites de autorregulação de órgãos-alvo, gerando necrose fibrinoide arteriolar, isquemia e/ou edema agudo."
+          ],
+          diagnosis: [
+            "Confirmação por medidas ambulatoriais repetidas, MAPA ou MRPA.",
+            "Na crise (PA ≥ 180x120 mmHg): investigar ativamente dor torácica, dispneia, déficit neurológico, papiledema e LRA para definir LOA aguda.",
+            "Suspeitar de HAS secundária em início precoce (< 30 anos), HAS resistente, hipocalemia (hiperaldosteronismo) ou sopro abdominal."
+          ],
+          treatment: [
+            "Emergência hipertensiva: droga IV titulável (nitroprussiato, nitroglicerina, labetalol/esmolol) — reduzir PAM em geral até 20–25% na 1ª hora (exceções: dissecção de aorta e AVE).",
+            "Urgência hipertensiva: ajuste de terapia oral e observação; evitar queda abrupta da PA.",
+            "Manutenção crônica: IECA/BRA, BCC ou tiazídico; preferir IECA/BRA em DRC com albuminúria e DM."
+          ],
+          differentials: {
+            "pseudocrise": "Elevação pressórica reativa à dor, ansiedade ou desconforto, sem LOA aguda; tratar a causa base.",
+            "feocromocitoma": "Crises de cefaleia, sudorese e palpitações (tríade clássica) com metanefrinas elevadas.",
+            "hiperaldosteronismo": "HAS resistente + hipocalemia + relação aldosterona/renina elevada."
+          }
+        },
+        {
+          id: "glomerular",
+          keywords: ["nefrótica", "nefrítica", "glomerul", "proteinúria", "hematúria dismórfica", "cilindro hemático", "lesão mínima", "gesf", "iga", "berger", "pós-estreptocócica", "lúpus", "nefrite"],
+          specialty: "Nefrologia",
+          primary: "Doenças Glomerulares — Síndrome Nefrótica vs. Nefrítica",
+          secondary: ["Sedimento Urinário (Dismorfismo/Cilindros)", "Complemento Sérico (C3/C4)", "Biopsia Renal", "Hipoalbuminemia e Edema"],
+          concepts: ["Nefrótica: proteinúria > 3,5 g/24h, hipoalbuminemia, edema, hiperlipidemia", "Nefrítica: hematúria dismórfica, cilindros hemáticos, HAS, edema e oligúria", "Consumo de complemento (GNPE, LES, membranoproliferativa, endocardite)", "Risco tromboembólico na síndrome nefrótica"],
+          pathophysiology: [
+            "Na síndrome nefrótica, a perda de integridade da barreira de filtração glomerular (podócitos/membrana basal) gera proteinúria maciça, queda da pressão oncótica e edema.",
+            "Na síndrome nefrítica, a deposição de imunocomplexos e a inflamação glomerular rompem capilares (hematúria/cilindros hemáticos) e reduzem a TFG com retenção de sódio e água."
+          ],
+          diagnosis: [
+            "EAS/sedimento urinário + relação proteína/creatinina urinária ou proteinúria de 24h.",
+            "Complemento sérico (C3 e C4), sorologias (HIV, Hep B/C), FAN/anti-DNA e ASLO conforme suspeita.",
+            "Biópsia renal na maioria dos adultos com síndrome nefrótica ou nefrítica atípica/rapidamente progressiva."
+          ],
+          treatment: [
+            "Medidas nefroprotetoras e antiproteinúricas: IECA ou BRA, restrição de sódio e diuréticos.",
+            "Imunossupressão direcionada conforme histologia e etiologia (ex.: corticoide na doença de lesões mínimas).",
+            "Atenção a complicações: infecções (peritonite espontânea), trombose venosa renal/TEP e dislipidemia."
+          ],
+          differentials: {
+            "drc": "Evolução crônica com rins diminuídos e perda da diferenciação corticomedular.",
+            "itu": "Piúria e bacteriúria predominantes, sem cilindros hemáticos típicos.",
+            "ic": "Edema com turgência jugular, estertores pulmonares e BNP elevado."
+          }
+        },
+        {
+          id: "itu",
+          keywords: ["infecção do trato urinário", "itu", "cistite", "pielonefrite", "bacteriúria", "escherichia coli", "nitrofurantoína", "fosfomicina", "disúria", "giordano"],
+          specialty: "Nefrologia / Infectologia",
+          primary: "Infecção do Trato Urinário (Cistite, Pielonefrite e Bacteriúria)",
+          secondary: ["Estratificação Complicada vs. Não Complicada", "Urocultura e EAS", "Antibioticoterapia Empírica", "Bacteriúria Assintomática"],
+          concepts: ["Agente mais comum: Escherichia coli", "Cistite: sintomas baixos sem febre/dor lombar", "Pielonefrite: febre, calafrios, sinal de Giordano", "Indicações estritas de tratar bacteriúria assintomática (gestantes e procedimentos urológicos invasivos)"],
+          pathophysiology: [
+            "Ascensão de uropatógenos da flora periuretral (sobretudo E. coli com fímbrias P/tipo 1) pela uretra até a bexiga (cistite) e potencialmente pelve/parênquima renal (pielonefrite).",
+            "Fatores obstrutivos, gestação, diabetes e instrumentação aumentam o risco de complicações e sepse de foco urinário."
+          ],
+          diagnosis: [
+            "Cistite não complicada em mulher jovem: diagnóstico clínico (urocultura dispensável).",
+            "Pielonefrite, gestante, homem ou ITU complicada: solicitar urocultura antes do antibiótico e considerar exame de imagem se refratário ou obstrução."
+          ],
+          treatment: [
+            "Cistite não complicada: nitrofurantoína, fosfomicina (dose única) ou SMX-TMP (conforme resistência local).",
+            "Pielonefrite não complicada: fluoroquinolona ou ceftriaxona; internação e terapia IV se sepse, gestação, vômitos ou obstrução.",
+            "Bacteriúria assintomática: NÃO tratar, exceto em gestantes e antes de procedimento urológico com sangramento mucoso."
+          ],
+          differentials: {
+            "vulvovaginite": "Corrimento vaginal, prurido e disúria externa sem polaciúria importante.",
+            "uretrite": "Secreção uretral e exposição sexual de risco; pensar em gonococo/clamídia.",
+            "nefrolitíase": "Dor lombar em cólica com irradiação inguinal e hematúria."
+          }
+        },
+        {
+          id: "dm2",
+          keywords: ["diabetes", "dm2", "glicemia", "hba1c", "hemoglobina glicada", "metformina", "insulina", "sglt2", "glp-1", "cetoacidose"],
+          specialty: "Endocrinologia",
+          primary: "Diabetes Mellitus Tipo 2 — Diagnóstico e Tratamento",
+          secondary: ["Critérios Diagnósticos (SBD/ADA)", "Terapia Inicial e Proteção Cardiorrenal", "Metas Glicêmicas", "Rastreio de Complicações"],
+          concepts: ["HbA1c ≥ 6,5% ou glicemia de jejum ≥ 126 mg/dL (em 2 ocasiões)", "Metformina como primeira linha na ausência de contraindicação (TFGe < 30)", "Análogos de GLP-1 e iSGLT2 em doença cardiovascular, IC ou DRC", "Rastreio de retinopatia, nefropatia e neuropatia"],
+          pathophysiology: [
+            "Resistência periférica à insulina associada à disfunção progressiva das células beta pancreáticas resulta em hiperglicemia crônica.",
+            "O estresse oxidativo e a glicação avançada de proteínas desencadeiam lesões microvasculares (retina, glomérulo, nervos) e aceleram a aterosclerose."
+          ],
+          diagnosis: [
+            "Confirmar com 2 exames alterados (exceto se sintomas clássicos + glicemia casual ≥ 200 mg/dL).",
+            "Jejum ≥ 126 mg/dL | HbA1c ≥ 6,5% | TOTG 2h ≥ 200 mg/dL."
+          ],
+          treatment: [
+            "Mudança de estilo de vida + Metformina (observar TFGe e risco de deficiência de B12).",
+            "Associar iSGLT2 (se IC ou DRC) e/ou análogo de GLP-1 (se doença aterosclerótica ou necessidade de perda ponderal).",
+            "Insulina se sintomas catabólicos, hiperglicemia acentuada (HbA1c > 10% / glicemia ≥ 300 mg/dL) ou falha de esquema otimizado."
+          ],
+          differentials: {
+            "dm1": "Início geralmente agudo/jovem, magro, tendência à cetoacidose e autoanticorpos positivos.",
+            "glicemia alterada": "Pré-diabetes: jejum 100–125 mg/dL ou HbA1c 5,7–6,4%."
+          }
+        },
+        {
+          id: "ic_cardio",
+          keywords: ["insuficiência cardíaca", "icfer", "icfep", "fração de ejeção", "bnp", "nt-probnp", "ortopneia", "dpn", "turgência jugular", "cardiopatia congênita", "fallot", "cia", "civ"],
+          specialty: "Cardiologia",
+          primary: "Insuficiência Cardíaca e Cardiopatias Estruturais",
+          secondary: ["Perfis Hemodinâmicos (Nohria-Stevenson)", "Fração de Ejeção (ICFEr vs. ICFEP)", "Terapia Modificadora de Mortalidade", "Sinais de Congestão"],
+          concepts: ["Quarteto da ICFEr: IECA/BRA/INRA + Betabloqueador + Espironolactona + iSGLT2", "Perfis A (quente/seco), B (quente/úmido), C (frio/úmido), L (frio/seco)", "Critérios de Framingham e uso de BNP/NT-proBNP", "Shunt E→D (acianóticas) vs. D→E (cianóticas)"],
+          pathophysiology: [
+            "A queda do débito cardíaco ou elevação das pressões de enchimento ativa o SRAA e o sistema nervoso simpático, levando a retenção hidrossalina, vasoconstrição e remodelamento ventricular mal-adaptativo.",
+            "Nas cardiopatias congênitas, o sentido do shunt e a presença de obstrução ao fluxo pulmonar definem o quadro cianótico vs. acianótico."
+          ],
+          diagnosis: [
+            "História (ortopneia, DPN, dispneia aos esforços) + exame físico (B3, estase jugular, estertores, edema).",
+            "BNP/NT-proBNP para apoiar/excluir IC aguda e ecocardiograma para definir fração de ejeção e etiologia."
+          ],
+          treatment: [
+            "Congestão aguda (perfil B): diurético de alça IV (furosemida) e vasodilatador se PA permitir.",
+            "ICFEr crônica: iniciar/otimizar os 4 pilares (ARNI/IECA/BRA, betabloqueador específico, antagonista mineralocorticoide e iSGLT2)."
+          ],
+          differentials: {
+            "dpoc": "Predomínio de sibilância expiratória, história de tabagismo e BNP normal/baixo.",
+            "pneumonia": "Febre, leucocitose e infiltrado focal mais evidente que congestão bilateral."
+          }
+        }
+      ];
+
+      function buildTopicTree(primary, secondary, concepts, patho, diag, treat) {
+        const tree = [];
+        if (primary) tree.push({ group: "Assunto Principal", items: [primary] });
+        if (secondary && secondary.length) tree.push({ group: "Assuntos Secundários", items: secondary });
+        if (concepts && concepts.length) tree.push({ group: "Conceitos Médicos-Chave", items: concepts });
+        const clinicalItems = [...(diag || []).slice(0, 2), ...(treat || []).slice(0, 2)];
+        if (clinicalItems.length) tree.push({ group: "Diagnóstico & Conduta", items: clinicalItems });
+        if (patho && patho.length) tree.push({ group: "Mecanismos Fisiopatológicos", items: [patho[0].slice(0, 120) + (patho[0].length > 120 ? "…" : "")] });
+        return tree;
+      }
+
+      function normalizeText(s) {
+        return String(s || "")
+          .replace(/<[^>]+>/g, " ")
+          .replace(/\s+/g, " ")
+          .toLowerCase();
+      }
+
+      function getQuestionLetters(q) {
+        return ["A", "B", "C", "D", "E", "F"].slice(0, (q.options || []).length);
+      }
+
+      function runLocalAnalysis(q) {
+        const stemText = String(q.stem || "").replace(/<[^>]+>/g, " ");
+        const optsText = (q.options || []).join(" ");
+        const combined = normalizeText(`${q.module || ""} ${q.topic || ""} ${q.subtopic || ""} ${stemText} ${optsText} ${q.explanation || ""}`);
+
+        // Seleciona nó com maior pontuação de aderência contextual
+        let bestNode = null;
+        let bestScore = 0;
+        for (const node of CLINICAL_GRAPH) {
+          let score = 0;
+          for (const kw of node.keywords) {
+            if (combined.includes(kw)) score += (kw.length > 5 ? 2 : 1);
+          }
+          if (score > bestScore) {
+            bestScore = score;
+            bestNode = node;
+          }
+        }
+
+        const letters = getQuestionLetters(q);
+        const isDiag = /(diagnóstico|exame|achado|mais provável|indica)/i.test(stemText);
+        const isTreat = /(tratamento|conduta|terapêutic|fármaco|antibiótico|droga|manejo|prescrev)/i.test(stemText);
+        const focusLabel = isDiag && isTreat
+          ? "Diagnóstico e Conduta Terapêutica"
+          : isTreat
+            ? "Conduta Terapêutica / Manejo"
+            : isDiag
+              ? "Diagnóstico e Propedêutica"
+              : "Raciocínio Clínico e Fisiopatologia";
+
+        // Diferenciais aproveitando optionNotes nativas do site (ex.: Dispneia) quando existirem
+        const diffs = (q.options || []).map((optText, idx) => {
+          const letter = letters[idx] || String(idx + 1);
+          const isAnswer = idx === q.correct;
+          const nativeNote = q.optionNotes && q.optionNotes[letter];
+          let rationale = "";
+          if (nativeNote && nativeNote.rationale) {
+            rationale = nativeNote.rationale;
+          } else if (bestNode && bestNode.differentials) {
+            const optLow = normalizeText(optText);
+            for (const [k, info] of Object.entries(bestNode.differentials)) {
+              if (optLow.includes(k)) {
+                rationale = info;
+                break;
+              }
+            }
+          }
+          if (!rationale) {
+            rationale = isAnswer
+              ? "Alternativa alinhada ao quadro clínico central e às diretrizes aplicáveis ao tema."
+              : "Hipótese/conduta alternativa a contrastar com os dados objetivos do enunciado.";
+          }
+          return { letter, text: optText, isAnswer, rationale };
+        });
+
+        if (bestNode && bestScore >= 2) {
+          const primary = q.subtopic && q.subtopic.trim() && q.subtopic !== q.topic
+            ? `${bestNode.primary} · ${q.subtopic}`
+            : bestNode.primary;
+          const secondary = Array.from(new Set([
+            q.topic || bestNode.specialty,
+            focusLabel,
+            ...bestNode.secondary
+          ])).filter(Boolean).slice(0, 5);
+
+          return {
+            source: "local",
+            specialty: bestNode.specialty,
+            focus: focusLabel,
+            primary,
+            secondary,
+            concepts: bestNode.concepts,
+            pathophysiology: bestNode.pathophysiology,
+            diagnosis: bestNode.diagnosis,
+            treatment: bestNode.treatment,
+            differentials: diffs,
+            topicTree: buildTopicTree(primary, secondary, bestNode.concepts, bestNode.pathophysiology, bestNode.diagnosis, bestNode.treatment)
+          };
+        }
+
+        // Fallback contextual inteligente para qualquer questão dos outros módulos (SUS, Pediatria, Distúrbios Sensoriais, etc.)
+        const primary = (q.subtopic && q.subtopic.trim())
+          ? `${q.topic || "Tema"} — ${q.subtopic}`
+          : (q.topic || q.module || "Conhecimento Clínico");
+
+        const secondary = Array.from(new Set([
+          q.module || "",
+          focusLabel,
+          q.source || "Análise de Enunciado"
+        ])).filter(Boolean);
+
+        const concepts = [
+          `Núcleo avaliado: ${primary}`,
+          `Foco da pergunta: ${focusLabel}`,
+          "Integração entre dados do enunciado e critérios objetivos nas alternativas"
+        ];
+
+        const patho = [
+          `Compreender o mecanismo central de "${primary}" permite diferenciar os achados típicos dos distratores presentes nas alternativas.`,
+          q.explanation
+            ? `Síntese do comentário: ${String(q.explanation).replace(/\s+/g, " ").slice(0, 240)}${String(q.explanation).length > 240 ? "…" : ""}`
+            : "Relacione os sinais, sintomas, fatores de risco e exames citados no enunciado para mapear a cascata fisiopatológica envolvida."
+        ];
+
+        const diag = [
+          `Identificar os achados-chave e critérios diagnósticos específicos de ${primary}.`,
+          "Descartar hipóteses concorrentes comparando história, gravidade e exames complementares."
+        ];
+
+        const treat = [
+          `Revisar a conduta de 1ª linha e as contraindicações principais em ${primary}.`,
+          q.reference ? `Base de referência: ${q.reference}.` : "Conferir diretriz vigente do tema."
+        ];
+
+        return {
+          source: "local",
+          specialty: q.module || "Clínica Geral",
+          focus: focusLabel,
+          primary,
+          secondary,
+          concepts,
+          pathophysiology: patho,
+          diagnosis: diag,
+          treatment: treat,
+          differentials: diffs,
+          topicTree: buildTopicTree(primary, secondary, concepts, patho, diag, treat)
+        };
+      }
+
+      async function analyzeWithGemini(q) {
+        if (!eaState.apiKey) return null;
+        try {
+          const cleanStem = String(q.stem || "").replace(/<[^>]+>/g, " ");
+          const letters = getQuestionLetters(q);
+          const altsText = (q.options || []).map((o, i) => `${letters[i]}) ${o}`).join("\n");
+          const prompt = `Você é um preceptor médico especialista em provas de residência e ENAMED.
+Analise o contexto clínico da questão abaixo (não apenas palavras-chave) e retorne APENAS um JSON válido com as seguintes chaves em português:
+{
+  "specialty": "especialidade médica",
+  "primary": "assunto principal específico",
+  "secondary": ["assunto secundário 1", "assunto secundário 2", "assunto secundário 3"],
+  "concepts": ["conceito médico 1", "conceito médico 2", "conceito médico 3"],
+  "pathophysiology": ["parágrafo curto de mecanismo fisiopatológico 1", "parágrafo 2"],
+  "diagnosis": ["ponto diagnóstico 1", "ponto diagnóstico 2"],
+  "treatment": ["ponto de conduta/tratamento 1", "ponto 2"],
+  "differentials": [{"letter": "A", "rationale": "explicação clínica concisa"}, ...]
+}
+
+Questão (${q.topic || ""} / ${q.subtopic || ""}):
+${cleanStem}
+
+Alternativas:
+${altsText}
+
+Gabarito: ${letters[q.correct] || "aberto"}`;
+
+          const url = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${encodeURIComponent(eaState.apiKey)}`;
+          const resp = await fetch(url, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              contents: [{ parts: [{ text: prompt }] }],
+              generationConfig: { responseMimeType: "application/json", temperature: 0.25 }
+            })
+          });
+          if (!resp.ok) throw new Error("HTTP " + resp.status);
+          const data = await resp.json();
+          const raw = data?.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (!raw) throw new Error("Resposta vazia");
+          const parsed = JSON.parse(raw);
+
+          const diffs = (q.options || []).map((optText, idx) => {
+            const letter = letters[idx] || String(idx + 1);
+            const found = (parsed.differentials || []).find(d => String(d.letter || "").toUpperCase() === letter);
+            return {
+              letter,
+              text: optText,
+              isAnswer: idx === q.correct,
+              rationale: found?.rationale || "Análise não retornada para esta alternativa."
+            };
+          });
+
+          return {
+            source: "ai",
+            specialty: parsed.specialty || q.topic || "Medicina",
+            focus: "Análise Clínica Contextual (IA)",
+            primary: parsed.primary || q.topic || "Tema principal",
+            secondary: Array.isArray(parsed.secondary) ? parsed.secondary : [],
+            concepts: Array.isArray(parsed.concepts) ? parsed.concepts : [],
+            pathophysiology: Array.isArray(parsed.pathophysiology) ? parsed.pathophysiology : [],
+            diagnosis: Array.isArray(parsed.diagnosis) ? parsed.diagnosis : [],
+            treatment: Array.isArray(parsed.treatment) ? parsed.treatment : [],
+            differentials: diffs,
+            topicTree: buildTopicTree(parsed.primary, parsed.secondary, parsed.concepts, parsed.pathophysiology, parsed.diagnosis, parsed.treatment)
+          };
+        } catch (err) {
+          eaToast("Falha na IA opcional; usando análise local.");
+          return null;
+        }
+      }
+
+      function getCurrentQ() {
+        try {
+          if (typeof queue === "undefined" || !queue.length) return null;
+          return queue[currentIndex] || null;
+        } catch (e) {
+          return null;
+        }
+      }
+
+      function isAnswerRevealed(q) {
+        if (!q) return false;
+        try {
+          const ans = appState?.answers?.[q.id];
+          const confirmed = studyMode === "study" ? !!ans?.confirmed : !!examFinished;
+          const expBox = document.getElementById("explanationBox");
+          const boxVisible = expBox && !expBox.classList.contains("hidden");
+          return confirmed || boxVisible;
+        } catch (e) {
+          return false;
+        }
+      }
+
+      function renderPanel(forceAi = false) {
+        const panel = document.getElementById("entendaAssuntoPanel");
+        const body = document.getElementById("eaBody");
+        const pill = document.getElementById("eaStatusPill");
+        if (!panel || !body || !pill) return;
+
+        panel.classList.toggle("ea-collapsed", eaState.collapsed);
+        const toggleBtn = document.getElementById("eaBtnToggleCollapse");
+        if (toggleBtn) toggleBtn.textContent = eaState.collapsed ? "Expandir" : "Recolher";
+
+        document.querySelectorAll(".ea-tab-btn").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.eaTab === eaState.activeTab);
+        });
+
+        const q = getCurrentQ();
+        if (!q) {
+          body.innerHTML = `<p class="ea-muted-note">Nenhuma questão selecionada.</p>`;
+          pill.textContent = "Aguardando";
+          pill.classList.remove("ai");
+          return;
+        }
+
+        let analysis = eaState.cache[q.id];
+        if (!analysis) {
+          analysis = runLocalAnalysis(q);
+          eaState.cache[q.id] = analysis;
+        }
+
+        if (forceAi && eaState.apiKey) {
+          pill.textContent = "Analisando com IA…";
+          pill.classList.add("ai");
+          analyzeWithGemini(q).then(aiRes => {
+            if (aiRes) {
+              eaState.cache[q.id] = aiRes;
+              eaSave();
+              eaToast("Análise contextual aprofundada atualizada!");
+              renderPanel(false);
+            } else {
+              pill.textContent = "Análise local";
+              pill.classList.remove("ai");
+            }
+          });
+        }
+
+        pill.textContent = analysis.source === "ai"
+          ? `IA · ${analysis.specialty}`
+          : `Análise local · ${analysis.specialty}`;
+        pill.classList.toggle("ai", analysis.source === "ai");
+
+        const revealed = isAnswerRevealed(q);
+
+        if (eaState.activeTab === "entenda") {
+          body.innerHTML = `
+            <div class="ea-card highlight" style="margin-bottom:12px;">
+              <span class="ea-card-label">Assunto Principal · ${eaEsc(analysis.focus)}</span>
+              <p class="ea-main-subject">${eaEsc(analysis.primary)}</p>
+            </div>
+            <div class="ea-section-block">
+              <h5>⚙ Mecanismos Fisiopatológicos</h5>
+              <ul class="ea-list">${(analysis.pathophysiology || []).map(p => `<li>${eaEsc(p)}</li>`).join("")}</ul>
+            </div>
+            <div class="ea-summary-grid" style="margin-bottom:0;">
+              <div class="ea-section-block" style="margin-bottom:0;">
+                <h5>🩺 Diagnóstico e Propedêutica</h5>
+                <ul class="ea-list">${(analysis.diagnosis || []).map(d => `<li>${eaEsc(d)}</li>`).join("")}</ul>
+              </div>
+              <div class="ea-section-block" style="margin-bottom:0;">
+                <h5>💊 Conduta e Tratamento</h5>
+                <ul class="ea-list">${(analysis.treatment || []).map(t => `<li>${eaEsc(t)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          `;
+        } else if (eaState.activeTab === "resumo") {
+          body.innerHTML = `
+            <div class="ea-card highlight" style="margin-bottom:12px;">
+              <span class="ea-card-label">Assunto Principal</span>
+              <p class="ea-main-subject">${eaEsc(analysis.primary)}</p>
+            </div>
+            <div class="ea-summary-grid" style="margin-bottom:0;">
+              <div class="ea-card">
+                <span class="ea-card-label">Assuntos Secundários</span>
+                <div class="ea-chips">${(analysis.secondary || []).map(s => `<span class="ea-chip">${eaEsc(s)}</span>`).join("")}</div>
+              </div>
+              <div class="ea-card">
+                <span class="ea-card-label">Conceitos Médicos Envolvidos</span>
+                <ul class="ea-list" style="margin-top:4px;">${(analysis.concepts || []).map(c => `<li>${eaEsc(c)}</li>`).join("")}</ul>
+              </div>
+            </div>
+          `;
+        } else if (eaState.activeTab === "diferenciais") {
+          body.innerHTML = `
+            <p class="ea-muted-note" style="margin-top:0;margin-bottom:10px;">
+              ${revealed
+                ? "Gabarito revelado: compare por que a alternativa correta se destaca em relação aos diagnósticos/condutas diferenciais."
+                : "Modo sem spoiler: o destaque da alternativa correta aparece após confirmar ou revelar o gabarito."}
+            </p>
+            ${(analysis.differentials || []).map(d => {
+              const markCorrect = revealed && d.isAnswer;
+              return `
+                <div class="ea-diff-item ${markCorrect ? "is-correct" : ""}">
+                  <div class="ea-diff-head">
+                    <div style="display:flex;align-items:flex-start;">
+                      <span class="ea-diff-letter">${eaEsc(d.letter)}</span>
+                      <span>${eaEsc(d.text)}</span>
+                    </div>
+                    ${markCorrect ? `<span class="ea-diff-tag">Gabarito</span>` : ""}
+                  </div>
+                  <div class="ea-diff-rationale">${revealed ? eaEsc(d.rationale) : "Confirme ou revele o gabarito para ver a justificativa comparativa desta alternativa."}</div>
+                </div>
+              `;
+            }).join("")}
+          `;
+        } else if (eaState.activeTab === "arvore") {
+          const tree = analysis.topicTree || [];
+          const allItems = tree.flatMap(g => g.items);
+          const masteredCount = allItems.filter(it => eaState.mastery[`${q.id}::${it}`] === "mastered").length;
+          const pct = allItems.length ? Math.round((masteredCount / allItems.length) * 100) : 0;
+
+          body.innerHTML = `
+            <div class="ea-progress-wrap">
+              <strong>Domínio desta questão:</strong>
+              <div class="ea-progress-bar"><div class="ea-progress-fill" style="width:${pct}%"></div></div>
+              <span><strong>${masteredCount}/${allItems.length}</strong> (${pct}%)</span>
+            </div>
+            ${tree.map(g => `
+              <div class="ea-tree-group">
+                <div class="ea-tree-group-head">${eaEsc(g.group)}</div>
+                ${g.items.map(item => {
+                  const key = `${q.id}::${item}`;
+                  const status = eaState.mastery[key] || "none";
+                  return `
+                    <div class="ea-tree-row">
+                      <span>${eaEsc(item)}</span>
+                      <div class="ea-mastery-btns">
+                        <button type="button" class="ea-m-btn ${status === "review" ? "active-review" : ""}" data-ea-mkey="${eaEsc(key)}" data-ea-mval="review">Revisar</button>
+                        <button type="button" class="ea-m-btn ${status === "mastered" ? "active-mastered" : ""}" data-ea-mkey="${eaEsc(key)}" data-ea-mval="mastered">Dominado</button>
+                      </div>
+                    </div>
+                  `;
+                }).join("")}
+              </div>
+            `).join("")}
+          `;
+
+          body.querySelectorAll("[data-ea-mkey]").forEach(btn => {
+            btn.addEventListener("click", () => {
+              const k = btn.dataset.eaMkey;
+              const v = btn.dataset.eaMval;
+              eaState.mastery[k] = eaState.mastery[k] === v ? "none" : v;
+              eaSave();
+              renderPanel(false);
+            });
+          });
+        }
+      }
+
+      // Wire UI events
+      eaLoad();
+
+      document.querySelectorAll(".ea-tab-btn").forEach(btn => {
+        btn.addEventListener("click", () => {
+          eaState.activeTab = btn.dataset.eaTab;
+          eaState.collapsed = false;
+          eaSave();
+          renderPanel(false);
+        });
+      });
+
+      document.getElementById("eaBtnToggleCollapse")?.addEventListener("click", () => {
+        eaState.collapsed = !eaState.collapsed;
+        eaSave();
+        renderPanel(false);
+      });
+
+      document.getElementById("eaBtnReanalyze")?.addEventListener("click", () => {
+        const q = getCurrentQ();
+        if (!q) return;
+        delete eaState.cache[q.id];
+        if (eaState.apiKey) {
+          renderPanel(true);
+        } else {
+          renderPanel(false);
+          eaToast("Análise contextual local atualizada!");
+        }
+      });
+
+      document.getElementById("btnQuickEntenda")?.addEventListener("click", () => {
+        eaState.activeTab = "entenda";
+        eaState.collapsed = false;
+        eaSave();
+        renderPanel(false);
+        document.getElementById("entendaAssuntoPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+      });
+
+      // Modal de configuração opcional
+      const modal = document.getElementById("eaConfigModal");
+      const keyInput = document.getElementById("eaApiKeyInput");
+      document.getElementById("eaBtnConfig")?.addEventListener("click", () => {
+        if (keyInput) keyInput.value = eaState.apiKey || "";
+        modal?.classList.remove("hidden");
+      });
+      document.getElementById("eaBtnCloseModal")?.addEventListener("click", () => {
+        modal?.classList.add("hidden");
+      });
+      document.getElementById("eaBtnClearKey")?.addEventListener("click", () => {
+        eaState.apiKey = "";
+        if (keyInput) keyInput.value = "";
+        eaSave();
+        modal?.classList.add("hidden");
+        eaToast("Chave removida. Análise local ativa.");
+        renderPanel(false);
+      });
+      document.getElementById("eaBtnSaveConfig")?.addEventListener("click", () => {
+        eaState.apiKey = (keyInput?.value || "").trim();
+        eaSave();
+        modal?.classList.add("hidden");
+        if (eaState.apiKey) {
+          eaToast("Chave salva! Clique em Reanalisar para usar a IA.");
+        } else {
+          eaToast("Modo local ativo.");
+        }
+        renderPanel(false);
+      });
+      modal?.addEventListener("click", e => {
+        if (e.target === modal) modal.classList.add("hidden");
+      });
+
+      // Hook não-invasivo em renderSidebar (chamado sempre que renderWorkspace atualiza a questão)
+      if (typeof renderSidebar === "function") {
+        const _origRenderSidebar = renderSidebar;
+        renderSidebar = function() {
+          const res = _origRenderSidebar.apply(this, arguments);
+          renderPanel(false);
+          return res;
+        };
+      }
+
+      // Hook no botão "Ver gabarito e comentário" para atualizar destaque nos Diferenciais
+      document.getElementById("btnReveal")?.addEventListener("click", () => {
+        setTimeout(() => renderPanel(false), 30);
+      });
+
+      // Render inicial
+      setTimeout(() => renderPanel(false), 50);
+    })();
+
   </script>
+
+  <!-- Modal: Configuração opcional de IA (Entenda o Assunto) -->
+  <div id="eaConfigModal" class="ea-modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Configurar análise de conhecimentos">
+    <div class="ea-modal-box">
+      <h4>Configurar Análise Clínica (Opcional)</h4>
+      <p>O sistema já analisa automaticamente cada questão offline usando o motor clínico local. Se quiser enriquecer as explicações com análise dinâmica via <strong>Gemini API</strong>, informe sua chave abaixo (salva apenas no seu navegador).</p>
+      <label class="form-label" style="display:block;font-size:12px;font-weight:600;margin-bottom:4px;" for="eaApiKeyInput">Chave Gemini API (opcional)</label>
+      <input type="password" id="eaApiKeyInput" class="ea-modal-input" placeholder="AIza..." autocomplete="off" />
+      <div style="display:flex;justify-content:flex-end;gap:8px;">
+        <button type="button" class="ea-btn-sm" id="eaBtnClearKey">Limpar chave</button>
+        <button type="button" class="ea-btn-sm" id="eaBtnCloseModal">Cancelar</button>
+        <button type="button" class="primary" style="padding:6px 12px;font-size:12.5px;" id="eaBtnSaveConfig">Salvar</button>
+      </div>
+    </div>
+  </div>
+  <div id="eaToast" class="ea-toast" role="status" aria-live="polite"></div>
+
 </body>
 </html>
