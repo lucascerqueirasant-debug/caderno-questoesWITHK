@@ -2609,6 +2609,225 @@
       margin-top: 6px;
     }
 
+    /* Fluxograma visual da aba "Entenda o assunto" */
+    :root {
+      --ea-tree-line: #d6d3d1;
+      --ea-root-border: #d6d3d1;
+      --ea-leaf-bg: #eefaf6;
+      --ea-leaf-border: #0f766e;
+      --ea-leaf-text: #1c1917;
+      --ea-leaf-strong: #0b3b36;
+      --ea-flow-shadow: 0 1px 2px rgba(28, 25, 23, 0.04);
+    }
+    [data-theme="dark"] {
+      --ea-tree-line: #4b4742;
+      --ea-root-border: #4b4742;
+      --ea-leaf-bg: rgba(20, 184, 166, 0.14);
+      --ea-leaf-border: #2dd4bf;
+      --ea-leaf-text: #f5f5f4;
+      --ea-leaf-strong: #ccfbf1;
+      --ea-flow-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+    }
+
+    .ea-flow-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: var(--ea-flow-shadow);
+    }
+    .ea-flow-accordion-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      padding: 14px 16px;
+      background: var(--surface);
+      border: none;
+      border-bottom: 1px solid var(--border);
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .ea-flow-accordion-head:hover {
+      background: var(--surface-muted);
+    }
+    .ea-flow-card.is-collapsed .ea-flow-accordion-head {
+      border-bottom-color: transparent;
+    }
+    .ea-flow-caret {
+      font-size: 12px;
+      line-height: 1.5;
+      color: var(--text);
+      flex-shrink: 0;
+      margin-top: 2px;
+      transition: transform 0.18s ease;
+      display: inline-block;
+    }
+    .ea-flow-card.is-collapsed .ea-flow-caret {
+      transform: rotate(-90deg);
+    }
+    .ea-flow-head-text {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+    .ea-flow-main-title {
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.32;
+      color: var(--text);
+    }
+    .ea-flow-main-meta {
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+    .ea-flow-body {
+      padding: 16px;
+      background: var(--surface);
+    }
+    .ea-flow-card.is-collapsed .ea-flow-body {
+      display: none;
+    }
+    .ea-flow-section + .ea-flow-section {
+      margin-top: 18px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+    }
+    .ea-flow-section-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      line-height: 1.35;
+      color: var(--text);
+    }
+    .ea-flow-root {
+      position: relative;
+      z-index: 1;
+      background: var(--surface);
+      border: 1.5px solid var(--ea-root-border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--text);
+      box-shadow: var(--ea-flow-shadow);
+    }
+    .ea-flow-root strong {
+      font-weight: 700;
+      color: var(--text);
+    }
+    .ea-flow-branches {
+      position: relative;
+      margin-left: 14px;
+      padding-left: 18px;
+      padding-top: 12px;
+    }
+    .ea-flow-branches.no-root {
+      margin-left: 4px;
+      padding-left: 16px;
+      padding-top: 2px;
+    }
+    .ea-flow-branch {
+      position: relative;
+      padding-bottom: 12px;
+    }
+    .ea-flow-branch:last-child {
+      padding-bottom: 0;
+    }
+    .ea-flow-branch::before {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 0;
+      bottom: 0;
+      width: 2px;
+      background: var(--ea-tree-line);
+    }
+    .ea-flow-branches:not(.no-root) > .ea-flow-branch:first-child::before {
+      top: -12px;
+    }
+    .ea-flow-branch:last-child::before {
+      bottom: auto;
+      height: 11px;
+    }
+    .ea-flow-branches:not(.no-root) > .ea-flow-branch:first-child:last-child::before {
+      height: 23px;
+    }
+    .ea-flow-branches.no-root > .ea-flow-branch::before {
+      left: -16px;
+    }
+    .ea-flow-branch::after {
+      content: "";
+      position: absolute;
+      left: -18px;
+      top: 10px;
+      width: 12px;
+      height: 2px;
+      background: var(--ea-tree-line);
+    }
+    .ea-flow-branches.no-root > .ea-flow-branch::after {
+      left: -16px;
+      width: 10px;
+    }
+    .ea-flow-branch-label {
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.35;
+      color: var(--text-muted);
+      margin: 0 0 6px;
+    }
+    .ea-flow-branch.no-label::after {
+      top: 22px;
+    }
+    .ea-flow-branch.no-label:last-child::before {
+      height: 23px;
+    }
+    .ea-flow-branches:not(.no-root) > .ea-flow-branch.no-label:first-child:last-child::before {
+      height: 35px;
+    }
+    .ea-flow-leaf {
+      background: var(--ea-leaf-bg);
+      border: 1.5px solid var(--ea-leaf-border);
+      border-radius: 12px;
+      padding: 12px 15px;
+      font-size: 14.5px;
+      line-height: 1.45;
+      color: var(--ea-leaf-text);
+    }
+    .ea-flow-leaf strong {
+      font-weight: 700;
+      color: var(--ea-leaf-strong);
+    }
+    .ea-flow-leaf.is-neutral {
+      background: var(--surface-muted);
+      border-color: var(--border);
+      color: var(--text);
+    }
+    .ea-flow-leaf.is-neutral strong {
+      color: var(--text);
+    }
+    .ea-flow-note {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text-muted);
+      margin-top: 8px;
+      padding-left: 2px;
+    }
+    @media (max-width: 600px) {
+      .ea-flow-accordion-head { padding: 12px 14px; }
+      .ea-flow-body { padding: 14px; }
+      .ea-flow-main-title { font-size: 15px; }
+      .ea-flow-section-title { font-size: 14.5px; }
+      .ea-flow-root, .ea-flow-leaf { padding: 11px 13px; font-size: 14px; }
+      .ea-flow-branches { margin-left: 10px; padding-left: 15px; }
+      .ea-flow-branch::before, .ea-flow-branch::after { left: -15px; }
+      .ea-flow-branch::after { width: 10px; }
+    }
+
   
     /* Imagens de questões e alternativas no workspace principal */
     .q-image-box {
@@ -11141,6 +11360,7 @@
       const eaState = {
         activeTab: "entenda",
         collapsed: false,
+        flowExpanded: true,
         apiKey: "",
         mastery: {}, // key: `${q.id}::${item}` -> "mastered" | "review"
         cache: {}    // key: q.id -> analysis object
@@ -11604,6 +11824,15 @@ Analise o contexto clínico da questão abaixo (não apenas palavras-chave) e re
   "pathophysiology": ["parágrafo curto de mecanismo fisiopatológico 1", "parágrafo 2"],
   "diagnosis": ["ponto diagnóstico 1", "ponto diagnóstico 2"],
   "treatment": ["ponto de conduta/tratamento 1", "ponto 2"],
+  "flow": [
+    {
+      "title": "Subtítulo clínico curto e direto",
+      "root": "Regra inicial ou conduta imediata (use **negrito** no ponto-chave)",
+      "branches": [
+        { "label": "Condição ou achado", "text": "Conduta ou conclusão objetiva (use **negrito** no essencial)", "tone": "teal" }
+      ]
+    }
+  ],
   "differentials": [{"letter": "A", "rationale": "explicação clínica concisa"}, ...]
 }
 
@@ -11651,6 +11880,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
             pathophysiology: Array.isArray(parsed.pathophysiology) ? parsed.pathophysiology : [],
             diagnosis: Array.isArray(parsed.diagnosis) ? parsed.diagnosis : [],
             treatment: Array.isArray(parsed.treatment) ? parsed.treatment : [],
+            flow: Array.isArray(parsed.flow) ? parsed.flow : null,
             differentials: diffs,
             topicTree: buildTopicTree(parsed.primary, parsed.secondary, parsed.concepts, parsed.pathophysiology, parsed.diagnosis, parsed.treatment)
           };
@@ -11734,26 +11964,125 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
         const revealed = isAnswerRevealed(q);
 
         if (eaState.activeTab === "entenda") {
+          const formatFlowText = (raw) => {
+            const safe = eaEsc(String(raw || "").trim());
+            if (!safe) return "";
+            // Respeita **negrito** explícito (ex.: retorno da IA)
+            if (/\*\*[^*]+\*\*/.test(safe)) {
+              return safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+            }
+            // Caso contrário, destaca automaticamente a primeira expressão-chave curta
+            const match = safe.match(/^([^,;:.(]{3,56}?(?:\([^)]{1,22}\))?)([,;:]\s+.+)$/);
+            if (match) {
+              return `<strong>${match[1]}</strong>${match[2]}`;
+            }
+            return safe;
+          };
+
+          const splitLabelBody = (raw) => {
+            const text = String(raw || "").trim();
+            const idx = text.indexOf(":");
+            if (idx > 2 && idx <= 58) {
+              const label = text.slice(0, idx).trim();
+              const rest = text.slice(idx + 1).trim();
+              if (rest && !/^\/\//.test(rest)) {
+                return { label, text: rest };
+              }
+            }
+            return { label: "", text };
+          };
+
+          const listToSection = (title, items, tone) => {
+            const clean = (items || []).map(s => String(s || "").trim()).filter(Boolean);
+            if (!clean.length) return null;
+            const parsed = clean.map(splitLabelBody);
+            if (parsed.length === 1) {
+              return { title, root: clean[0], branches: [] };
+            }
+            // Se o primeiro item não tem rótulo "Condição:", ele vira o nó raiz branco do fluxograma
+            if (!parsed[0].label) {
+              return {
+                title,
+                root: parsed[0].text,
+                branches: parsed.slice(1).map(b => ({ label: b.label, text: b.text, tone }))
+              };
+            }
+            // Se todos têm "Condição:", agrupa todos sob ramos limpos com conector lateral
+            return {
+              title,
+              root: "",
+              branches: parsed.map(b => ({ label: b.label, text: b.text, tone }))
+            };
+          };
+
+          const buildSections = (an) => {
+            if (Array.isArray(an.flow) && an.flow.length) {
+              return an.flow
+                .filter(sec => sec && (sec.root || (Array.isArray(sec.branches) && sec.branches.length)))
+                .map(sec => ({
+                  title: sec.title || "Pontos-chave",
+                  root: sec.root || "",
+                  branches: Array.isArray(sec.branches) ? sec.branches.filter(b => b && b.text) : []
+                }));
+            }
+            const out = [];
+            const diagSec = listToSection("Diagnóstico e Propedêutica", an.diagnosis, "teal");
+            const treatSec = listToSection("Conduta e Tratamento", an.treatment, "teal");
+            const pathoSec = listToSection("Mecanismos Fisiopatológicos", an.pathophysiology, "neutral");
+            if (diagSec) out.push(diagSec);
+            if (treatSec) out.push(treatSec);
+            if (pathoSec) out.push(pathoSec);
+            return out;
+          };
+
+          const sections = buildSections(analysis);
+          const flowHtml = sections.map(sec => {
+            const rootHtml = sec.root
+              ? `<div class="ea-flow-root">${formatFlowText(sec.root)}</div>`
+              : "";
+            const branchesHtml = sec.branches.length
+              ? `<div class="ea-flow-branches ${sec.root ? "" : "no-root"}">${sec.branches.map(b => {
+                  const hasLabel = Boolean(b.label && b.label.trim());
+                  const leafCls = b.tone === "neutral" ? "ea-flow-leaf is-neutral" : "ea-flow-leaf";
+                  return `
+                    <div class="ea-flow-branch ${hasLabel ? "" : "no-label"}">
+                      ${hasLabel ? `<div class="ea-flow-branch-label">${eaEsc(b.label)}</div>` : ""}
+                      <div class="${leafCls}">${formatFlowText(b.text)}</div>
+                    </div>
+                  `;
+                }).join("")}</div>`
+              : "";
+            return `
+              <section class="ea-flow-section">
+                <h5 class="ea-flow-section-title">${eaEsc(sec.title)}</h5>
+                ${rootHtml}
+                ${branchesHtml}
+              </section>
+            `;
+          }).join("");
+
           body.innerHTML = `
-            <div class="ea-card highlight" style="margin-bottom:12px;">
-              <span class="ea-card-label">Assunto Principal · ${eaEsc(analysis.focus)}</span>
-              <p class="ea-main-subject">${eaEsc(analysis.primary)}</p>
-            </div>
-            <div class="ea-section-block">
-              <h5>⚙ Mecanismos Fisiopatológicos</h5>
-              <ul class="ea-list">${(analysis.pathophysiology || []).map(p => `<li>${eaEsc(p)}</li>`).join("")}</ul>
-            </div>
-            <div class="ea-summary-grid" style="margin-bottom:0;">
-              <div class="ea-section-block" style="margin-bottom:0;">
-                <h5>🩺 Diagnóstico e Propedêutica</h5>
-                <ul class="ea-list">${(analysis.diagnosis || []).map(d => `<li>${eaEsc(d)}</li>`).join("")}</ul>
-              </div>
-              <div class="ea-section-block" style="margin-bottom:0;">
-                <h5>💊 Conduta e Tratamento</h5>
-                <ul class="ea-list">${(analysis.treatment || []).map(t => `<li>${eaEsc(t)}</li>`).join("")}</ul>
+            <div class="ea-flow-card ${eaState.flowExpanded ? "" : "is-collapsed"}" id="eaFlowCard">
+              <button type="button" class="ea-flow-accordion-head" id="eaFlowToggleBtn" aria-expanded="${eaState.flowExpanded ? "true" : "false"}">
+                <span class="ea-flow-caret" aria-hidden="true">▼</span>
+                <span class="ea-flow-head-text">
+                  <span class="ea-flow-main-title">${eaEsc(analysis.primary)}</span>
+                  <span class="ea-flow-main-meta">${eaEsc(analysis.focus)}${analysis.specialty ? ` · ${eaEsc(analysis.specialty)}` : ""}</span>
+                </span>
+              </button>
+              <div class="ea-flow-body">
+                ${flowHtml || `<p class="ea-muted-note" style="margin:0;">Sem pontos estruturados para esta questão.</p>`}
               </div>
             </div>
           `;
+
+          document.getElementById("eaFlowToggleBtn")?.addEventListener("click", () => {
+            eaState.flowExpanded = !eaState.flowExpanded;
+            const card = document.getElementById("eaFlowCard");
+            const btn = document.getElementById("eaFlowToggleBtn");
+            card?.classList.toggle("is-collapsed", !eaState.flowExpanded);
+            btn?.setAttribute("aria-expanded", eaState.flowExpanded ? "true" : "false");
+          });
         } else if (eaState.activeTab === "resumo") {
           body.innerHTML = `
             <div class="ea-card highlight" style="margin-bottom:12px;">
@@ -11871,6 +12200,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
       document.getElementById("btnQuickEntenda")?.addEventListener("click", () => {
         eaState.activeTab = "entenda";
         eaState.collapsed = false;
+        eaState.flowExpanded = true;
         eaSave();
         renderPanel(false);
         document.getElementById("entendaAssuntoPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
