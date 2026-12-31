@@ -3619,6 +3619,203 @@
     @media (max-width: 600px) {
       .gc-alt-why, .gc-alt-branch { margin-left: 0; }
     }
+
+    /* === ABA "LEVAR PARA A PROVA" (MENTOR POR ALTERNATIVA) === */
+    .ea-pl-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ea-pl-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .ea-pl-top-title {
+      font-size: 13.5px;
+      font-weight: 800;
+      color: var(--text);
+      margin: 0;
+    }
+    .ea-pl-top-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+    .ea-pl-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ea-pl-filter-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .ea-pl-filter-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .ea-pl-card {
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 11px;
+      padding: 12px 14px;
+      background: var(--surface);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ea-pl-card.is-correct {
+      background: var(--green-soft);
+      border-color: rgba(21, 128, 61, 0.35);
+      border-left-color: var(--green);
+    }
+    .ea-pl-card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .ea-pl-card-left {
+      display: flex;
+      align-items: flex-start;
+      gap: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.4;
+      color: var(--text);
+      min-width: 0;
+    }
+    .ea-pl-letter {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 800;
+      flex-shrink: 0;
+      background: var(--accent-soft);
+      color: var(--accent-text);
+      border: 1px solid rgba(124, 58, 237, 0.25);
+    }
+    .ea-pl-card.is-correct .ea-pl-letter {
+      background: var(--green);
+      color: #fff;
+      border-color: var(--green);
+    }
+    .ea-pl-head-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+    .ea-pl-save-btn {
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: pointer;
+      white-space: nowrap;
+    }
+    .ea-pl-save-btn:hover {
+      border-color: var(--amber);
+      color: var(--amber);
+    }
+    .ea-pl-save-btn.is-saved {
+      background: var(--amber-soft);
+      border-color: rgba(180, 83, 9, 0.45);
+      color: var(--amber);
+    }
+    .ea-pl-phrase {
+      padding: 9px 11px;
+      border-radius: 9px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(124, 58, 237, 0.22);
+      font-size: 13px;
+      line-height: 1.48;
+      color: var(--text);
+    }
+    .ea-pl-card.is-correct .ea-pl-phrase {
+      background: rgba(255, 255, 255, 0.65);
+      border-color: rgba(21, 128, 61, 0.25);
+    }
+    [data-theme="dark"] .ea-pl-card.is-correct .ea-pl-phrase {
+      background: rgba(0, 0, 0, 0.22);
+    }
+    .ea-pl-phrase-tag {
+      font-size: 10.5px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      display: block;
+      margin-bottom: 2px;
+    }
+    .ea-pl-card.is-correct .ea-pl-phrase-tag {
+      color: var(--green);
+    }
+    .ea-pl-meta-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ea-pl-row {
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+    }
+    .ea-pl-row.is-mnem {
+      background: var(--ea-leaf-bg);
+      border-color: rgba(15, 118, 110, 0.3);
+      color: var(--ea-leaf-text);
+    }
+    .ea-pl-row.is-mnem strong { color: var(--ea-leaf-strong); }
+    .ea-pl-row.is-trap {
+      background: var(--amber-soft);
+      border-color: rgba(180, 83, 9, 0.32);
+    }
+    .ea-pl-row.is-trap strong { color: var(--amber); }
+    .ea-pl-topic-pill {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .ea-pl-empty-saved {
+      padding: 16px;
+      text-align: center;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--text-muted);
+    }
     @media (max-width: 600px) {
       .ea-flow-accordion-head { padding: 12px 14px; }
       .ea-flow-body { padding: 14px; }
@@ -3881,7 +4078,7 @@
               <div class="ea-tabs" role="tablist" aria-label="Abas de análise do assunto">
                 <button type="button" class="ea-tab-btn active" data-ea-tab="entenda">Entenda o assunto</button>
                 <button type="button" class="ea-tab-btn" data-ea-tab="resumo">Mapa de conhecimentos</button>
-                <button type="button" class="ea-tab-btn" data-ea-tab="diferenciais">Diferenciais das alternativas</button>
+                <button type="button" class="ea-tab-btn" data-ea-tab="diferenciais">🎯 Levar para a prova</button>
                 <button type="button" class="ea-tab-btn" data-ea-tab="arvore">Árvore de tópicos</button>
               </div>
               <div class="ea-body" id="eaBody">
@@ -13726,28 +13923,9 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
             </div>
           `;
         } else if (eaState.activeTab === "diferenciais") {
-          body.innerHTML = `
-            <p class="ea-muted-note" style="margin-top:0;margin-bottom:10px;">
-              ${revealed
-                ? "Gabarito revelado: compare por que a alternativa correta se destaca em relação aos diagnósticos/condutas diferenciais."
-                : "Modo sem spoiler: o destaque da alternativa correta aparece após confirmar ou revelar o gabarito."}
-            </p>
-            ${(analysis.differentials || []).map(d => {
-              const markCorrect = revealed && d.isAnswer;
-              return `
-                <div class="ea-diff-item ${markCorrect ? "is-correct" : ""}">
-                  <div class="ea-diff-head">
-                    <div style="display:flex;align-items:flex-start;">
-                      <span class="ea-diff-letter">${eaEsc(d.letter)}</span>
-                      <span>${eaEsc(d.text)}</span>
-                    </div>
-                    ${markCorrect ? `<span class="ea-diff-tag">Gabarito</span>` : ""}
-                  </div>
-                  <div class="ea-diff-rationale">${revealed ? eaEsc(d.rationale) : "Confirme ou revele o gabarito para ver a justificativa comparativa desta alternativa."}</div>
-                </div>
-              `;
-            }).join("")}
-          `;
+          if (typeof window.__eaRenderPearlsTab === "function") {
+            window.__eaRenderPearlsTab(body, q, analysis, revealed);
+          }
         } else if (eaState.activeTab === "arvore") {
           const tree = analysis.topicTree || [];
           const allItems = tree.flatMap(g => g.items);
@@ -14460,6 +14638,610 @@ Gabarito informado: ${gab}`;
   }
 
   setTimeout(() => renderGcPanel(), 80);
+})();
+</script>
+
+<script>
+/* =========================================================================
+ * MÓDULO: MENTOR DE PROVA — "LEVAR PARA A PROVA" (POR ALTERNATIVA)
+ * ========================================================================= */
+(function initMentorPearlsModule() {
+  const PL_SAVED_KEY = "cq_perolas_salvas_v1";
+  const PL_AI_KEY = "cq_perolas_ai_v1";
+  const LETTERS = ["A", "B", "C", "D", "E", "F", "G"];
+
+  const plState = {
+    view: "current",   // "current" | "saved"
+    loading: false,
+    saved: {},         // key -> { qId, letter, text, topic, phrase, mnemonic, trigger, trap, savedAt }
+    aiCache: {}        // qId -> { [letter]: { topic, phrase, mnemonic, trigger, trap } }
+  };
+
+  function esc(s) {
+    return String(s ?? "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  }
+
+  function bold(s) {
+    return esc(s).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+  }
+
+  function norm(s) {
+    return String(s || "")
+      .replace(/<[^>]+>/g, " ")
+      .toLowerCase()
+      .normalize("NFD")
+      .replace(/[\u0300-\u036f]/g, "");
+  }
+
+  function toast(msg) {
+    const el = document.getElementById("eaToast");
+    if (!el) return;
+    el.textContent = msg;
+    el.classList.add("show");
+    clearTimeout(toast._t);
+    toast._t = setTimeout(() => el.classList.remove("show"), 2600);
+  }
+
+  function load() {
+    try {
+      const r1 = localStorage.getItem(PL_SAVED_KEY);
+      if (r1) plState.saved = JSON.parse(r1) || {};
+      const r2 = localStorage.getItem(PL_AI_KEY);
+      if (r2) plState.aiCache = JSON.parse(r2) || {};
+    } catch (e) { /* noop */ }
+  }
+
+  function save() {
+    try {
+      localStorage.setItem(PL_SAVED_KEY, JSON.stringify(plState.saved));
+      const ks = Object.keys(plState.aiCache);
+      const trimmed = {};
+      ks.slice(-100).forEach(k => { trimmed[k] = plState.aiCache[k]; });
+      localStorage.setItem(PL_AI_KEY, JSON.stringify(trimmed));
+    } catch (e) { /* noop */ }
+  }
+
+  function getApiKey() {
+    try {
+      const k1 = (localStorage.getItem("ia_gemini_key") || "").trim();
+      if (k1) return k1;
+      for (const k of ["cq_entenda_assunto_v2", "cq_entenda_assunto_v1"]) {
+        const raw = localStorage.getItem(k);
+        if (raw) {
+          const p = JSON.parse(raw);
+          if (p && p.apiKey && String(p.apiKey).trim()) return String(p.apiKey).trim();
+        }
+      }
+      const inp = document.getElementById("iaKey");
+      if (inp && inp.value.trim()) return inp.value.trim();
+    } catch (e) { /* noop */ }
+    return "";
+  }
+
+  // Banco de pérolas de alto rendimento para prova (frases inesquecíveis + mnemônicos)
+  const PEARL_BANK = [
+    {
+      match: ["tabagis", "cigarro", "nicotina", "cessacao", "parar de fumar", "maco-ano", "maco ano", "fagerstrom", "bupropiona", "vareniclina"],
+      topic: "Tabagismo",
+      phrase: "**Parar de fumar** e **oxigenoterapia domiciliar** (quando indicada) são as únicas medidas que **realmente aumentam sobrevida na DPOC** — inalador melhora sintoma, cigarro decide mortalidade.",
+      mnemonic: "**5 A's da abordagem:** Ask (perguntar) · Advise (aconselhar) · Assess (avaliar) · Assist (ajudar) · Arrange (acompanhar).",
+      trigger: "Se a questão falar em carga tabágica, lembre: **anos-maço = (cigarros/dia ÷ 20) × anos**. ≥ 20–30 anos-maço já acende sinal para DPOC e rastreio de CA de pulmão (TC baixa dose).",
+      trap: "Na abstinência grave, terapia de reposição de nicotina (TRN), bupropiona ou vareniclina **ajudam** — atenção: **bupropiona** é contraindicada se história de **convulsão**!"
+    },
+    {
+      match: ["espirometria", "vef1", "cvf", "prova broncodilatadora", "obstrucao fixa"],
+      topic: "Espirometria",
+      phrase: "Na espirometria, **VEF1/CVF < 0,70 pós-BD** = **DPOC** (não volta); **↑ VEF1 ≥ 12% e ≥ 200 mL pós-BD** = **Asma** (volta!).",
+      mnemonic: "**D**POC = **D**efinitiva (fixa) | **A**sma = **A**ltera com BD (reversível).",
+      trigger: "Se o enunciado der espirometria **sem** broncodilatador, desconfie: diagnóstico definitivo de DPOC exige relação **pós-BD**."
+    },
+    {
+      match: ["oxigenio", "oxigenoterapia", "spo2", "hipercapnia", "auto-peep", "hiperoxia", "mascara de venturi", "cateter nasal"],
+      topic: "Oxigenoterapia",
+      phrase: "Em **DPOC**, oxigênio demais mata: mire em **SpO2 88–92%**. Na **asma**, mire em **93–95%**.",
+      mnemonic: "**DPOC = 88–92** (não zere o drive nem piore o V/Q) · **Asma = 93–95**.",
+      trigger: "SpO2 baixa crônica com **PaO2 ≤ 55 mmHg** (ou 56–59 com cor pulmonale/policitemia) → **O2 domiciliar ≥ 15h/dia** aumenta sobrevida!"
+    },
+    {
+      match: ["vni", "bipap", "ventilacao nao invasiva", "acidose respiratoria", "paco2"],
+      topic: "VNI / Acidose Respiratória",
+      phrase: "**DPOC exacerbado com pH ≤ 7,35 e PaCO2 ≥ 45** = **VNI (BiPAP)** salva da intubação!",
+      mnemonic: "**VNI na DPOC** só proíbe se o paciente não protege via aérea (**rebaixado, vômitos, instável**).",
+      trap: "Na **crise de asma**, **PaCO2 'normal' (40–45 mmHg)** NÃO é melhora — é sinal de **fadiga iminente**!"
+    },
+    {
+      match: ["corticoide inalatorio", "ics", "budesonida", "beclometasona", "formoterol", "salbutamol", "saba", "laba", "lama", "tiotropio", "gina"],
+      topic: "Terapia Inalatória",
+      phrase: "**Asma**: NUNCA SABA isolado no adulto — sempre **CI + formoterol** (GINA). **DPOC**: base é **LAMA/LABA**; CI entra só se **eosinófilos ≥ 300** ou exacerbações frequentes.",
+      mnemonic: "**A**sma começa com **A**nti-inflamatório (**CI**) | **D**POC começa com **D**ilatador (**LAMA/LABA**).",
+      trap: "Dar **CI à toa no DPOC** aumenta risco de **pneumonia**!"
+    },
+    {
+      match: ["magnesio", "sulfato de magnesio", "mgso4"],
+      topic: "Sulfato de Magnésio",
+      phrase: "Na **asma grave refratária**, **MgSO4 IV** relaxa musculatura lisa brônquica. Na **pré-eclâmpsia grave/eclâmpsia**, previne e trata **convulsão**!",
+      mnemonic: "Intoxicação por Mg? Primeiro sinal = **perda do reflexo patelar** → antídoto é **gluconato de cálcio**!"
+    },
+    {
+      match: ["wells", "genebra", "d-dimero", "d dimero", "angiotc", "angio-tc", "tromboembolismo", "tep", "embolia pulmonar"],
+      topic: "TEP / Diagnóstico",
+      phrase: "**D-dímero** só serve para **DESCARTAR** TEP em **baixa/intermediária** probabilidade. Se Wells é **alto**, pule o D-dímero e vá direto para **Angio-TC**!",
+      mnemonic: "**D-dímero = Descarta (em baixo risco)** · Nunca peça em choque!",
+      trap: "Em paciente **instável (PAS < 90)**, não leve para a TC — faça **eco à beira-leito** (VD dilatado)."
+    },
+    {
+      match: ["trombolise", "trombolise", "alteplase", "fibrinolis", "anticoagul", "enoxaparina", "hbpm", "hnf", "heparina", "rivaroxabana", "apixabana", "doac", "varfarina"],
+      topic: "Anticoagulação & Trombólise",
+      phrase: "No **TEP**, a regra é **anticoagular antes de pensar em trombólise** — **EXCETO se o paciente estiver instável** (choque obstrutivo → **alteplase**).",
+      mnemonic: "**Estável → Anticoagula** | **Instável → Trombolisa** | **Gestante → HBPM** | **SAF → Varfarina**.",
+      trap: "Troponina alta e VD dilatado com **PA normal** = risco intermediário (**não** é trombólise de rotina!)."
+    },
+    {
+      match: ["disseccao", "aorta", "assimetria de pulso", "lancinante"],
+      topic: "Dissecção de Aorta",
+      phrase: "Dor **lancinante** que rasga para as costas + **assimetria de pulsos/PA**: **NUNCA anticoagule**! Baixe **FC primeiro** (betabloqueador IV) e depois PA!",
+      mnemonic: "**FC < 60** + **PAS < 120** em minutos (esmolol/labetalol primeiro!)."
+    },
+    {
+      match: ["pneumotorax", "timpanismo", "hipertensivo", "dreno", "toracocentese", "derrame parapneumonico", "empiema"],
+      topic: "Pleura & Derrame",
+      phrase: "**Derrame parapneumônico**: **pH < 7,20, glicose < 40–60, Gram+ ou pus** = **DRENA**! Sem isso, só antibiótico.",
+      mnemonic: "**P**us / **P**H < 7,2 = **P**leura drenada!",
+      trap: "Pneumotórax **hipertensivo** não espera raio-X — **punção/descompressão imediata**!"
+    },
+    {
+      match: ["curb-65", "curb65", "pneumonia", "pac", "pneumococo", "streptococcus pneumoniae", "ceftriaxona", "azitromicina", "amoxicilina", "levofloxacino", "macrolideo", "atipico"],
+      topic: "PAC / CURB-65",
+      phrase: "**CURB-65** decide o **local**: 0–1 = casa · 2 = considerar enfermaria · ≥ 3 = internar/UTI. **Internado** sempre cobre **pneumococo + atípico**!",
+      mnemonic: "**C**onfusão · **U**reia > 50 · **R**espiratória ≥ 30 · **B**lood pressure < 90/60 · **65** anos."
+    },
+    {
+      match: ["emergencia hipertensiva", "urgencia hipertensiva", "pseudocrise", "lesao de orgao-alvo", "loa", "nitroprussiato", "nitroglicerina", "nifedipina"],
+      topic: "Crise Hipertensiva",
+      phrase: "Quem define **emergência hipertensiva** não é o número da PA, é a **LESÃO AGUDA DE ÓRGÃO-ALVO (LOA)**!",
+      mnemonic: "Regra: **↓ até 20–25% da PAM na 1ª hora** (exceções: **dissecção de aorta** e **AVE**).",
+      trap: "**Nifedipina sublingual** é PROIBIDA na crise — causa isquemia cerebral/coronariana por queda abrupta!"
+    },
+    {
+      match: ["ieca", "bra", "losartana", "enalapril", "captopril", "tiazidico", "hidroclorotiazida", "clortalidona", "anlodipino", "amlodipina", "hiperaldosteronismo", "feocromocitoma", "renovascular"],
+      topic: "Farmacologia / HAS",
+      phrase: "1ª linha da HAS: **IECA/BRA**, **BCC diidropiridínico** e **tiazídico**. **NUNCA associe IECA + BRA**!",
+      mnemonic: "**HAS + hipocalemia** → pense em **hiperaldosteronismo**. **Cefaleia + sudorese + palpitação** → **feocromocitoma**.",
+      trap: "Antes de usar **betabloqueador** no feocromocitoma, sempre faça **alfabloqueio primeiro**!"
+    },
+    {
+      match: ["nefrotica", "nefritica", "proteinuria", "hematuria dismorfica", "cilindro hematico", "complemento", "c3", "gnpe", "iga", "berger", "lesao minima", "biopsia renal"],
+      topic: "Glomerulopatias",
+      phrase: "**Nefrótica** = **perde proteína** (> 3,5 g/24h, edema, trombose). **Nefrítica** = **inflama** (hematúria dismórfica, cilindro hemático, HAS).",
+      mnemonic: "**IgA (Berger):** **I**mediata (junto com IVAS), C3 normal. **GNPE:** espera **semanas**, **C3 baixo** (volta em 6–8 sem).",
+      trap: "Se **C3 continuar baixo > 8 semanas** na GNPE → **biópsia renal**!"
+    },
+    {
+      match: ["bacteriuria", "itu", "cistite", "pielonefrite", "nitrofurantoina", "fosfomicina", "urocultura", "giordano", "escherichia coli"],
+      topic: "ITU & Bacteriúria",
+      phrase: "**Bacteriúria assintomática** NÃO se trata — só em **2 exceções**: **gestante** e **pré-procedimento urológico invasivo**!",
+      mnemonic: "**Nitrofurantoína e fosfomicina** = só **bexiga (cistite)**! Nunca para pielonefrite."
+    },
+    {
+      match: ["metformina", "sglt2", "empagliflozina", "dapagliflozina", "glp-1", "semaglutida", "liraglutida", "hba1c", "glicada", "insulina", "diabetes", "dm2"],
+      topic: "Diabetes Mellitus 2",
+      phrase: "Além da **metformina**, escolha pelo órgão que quer proteger: **IC/DRC → iSGLT2** · **Aterosclerose/peso → GLP-1**.",
+      mnemonic: "**HbA1c > 10%**, **glicemia ≥ 300** ou **catabolismo** = **insulina** já!",
+      trap: "Suspenda **metformina** se **TFGe < 30 mL/min** (risco de acidose lática)."
+    },
+    {
+      match: ["furosemida", "espironolactona", "arni", "sacubitril", "carvedilol", "bisoprolol", "icfer", "insuficiencia cardiaca", "bnp", "nohria"],
+      topic: "Insuficiência Cardíaca",
+      phrase: "**Furosemida** tira a água, mas **não salva vida**! Os **4 pilares da ICFEr** (ARNI/IECA + BB específico + Espiro + iSGLT2) é que reduzem mortalidade.",
+      mnemonic: "**3 BBs da ICFEr:** **B**isoprolol · **C**arvedilol · **S**uccinato de metoprolol.",
+      trap: "No **perfil C (frio e úmido)**, **não** inicie betabloqueador nem vasodilatador — dê **inotrópico (dobutamina)**!"
+    },
+    {
+      match: ["avc", "ave", "tc de cranio", "nihss", "penumbra", "trombectomia", "aas", "aspirina", "hipertensao permissiva"],
+      topic: "AVC Agudo",
+      phrase: "No déficit focal agudo: **Glicemia + TC sem contraste** ANTES de dar qualquer AAS/anticoagulante!",
+      mnemonic: "**Vai trombolisar?** PA **< 185×110**. **Não vai?** Só baixa se **≥ 220×120** (hipertensão permissiva!).",
+      trap: "Pós-trombólise: **ZERO AAS ou heparina nas primeiras 24h**!"
+    },
+    {
+      match: ["glasgow", "coma", "tiamina", "wernicke", "naloxona", "flumazenil", "herniacao", "anisocoria"],
+      topic: "Coma / Emergência",
+      phrase: "**Glasgow ≤ 8 = intuba!** Em etilista/desnutrido, **tiamina ANTES da glicose** (evita Wernicke).",
+      mnemonic: "**Miose + bradipneia** → **naloxona** (opioide)."
+    },
+    {
+      match: ["guillain", "barre", "dissociacao", "arreflexia", "igiv", "imunoglobulina", "plasmaferese", "miastenia", "piridostigmina"],
+      topic: "Neuromuscular",
+      phrase: "**Guillain-Barré** = fraqueza **ascendente + arreflexia** + **dissociação proteico-citológica**. Tratamento: **IGIV ou plasmaférese** — **NÃO corticoide**!",
+      mnemonic: "**Miastenia** = **fatigabilidade** que piora no fim do dia, com **reflexos normais**."
+    },
+    {
+      match: ["melanoma", "breslow", "abcde", "biopsia excisional", "sentinela", "basocelular", "espinocelular", "cbc", "cec"],
+      topic: "Câncer de Pele",
+      phrase: "Suspeita de **melanoma**: faça **biópsia excisional com margem estreita (1–3 mm)** primeiro — **Breslow** é quem manda na ampliação!",
+      mnemonic: "**ABCDE:** Assimetria · Bordas · Cor · Diâmetro · Evolução."
+    },
+    {
+      match: ["convulsao", "epilepsia", "estado de mal", "diazepam", "midazolam", "fenitoina", "lorazepam", "levetiracetam"],
+      topic: "Estado de Mal Epiléptico",
+      phrase: "Crise **> 5 min** = **benzodiazepínico primeiro** (diazepam IV ou midazolam IM). **Fenitoína** só entra se persistir (**2ª linha**, 20–40 min)!",
+      mnemonic: "**0–5 min:** ABC + glicemia → **5–20 min:** Benzo → **20–40 min:** Fenitoína/Valproato/Levetiracetam."
+    },
+    {
+      match: ["sepse", "lactato", "choque septico", "cristaloide", "noradrenalina", "hemocultura"],
+      topic: "Sepse",
+      phrase: "**1ª hora da sepse**: colher **lactato + hemoculturas**, iniciar **ATB IV** e fazer **30 mL/kg de cristaloide** se hipotensão ou lactato ≥ 4!",
+      mnemonic: "**Hipotenso após volume?** → **Noradrenalina** (1ª escolha!)."
+    },
+    {
+      match: ["iam", "infarto", "supra", "troponina", "cateterismo", "angioplastia", "sca", "coronaria"],
+      topic: "IAM / SCA",
+      phrase: "**Supra de ST** = **reperfusão imediata**: porta-balão **≤ 90 min** (120 se transferência) ou porta-agulha **≤ 30 min**.",
+      trap: "Infarto de **VD** (parede inferior + hipotensão + pulmão limpo): **NÃO dê nitrato** — faça **volume**!"
+    },
+    {
+      match: ["corticoide", "prednisona", "hidrocortisona", "dexametasona"],
+      topic: "Corticoide Sistêmico",
+      phrase: "Lembre sempre do **momento certo** do corticoide: essencial na **exacerbação de DPOC/asma** (ciclo curto 5 dias), mas **inútil na SGB** e perigoso no uso crônico sem desmame.",
+      mnemonic: "Exacerbação de DPOC: **prednisona 40 mg/dia por 5 dias** — sem precisar de desmame!"
+    },
+    {
+      match: ["tuberculose", "bk", "rifampicina", "isoniazida", "pirazinamida", "etambutol", "ripe", "baciloscopia", "trm-tb"],
+      topic: "Tuberculose",
+      phrase: "**Esquema RIPE (6 meses)**: **R**ifampicina, **I**soniazida, **P**irazinamida, **E**tambutol (2 meses) + RI (4 meses).",
+      mnemonic: "**E**tambutol → **E**nche o olho (neurite óptica) · **I**soniazida → neuropatia (dê **B6**) · **R**ifampicina → urina laranja."
+    },
+    {
+      match: ["pre-eclampsia", "eclampsia", "hellp", "gestante", "gravida", "gestacao"],
+      topic: "Obstetrícia / Gestação",
+      phrase: "Na **gestante**, revise sempre **segurança fetal** antes de prescrever: **IECA/BRA, DOAC, varfarina e quinolonas** são contraindicados — prefira **HBPM, metildopa/hidralazina** e **beta-lactâmicos**.",
+      mnemonic: "Na **pré-eclâmpsia com sinais de gravidade**: **MgSO4** é para prevenir convulsão (não é anti-hipertensivo!)."
+    }
+  ];
+
+  // Gera uma pérola contextual mesmo quando não bate no banco fixo
+  function buildPearlForOption(q, optText, letter, isAnswer) {
+    const aiMap = plState.aiCache[q.id];
+    if (aiMap && aiMap[letter]) {
+      return { ...aiMap[letter], fromAi: true };
+    }
+
+    const optNorm = norm(optText);
+    const stemNorm = norm(`${q.topic || ""} ${q.subtopic || ""} ${q.stem || ""}`);
+
+    // 1. Primeiro procura match DIRETO no texto da alternativa (mais específico!)
+    let matched = null;
+    for (const p of PEARL_BANK) {
+      if (p.match.some(kw => optNorm.includes(kw))) {
+        matched = p;
+        break;
+      }
+    }
+
+    // 2. Se não achou na alternativa, tenta usar o native note da questão se existir
+    const nativeNote = q.optionNotes && q.optionNotes[letter];
+    if (!matched && nativeNote && nativeNote.rationale) {
+      return {
+        topic: q.subtopic || q.topic || "Raciocínio da Alternativa",
+        phrase: nativeNote.rationale,
+        mnemonic: "",
+        trigger: isAnswer
+          ? "Guarde o conjunto de achados do enunciado que confirmam **esta** resposta."
+          : "Anote qual **único achado** do enunciado eliminou esta opção.",
+        trap: ""
+      };
+    }
+
+    // 3. Se achou no banco, entrega pérola de mentor!
+    if (matched) {
+      return {
+        topic: matched.topic,
+        phrase: matched.phrase,
+        mnemonic: matched.mnemonic || "",
+        trigger: matched.trigger || "",
+        trap: matched.trap || ""
+      };
+    }
+
+    // 4. Análise heurística inteligente da redação da própria alternativa
+    const hasAbsolute = /\b(sempre|nunca|apenas|somente|exclusivamente|obrigatoriamente|todos|todas|nenhum|nenhuma|jamais|unicamente)\b/i.test(optText);
+    const hasNumber = optText.match(/\b\d+(?:[.,]\d+)?\s*(?:%|mg|g|ml|mmhg|bpm|irpm|cm|mm|h|horas|dias|semanas|meses|anos)\b/i);
+    const shortOpt = String(optText || "").replace(/<[^>]+>/g, " ").trim().slice(0, 70);
+
+    if (hasAbsolute) {
+      return {
+        topic: "Alerta de Redação de Prova",
+        phrase: `Olho vivo no termo **absoluto** desta alternativa ("${shortOpt}${optText.length > 70 ? "…" : ""}"). Em Medicina, quase toda regra tem **uma exceção clássica**!`,
+        mnemonic: "**Palavras perigosas:** sempre · nunca · apenas · exclusivamente.",
+        trigger: "Antes de marcar uma opção categórica, pergunte: *existe algum grupo especial (gestante, instável, DRC grave, criança) em que isso NÃO vale?*"
+      };
+    }
+
+    if (hasNumber) {
+      return {
+        topic: "Valor de Corte / Dose",
+        phrase: `Memorize o número **${hasNumber[0]}** em contraste com o corte oficial do tema **${q.subtopic || q.topic || "clínico"}** — bancas adoram trocar **1 valor** ou **1 unidade** para criar distrator!`,
+        mnemonic: "",
+        trigger: "Quando vir número/dose nas opções, escreva ao lado qual é o **ponto de corte real** que muda a conduta."
+      };
+    }
+
+    // 5. Fallback contextualizando o tema da questão sem frase robótica
+    const ctxTopic = q.subtopic || q.topic || q.module || "deste tema";
+    if (stemNorm.includes("tabagis") && optNorm.includes("fumar")) {
+      return PEARL_BANK[0];
+    }
+
+    return {
+      topic: ctxTopic,
+      phrase: `Use **${shortOpt}${optText.length > 70 ? "…" : ""}** para criar seu gatilho mental em **${ctxTopic}**: *em qual situação de prova **essa** seria a resposta certa?*`,
+      mnemonic: "",
+      trigger: "Transforme distratores em flashcards: **pergunta de 1 linha** com a diferença-chave em relação à correta."
+    };
+  }
+
+  function buildMentorPrompt(q) {
+    const cleanStem = String((q.contextStem ? q.contextStem + "\n" : "") + (q.stem || ""))
+      .replace(/<[^>]+>/g, " ").replace(/\s+/g, " ").trim();
+    const opts = (q.options || []).map((o, i) => `${LETTERS[i]}) ${String(o).replace(/<[^>]+>/g, " ").trim()}`).join("\n");
+    const gab = q.annulled ? "Questão anulada" : (q.correctLetter || LETTERS[q.correct] || "não informado");
+
+    return `Você é um **mentor preparador de provas de residência e ENAMED**.
+Para **CADA alternativa** da questão abaixo, crie uma informação de alto impacto **para eu levar para a prova e nunca mais esquecer** (no contexto desta questão!).
+Por exemplo, se uma alternativa citar tabagismo no DPOC, traga uma frase marcante + mnemônico dos 5 A's ou impacto na sobrevida.
+
+Responda SOMENTE com JSON válido neste formato:
+{
+  "A": {
+    "topic": "Tema curto da alternativa (2-3 palavras)",
+    "phrase": "Frase marcante para não esquecer mais (pode usar **negrito**).",
+    "mnemonic": "Mnemônico ou regra de bolso curta (ou string vazia).",
+    "trigger": "Se aparecer na prova X → pense em Y.",
+    "trap": "Pegadinha clássica dessa opção (ou string vazia)."
+  }
+}
+(Inclua todas as letras da questão: ${(q.options || []).map((_, i) => LETTERS[i]).join(", ")}.)
+
+Questão (${q.topic || ""}${q.subtopic ? " · " + q.subtopic : ""}):
+${cleanStem}
+
+Alternativas:
+${opts}
+
+Gabarito: ${gab}`;
+  }
+
+  function extractJson(raw) {
+    const txt = String(raw || "").trim();
+    const fence = txt.match(/```(?:json)?\s*([\s\S]*?)```/i);
+    const cand = fence ? fence[1].trim() : txt;
+    const a = cand.indexOf("{");
+    const b = cand.lastIndexOf("}");
+    return JSON.parse(a !== -1 && b > a ? cand.slice(a, b + 1) : cand);
+  }
+
+  async function generatePearlsWithAi(q) {
+    const key = getApiKey();
+    if (!key) {
+      document.getElementById("eaBtnConfig")?.click();
+      toast("Configure sua chave Gemini API para gerar pérolas personalizadas.");
+      return;
+    }
+    plState.loading = true;
+    rerender();
+    try {
+      const url = "https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent";
+      const resp = await fetch(url, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", "x-goog-api-key": key },
+        body: JSON.stringify({
+          contents: [{ parts: [{ text: buildMentorPrompt(q) }] }],
+          generationConfig: { responseMimeType: "application/json", temperature: 0.35 }
+        })
+      });
+      if (!resp.ok) throw new Error("HTTP " + resp.status);
+      const data = await resp.json();
+      const raw = (data?.candidates?.[0]?.content?.parts || []).map(p => p.text || "").join("");
+      const parsed = extractJson(raw);
+      plState.aiCache[q.id] = parsed;
+      save();
+      toast("Pérolas de mentor geradas via Gemini!");
+    } catch (e) {
+      toast("Não foi possível gerar via IA agora; usando banco local.");
+    } finally {
+      plState.loading = false;
+      rerender();
+    }
+  }
+
+  function copyText(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      return navigator.clipboard.writeText(text).catch(() => fallbackCopy(text));
+    }
+    return fallbackCopy(text);
+  }
+
+  function fallbackCopy(text) {
+    return new Promise((resolve, reject) => {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.style.position = "fixed";
+        ta.style.left = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        const ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+        if (ok) resolve(); else reject(new Error("copy"));
+      } catch (e) { reject(e); }
+    });
+  }
+
+  let lastArgs = null;
+  function rerender() {
+    if (lastArgs) renderPearlsTab(lastArgs.body, lastArgs.q, lastArgs.analysis, lastArgs.revealed);
+  }
+
+  function renderPearlsTab(body, q, analysis, revealed) {
+    lastArgs = { body, q, analysis, revealed };
+    const savedList = Object.entries(plState.saved);
+    const savedCount = savedList.length;
+    const hasAiForQ = Boolean(plState.aiCache[q.id]);
+
+    let headerHtml = `
+      <div class="ea-pl-top">
+        <div>
+          <p class="ea-pl-top-title">🎯 Mentor de Prova — O que levar de cada alternativa</p>
+          <p class="ea-pl-top-sub">${revealed
+            ? "Gabarito revelado: salve as frases e mnemônicos que você não quer esquecer."
+            : "Estude as pérolas de cada opção sem spoiler (o gabarito só aparece ao confirmar/revelar)."}</p>
+        </div>
+        <div class="ea-pl-actions">
+          <button type="button" class="ea-pl-filter-btn ${plState.view === "current" ? "active" : ""}" id="eaPlTabCurr">Desta questão</button>
+          <button type="button" class="ea-pl-filter-btn ${plState.view === "saved" ? "active" : ""}" id="eaPlTabSaved">⭐ Salvas (${savedCount})</button>
+          <button type="button" class="ea-btn-sm" id="eaPlBtnCopyPrompt" title="Copiar prompt de mentor para colar no Gemini">📋 Prompt</button>
+          <button type="button" class="ea-btn-sm" id="eaPlBtnAi" ${plState.loading ? "disabled" : ""}>${plState.loading ? "Gerando…" : (hasAiForQ ? "↻ Regerar IA" : "✨ Gerar IA")}</button>
+        </div>
+      </div>
+    `;
+
+    let innerHtml = "";
+
+    if (plState.view === "saved") {
+      if (!savedCount) {
+        innerHtml = `<div class="ea-pl-empty-saved">Você ainda não salvou nenhuma pérola.<br>Toque em <strong>☆ Salvar</strong> em qualquer alternativa para montar seu caderno rápido de véspera!</div>`;
+      } else {
+        innerHtml = savedList.slice().reverse().map(([key, item]) => `
+          <div class="ea-pl-card">
+            <div class="ea-pl-card-head">
+              <div class="ea-pl-card-left">
+                <span class="ea-pl-letter">${esc(item.letter)}</span>
+                <div>
+                  <span class="ea-pl-topic-pill">${esc(item.topic || "Pérola")}</span>
+                  <div style="margin-top:3px;">${esc(item.text)}</div>
+                </div>
+              </div>
+              <button type="button" class="ea-pl-save-btn is-saved" data-ea-pl-del="${esc(key)}">★ Remover</button>
+            </div>
+            <div class="ea-pl-phrase">
+              <span class="ea-pl-phrase-tag">🗣️ Para nunca mais esquecer</span>
+              ${bold(item.phrase)}
+            </div>
+            <div class="ea-pl-meta-grid">
+              ${item.mnemonic ? `<div class="ea-pl-row is-mnem"><strong>🧠 Mnemônico:</strong> ${bold(item.mnemonic)}</div>` : ""}
+              ${item.trigger ? `<div class="ea-pl-row"><strong>⚡ Gatilho de prova:</strong> ${bold(item.trigger)}</div>` : ""}
+              ${item.trap ? `<div class="ea-pl-row is-trap"><strong>⚠ Pegadinha:</strong> ${bold(item.trap)}</div>` : ""}
+            </div>
+          </div>
+        `).join("");
+      }
+    } else {
+      const diffs = analysis.differentials || (q.options || []).map((t, i) => ({
+        letter: LETTERS[i] || String(i + 1),
+        text: t,
+        isAnswer: i === q.correct
+      }));
+
+      innerHtml = diffs.map(d => {
+        const markCorrect = revealed && d.isAnswer;
+        const pearl = buildPearlForOption(q, d.text, d.letter, d.isAnswer);
+        const saveKey = `${q.id}::${d.letter}`;
+        const isSaved = Boolean(plState.saved[saveKey]);
+        return `
+          <div class="ea-pl-card ${markCorrect ? "is-correct" : ""}">
+            <div class="ea-pl-card-head">
+              <div class="ea-pl-card-left">
+                <span class="ea-pl-letter">${esc(d.letter)}</span>
+                <div style="min-width:0;">
+                  <div style="display:flex;flex-wrap:wrap;gap:5px;align-items:center;margin-bottom:2px;">
+                    <span class="ea-pl-topic-pill">${pearl.fromAi ? "✨ " : ""}${esc(pearl.topic)}</span>
+                    ${markCorrect ? `<span class="ea-diff-tag">Gabarito</span>` : ""}
+                  </div>
+                  <span>${esc(d.text)}</span>
+                </div>
+              </div>
+              <div class="ea-pl-head-right">
+                <button type="button" class="ea-pl-save-btn ${isSaved ? "is-saved" : ""}" data-ea-pl-save="${esc(saveKey)}" data-ea-pl-letter="${esc(d.letter)}">${isSaved ? "★ Salva" : "☆ Salvar"}</button>
+              </div>
+            </div>
+            <div class="ea-pl-phrase">
+              <span class="ea-pl-phrase-tag">🗣️ Para nunca mais esquecer</span>
+              ${bold(pearl.phrase)}
+            </div>
+            <div class="ea-pl-meta-grid">
+              ${pearl.mnemonic ? `<div class="ea-pl-row is-mnem"><strong>🧠 Mnemônico:</strong> ${bold(pearl.mnemonic)}</div>` : ""}
+              ${pearl.trigger ? `<div class="ea-pl-row"><strong>⚡ Gatilho de prova:</strong> ${bold(pearl.trigger)}</div>` : ""}
+              ${pearl.trap ? `<div class="ea-pl-row is-trap"><strong>⚠ Pegadinha:</strong> ${bold(pearl.trap)}</div>` : ""}
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    body.innerHTML = `<div class="ea-pl-wrap">${headerHtml}${innerHtml}</div>`;
+
+    document.getElementById("eaPlTabCurr")?.addEventListener("click", () => {
+      plState.view = "current";
+      rerender();
+    });
+    document.getElementById("eaPlTabSaved")?.addEventListener("click", () => {
+      plState.view = "saved";
+      rerender();
+    });
+    document.getElementById("eaPlBtnAi")?.addEventListener("click", () => generatePearlsWithAi(q));
+    document.getElementById("eaPlBtnCopyPrompt")?.addEventListener("click", () => {
+      copyText(buildMentorPrompt(q))
+        .then(() => toast("Prompt de mentor copiado! Cole no Gemini."))
+        .catch(() => toast("Não foi possível copiar."));
+    });
+
+    body.querySelectorAll("[data-ea-pl-save]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const key = btn.dataset.eaPlSave;
+        const letter = btn.dataset.eaPlLetter;
+        if (plState.saved[key]) {
+          delete plState.saved[key];
+          toast("Removida do caderno de revisão.");
+        } else {
+          const diffs = analysis.differentials || [];
+          const d = diffs.find(x => x.letter === letter);
+          if (d) {
+            const p = buildPearlForOption(q, d.text, d.letter, d.isAnswer);
+            plState.saved[key] = {
+              qId: q.id,
+              letter: d.letter,
+              text: d.text,
+              topic: p.topic,
+              phrase: p.phrase,
+              mnemonic: p.mnemonic || "",
+              trigger: p.trigger || "",
+              trap: p.trap || "",
+              savedAt: Date.now()
+            };
+            toast("⭐ Salva no seu caderno de véspera!");
+          }
+        }
+        save();
+        rerender();
+      });
+    });
+
+    body.querySelectorAll("[data-ea-pl-del]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        delete plState.saved[btn.dataset.eaPlDel];
+        save();
+        rerender();
+      });
+    });
+  }
+
+  load();
+  window.__eaRenderPearlsTab = renderPearlsTab;
 })();
 </script>
 </body>
