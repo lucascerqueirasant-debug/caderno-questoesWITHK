@@ -12320,14 +12320,14 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
   function status(m){$("iaStatus").textContent=(m?m+" · ":"")+"Pendentes: "+pending().length+" · Gerados aqui: "+Object.keys(saved).length}
   function wait(ms){return new Promise(function(r){setTimeout(r,ms)})}
   async function ask(q,key,model){
-    var p="Você é preceptor médico. Comente em português cada alternativa (1 a 2 frases), dizendo se está correta ou incorreta e por quê. Se discordar do gabarito ou faltarem dados/imagem, diga isso em divergencia; não force a justificativa. Responda só JSON: {\"comentarios\":[\"texto da A\",\"texto da B\"],\"divergencia\":\"\"}.\n\n"+(q.contextStem?q.contextStem+"\n":"")+q.stem+"\n"+q.options.map(function(o,i){return L[i]+") "+o}).join("\n")+"\nGabarito informado: "+(q.annulled?"questão anulada":(q.correctLetter||L[q.correct]));
+    var p="Você é preceptor médico. Comente em português cada alternativa de forma bem didática (2 a 4 frases), dizendo se está correta ou incorreta, por quê e em que situação seria a certa. Em resumo, explique o raciocínio para acertar e o conceito-chave. Se discordar do gabarito ou faltarem dados/imagem, diga isso em divergencia; não force a justificativa. Responda só JSON: {\"comentarios\":[\"texto da A\",\"texto da B\"],\"resumo\":\"\",\"divergencia\":\"\"}.\n\n"+(q.contextStem?q.contextStem+"\n":"")+q.stem+"\n"+q.options.map(function(o,i){return L[i]+") "+o}).join("\n")+"\nGabarito informado: "+(q.annulled?"questão anulada":(q.correctLetter||L[q.correct]));
     var parts=[{text:p}],m=/^data:(image\/[\w+.-]+);base64,(.+)$/.exec(q.image||"");
     if(m&&m[2].length>1000)parts.push({inline_data:{mime_type:m[1],data:m[2]}});
     var r=await fetch("https://generativelanguage.googleapis.com/v1beta/models/"+encodeURIComponent(model)+":generateContent",{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":key},body:JSON.stringify({contents:[{parts:parts}],generationConfig:{responseMimeType:"application/json"}})});
-    if(!r.ok){var er=new Error("Erro "+r.status);er.status=r.status;throw er}
+    if(!r.ok){var info=await r.json().catch(function(){return {}});var er=new Error("Erro "+r.status+((info.error&&info.error.message)?": "+info.error.message:""));er.status=r.status;throw er}
     var d=await r.json(),j=JSON.parse(d.candidates[0].content.parts.map(function(x){return x.text||""}).join(""));
     if(!Array.isArray(j.comentarios)||j.comentarios.length!==q.options.length)throw new Error("Resposta incompleta");
-    return MARK+" (Gemini, "+model+"), não revisado:\n"+j.comentarios.map(function(c,i){return L[i]+") "+String(c).replace(/^[A-J]\)\s*/,"")}).join("\n\n")+(j.divergencia?"\n\nAtenção: "+j.divergencia:"");
+    return MARK+" (Gemini, "+model+"), não revisado:\n"+(j.resumo?j.resumo+"\n\n":"")+j.comentarios.map(function(c,i){return L[i]+") "+String(c).replace(/^[A-J]\)\s*/,"")}).join("\n\n")+(j.divergencia?"\n\nAtenção: "+j.divergencia:"");
   }
   async function start(){
     var key=$("iaKey").value.trim(),model=$("iaModel").value.trim();if(running)return;if(!key){status("Informe a chave");return}
@@ -12344,6 +12344,32 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
     }
     running=false;status("Concluído: "+done+" de "+list.length);
   }
+  // botão dentro de cada questão
+  var one=document.createElement("button");one.type="button";one.id="iaOne";one.textContent="✨ Gerar gabarito comentado";
+  one.style.cssText="margin-top:10px;padding:9px 14px;border-radius:8px;border:0;background:#0f766e;color:#fff;font-weight:600;cursor:pointer";
+  var msg=document.createElement("p");$("explanationBox").append(one,msg);
+  var busy=false,lastId=null;
+  function refresh(){var q=queue[currentIndex];if(!q)return;if(q.id!==lastId){lastId=q.id;msg.textContent=""}one.style.display=(!q.isOpen&&q.options&&q.options.length>1&&!saved[q.id]&&String(q.explanation||"").indexOf(MARK)<0&&!perAlt(q))?"":"none"}
+  setInterval(refresh,500);
+  one.onclick=async function(){
+    if(busy)return;var q=queue[currentIndex],key="";
+    try{key=localStorage.getItem("ia_gemini_key")||""}catch(e){}
+    key=key||$("iaKey").value.trim()||(prompt("Cole sua chave do Gemini (fica salva só neste navegador):")||"").trim();
+    if(!key)return;
+    busy=true;one.disabled=true;msg.textContent="Gerando...";
+    var models=[$("iaModel").value.trim(),"gemini-4-hydrogen","gemini-flash-latest"],err;
+    for(var i=0;i<models.length;i++){
+      try{
+        var t=await ask(q,key,models[i]);await put(q.id,t);saved[q.id]=t;apply();
+        try{localStorage.setItem("ia_gemini_key",key)}catch(e){}
+        $("iaModel").value=models[i];if(queue[currentIndex]&&queue[currentIndex].id===q.id)$("explanationText").textContent=q.explanation;
+        err=null;break;
+      }catch(e){err=e;if(e.status!==404)break}
+    }
+    if(err){msg.textContent="Não foi possível gerar. "+err.message;if([400,401,403].indexOf(err.status)>=0){try{localStorage.removeItem("ia_gemini_key")}catch(e){}}}
+    else msg.textContent="";
+    busy=false;one.disabled=false;refresh();
+  };
   $("iaLoteBtn").onclick=function(){var p=$("iaLotePanel");p.style.display=p.style.display==="none"?"block":"none";status()};
   $("iaStart").onclick=start;$("iaStop").onclick=function(){running=false};$("iaAll").onchange=function(){status()};
   $("iaExport").onclick=function(){var a=document.createElement("a");a.href=URL.createObjectURL(new Blob([JSON.stringify(saved)],{type:"application/json"}));a.download="comentarios-ia.json";a.click()};
