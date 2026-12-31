@@ -2818,6 +2818,460 @@
       margin-top: 8px;
       padding-left: 2px;
     }
+
+    /* === ESCADA DE RACIOCÍNIO ATIVO ("Entenda o assunto") === */
+    .ea-ar-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .ea-ar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .ea-ar-top-left {
+      min-width: 200px;
+      flex: 1;
+    }
+    .ea-ar-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent-text);
+      margin-bottom: 3px;
+    }
+    .ea-ar-title {
+      margin: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.3;
+      color: var(--text);
+    }
+    .ea-ar-subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .ea-ar-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+    .ea-ar-progress-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+    .ea-ar-progress-track {
+      flex: 1;
+      height: 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      overflow: hidden;
+    }
+    .ea-ar-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--accent), var(--ea-leaf-border));
+      border-radius: 999px;
+      transition: width 0.25s ease;
+    }
+    .ea-ar-clues {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 10px;
+      background: var(--accent-soft);
+      border: 1px dashed rgba(124, 58, 237, 0.35);
+      font-size: 12px;
+      color: var(--text);
+    }
+    .ea-ar-clues-label {
+      font-weight: 700;
+      color: var(--accent-text);
+      margin-right: 2px;
+    }
+    .ea-ar-clue-chip {
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .ea-ar-clue-chip.is-alert {
+      border-color: rgba(185, 28, 28, 0.45);
+      background: var(--red-soft);
+      color: var(--red);
+    }
+    .ea-ar-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+    .ea-ar-step {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface);
+      overflow: hidden;
+      transition: border-color 0.18s ease, box-shadow 0.18s ease;
+    }
+    .ea-ar-step.is-open {
+      border-color: var(--ea-leaf-border);
+      box-shadow: 0 2px 8px rgba(15, 118, 110, 0.08);
+    }
+    .ea-ar-step.is-current:not(.is-open) {
+      border-color: var(--accent);
+    }
+    .ea-ar-step.is-mastered {
+      border-color: rgba(21, 128, 61, 0.4);
+    }
+    .ea-ar-step-head {
+      width: 100%;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 12px 14px;
+      background: var(--surface);
+      border: none;
+      color: var(--text);
+      text-align: left;
+      cursor: pointer;
+      transition: background 0.15s ease;
+    }
+    .ea-ar-step-head:hover {
+      background: var(--surface-muted);
+    }
+    .ea-ar-step.is-open .ea-ar-step-head {
+      background: var(--surface-muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .ea-ar-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 12px;
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+    }
+    .ea-ar-step.is-current .ea-ar-num {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .ea-ar-step.is-open .ea-ar-num {
+      background: var(--ea-leaf-border);
+      border-color: var(--ea-leaf-border);
+      color: #fff;
+    }
+    .ea-ar-step.is-mastered .ea-ar-num {
+      background: var(--green);
+      border-color: var(--green);
+      color: #fff;
+    }
+    .ea-ar-head-main {
+      flex: 1;
+      min-width: 0;
+    }
+    .ea-ar-step-title-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+    }
+    .ea-ar-step-title {
+      font-size: 13.5px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .ea-ar-badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 1px 7px;
+      border-radius: 999px;
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      border: 1px solid var(--border);
+    }
+    .ea-ar-badge.is-open {
+      background: var(--ea-leaf-bg);
+      color: var(--ea-leaf-strong);
+      border-color: var(--ea-leaf-border);
+    }
+    .ea-ar-badge.is-mastered {
+      background: var(--green-soft);
+      color: var(--green);
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+    .ea-ar-badge.is-review {
+      background: var(--amber-soft);
+      color: var(--amber);
+      border-color: rgba(180, 83, 9, 0.35);
+    }
+    .ea-ar-think-q {
+      margin: 4px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+    .ea-ar-think-q strong {
+      color: var(--accent-text);
+      font-weight: 600;
+    }
+    .ea-ar-caret {
+      font-size: 11px;
+      color: var(--text-muted);
+      flex-shrink: 0;
+      margin-top: 5px;
+      transition: transform 0.18s ease;
+    }
+    .ea-ar-step.is-open .ea-ar-caret {
+      transform: rotate(180deg);
+      color: var(--ea-leaf-border);
+    }
+    .ea-ar-step-body {
+      padding: 12px 14px 14px;
+      display: none;
+      background: var(--surface);
+    }
+    .ea-ar-step.is-open .ea-ar-step-body {
+      display: block;
+    }
+    .ea-ar-check {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      margin-bottom: 10px;
+    }
+    .ea-ar-check-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent-text);
+      margin-bottom: 6px;
+      display: block;
+    }
+    .ea-ar-check-opts {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .ea-ar-opt-btn {
+      width: 100%;
+      text-align: left;
+      padding: 8px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      line-height: 1.38;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+    .ea-ar-opt-btn:hover {
+      border-color: var(--accent);
+      background: var(--accent-soft);
+    }
+    .ea-ar-opt-btn.is-correct {
+      border-color: var(--green);
+      background: var(--green-soft);
+      color: var(--text);
+      font-weight: 600;
+    }
+    .ea-ar-opt-btn.is-wrong {
+      border-color: var(--red);
+      background: var(--red-soft);
+      color: var(--text);
+    }
+    .ea-ar-check-fb {
+      margin-top: 8px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: var(--surface);
+      border-left: 3px solid var(--ea-leaf-border);
+    }
+    .ea-ar-check-fb.is-wrong {
+      border-left-color: var(--amber);
+    }
+    .ea-ar-rule {
+      padding: 11px 13px;
+      border-radius: 10px;
+      background: var(--ea-leaf-bg);
+      border: 1.5px solid var(--ea-leaf-border);
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: var(--ea-leaf-text);
+    }
+    .ea-ar-rule strong {
+      color: var(--ea-leaf-strong);
+      font-weight: 700;
+    }
+    .ea-ar-branches {
+      margin-left: 12px;
+      padding-left: 14px;
+      padding-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      border-left: 2px solid var(--ea-tree-line);
+    }
+    .ea-ar-branch {
+      position: relative;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      font-size: 13px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .ea-ar-branch::before {
+      content: "";
+      position: absolute;
+      left: -15px;
+      top: 16px;
+      width: 13px;
+      height: 2px;
+      background: var(--ea-tree-line);
+    }
+    .ea-ar-branch.is-exception {
+      background: var(--red-soft);
+      border-color: rgba(185, 28, 28, 0.38);
+    }
+    .ea-ar-branch.is-alert {
+      background: var(--amber-soft);
+      border-color: rgba(180, 83, 9, 0.38);
+    }
+    .ea-ar-branch.is-go {
+      background: var(--green-soft);
+      border-color: rgba(21, 128, 61, 0.35);
+    }
+    .ea-ar-branch-tag {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      margin-bottom: 3px;
+      color: var(--text-muted);
+    }
+    .ea-ar-branch.is-exception .ea-ar-branch-tag {
+      color: var(--red);
+    }
+    .ea-ar-branch.is-alert .ea-ar-branch-tag {
+      color: var(--amber);
+    }
+    .ea-ar-branch.is-go .ea-ar-branch-tag {
+      color: var(--green);
+    }
+    .ea-ar-pitfall {
+      margin-top: 9px;
+      padding: 8px 11px;
+      border-radius: 8px;
+      background: var(--amber-soft);
+      border: 1px solid rgba(180, 83, 9, 0.3);
+      font-size: 12.5px;
+      line-height: 1.45;
+      color: var(--text);
+    }
+    .ea-ar-pitfall strong {
+      color: var(--amber);
+    }
+    .ea-ar-why-wrap {
+      margin-top: 9px;
+    }
+    .ea-ar-why-btn {
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-muted);
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+    .ea-ar-why-btn:hover {
+      border-color: var(--accent);
+      color: var(--accent-text);
+    }
+    .ea-ar-why-box {
+      margin-top: 6px;
+      padding: 9px 11px;
+      border-radius: 8px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: var(--text);
+    }
+    .ea-ar-step-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-top: 10px;
+      padding-top: 9px;
+      border-top: 1px dashed var(--border);
+    }
+    .ea-ar-next-btn {
+      font-size: 12px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 8px;
+      border: 1px solid var(--ea-leaf-border);
+      background: var(--ea-leaf-bg);
+      color: var(--ea-leaf-strong);
+      cursor: pointer;
+    }
+    .ea-ar-next-btn:hover {
+      filter: brightness(0.96);
+    }
+    .ea-ar-footer-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      padding: 9px 12px;
+      border-radius: 10px;
+      background: var(--surface-muted);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+    }
     @media (max-width: 600px) {
       .ea-flow-accordion-head { padding: 12px 14px; }
       .ea-flow-body { padding: 14px; }
@@ -11369,18 +11823,21 @@
 
 
     /* =========================================================================
-     * MÓDULO: ANÁLISE AUTOMÁTICA DE CONHECIMENTOS & ABA "ENTENDA O ASSUNTO"
+     * MÓDULO: APRENDIZAGEM ATIVA & RACIOCÍNIO CLÍNICO ("ENTENDA O ASSUNTO")
      * ========================================================================= */
     (function initEntendaAssuntoModule() {
-      const EA_STORAGE_KEY = "cq_entenda_assunto_v1";
+      const EA_STORAGE_KEY = "cq_entenda_assunto_v2";
 
       const eaState = {
         activeTab: "entenda",
         collapsed: false,
-        flowExpanded: true,
         apiKey: "",
-        mastery: {}, // key: `${q.id}::${item}` -> "mastered" | "review"
-        cache: {}    // key: q.id -> analysis object
+        mastery: {},        // key: `${q.id}::${item}` -> "mastered" | "review"
+        cache: {},          // key: q.id -> analysis object
+        openSteps: {},      // key: q.id -> { [stepIdx]: true }
+        openWhy: {},        // key: q.id -> { [stepIdx]: true }
+        checkAnswers: {},   // key: q.id -> { [stepIdx]: choiceIdx }
+        stepStatus: {}      // key: q.id -> { [stepIdx]: "mastered" | "review" }
       };
 
       function eaLoad() {
@@ -11393,21 +11850,25 @@
           if (typeof saved.apiKey === "string") eaState.apiKey = saved.apiKey;
           if (saved.mastery && typeof saved.mastery === "object") eaState.mastery = saved.mastery;
           if (saved.cache && typeof saved.cache === "object") eaState.cache = saved.cache;
+          if (saved.stepStatus && typeof saved.stepStatus === "object") eaState.stepStatus = saved.stepStatus;
         } catch (e) { /* noop */ }
       }
 
       function eaSave() {
         try {
-          // Mantém cache compacto (não explode localStorage)
           const cacheKeys = Object.keys(eaState.cache);
           const trimmedCache = {};
-          cacheKeys.slice(-150).forEach(k => { trimmedCache[k] = eaState.cache[k]; });
+          cacheKeys.slice(-120).forEach(k => { trimmedCache[k] = eaState.cache[k]; });
+          const stKeys = Object.keys(eaState.stepStatus);
+          const trimmedStatus = {};
+          stKeys.slice(-200).forEach(k => { trimmedStatus[k] = eaState.stepStatus[k]; });
           localStorage.setItem(EA_STORAGE_KEY, JSON.stringify({
             activeTab: eaState.activeTab,
             collapsed: eaState.collapsed,
             apiKey: eaState.apiKey,
             mastery: eaState.mastery,
-            cache: trimmedCache
+            cache: trimmedCache,
+            stepStatus: trimmedStatus
           }));
         } catch (e) { /* noop */ }
       }
@@ -11421,6 +11882,10 @@
           .replace(/'/g, "&#39;");
       }
 
+      function eaBold(str) {
+        return eaEsc(str).replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
+      }
+
       function eaToast(msg) {
         const el = document.getElementById("eaToast");
         if (!el) return;
@@ -11431,246 +11896,773 @@
       }
 
       // -----------------------------------------------------------------------
-      // Base de Conhecimento Clínico Contextual (alinhada aos módulos do site)
+      // Base de Raciocínio Clínico Ativo (árvores de decisão passo a passo)
       // -----------------------------------------------------------------------
       const CLINICAL_GRAPH = [
         {
-          id: "dpoc",
-          keywords: ["dpoc", "doença pulmonar obstrutiva", "enfisema", "bronquite crônica", "vef1", "gold", "exacerbação de dpoc", "tabagis"],
-          specialty: "Pneumologia",
-          primary: "DPOC — Fisiopatologia, Classificação e Manejo",
-          secondary: ["Espirometria (Relação VEF1/CVF)", "Exacerbação Aguda (GOLD)", "Oxigenoterapia Domiciliar", "Insuficiência Respiratória"],
-          concepts: ["Limitação fixa ao fluxo aéreo (VEF1/CVF < 0,70 pós-BD)", "Classificação GOLD ABE (sintomas + exacerbações)", "Hiperinsuflação dinâmica e aprisionamento aéreo", "Indicações de VNI e antibiótico na exacerbação"],
-          pathophysiology: [
-            "Inflamação crônica de pequenas vias aéreas e destruição alveolar (enfisema) levam à perda da retração elástica e ao colapso expiratório precoce.",
-            "Na exacerbação, o aumento da resistência ao fluxo e a taquipneia agravam a hiperinsuflação dinâmica (auto-PEEP), elevando o trabalho respiratório e podendo gerar acidose respiratória hipercápnica.",
-            "A hipoxemia decorre principalmente do desequilíbrio V/Q, justificando oxigenoterapia titulada (alvo SpO2 88–92%) para evitar depressão do drive ventilatório."
-          ],
-          diagnosis: [
-            "Confirmação espirométrica obrigatória: VEF1/CVF < 0,70 pós-broncodilatador.",
-            "Estratificação GOLD ABE: mMRC/CAT (sintomas) + histórico de exacerbações/hospitalizações no último ano.",
-            "Na exacerbação grave: gasometria arterial para avaliar pH, PaCO2 e indicação de VNI."
-          ],
-          treatment: [
-            "Manutenção: LAMA, LABA ou dupla broncodilatação (LABA+LAMA); CI (ICS) adicionado sobretudo se eosinófilos ≥ 300/µL ou exacerbações frequentes.",
-            "Exacerbação: SABA ± SAMA, corticoide sistêmico (prednisona 40 mg/dia por 5 dias), O2 alvo 88–92%, VNI se acidose respiratória (pH ≤ 7,35 e PaCO2 ≥ 45).",
-            "Cessação do tabagismo, vacinação (influenza, pneumocócica, COVID-19) e oxigenoterapia domiciliar quando PaO2 ≤ 55 mmHg."
-          ],
-          differentials: {
-            "asma": "Limitação variável ao fluxo aéreo, resposta significativa ao BD e início geralmente precoce/atópico.",
-            "insuficiência cardíaca": "Congestão pulmonar, ortopneia, BNP elevado e melhora com diuréticos.",
-            "tep": "Dispneia súbita com dor pleurítica e taquicardia; pensar quando não há melhora com terapia de DPOC.",
-            "bronquiectasias": "Tosse produtiva crônica de grande volume e dilatação brônquica na TCAR."
-          }
-        },
-        {
-          id: "asma",
-          keywords: ["asma", "sibilo", "broncoespasmo", "pico de fluxo", "pef", "gina", "crise asmática", "corticoide inalatório"],
-          specialty: "Pneumologia",
-          primary: "Asma — Controle, Escalonamento (GINA) e Crise Aguda",
-          secondary: ["Espirometria com Prova Broncodilatadora", "Escalonamento GINA", "Manejo da Crise Asmática", "Alergia e Atopia"],
-          concepts: ["Hiper-reatividade brônquica e inflamação eosinofílica (Th2)", "Reversibilidade ao BD (↑ VEF1 ≥ 12% e ≥ 200 mL)", "Proibição de SABA isolado no adulto/adolescente (GINA)", "Sinais de gravidade/iminência de fadiga na crise"],
-          pathophysiology: [
-            "A inflamação crônica mediada por mastócitos, eosinófilos e linfócitos Th2 (IL-4, IL-5, IL-13) promove edema de mucosa, hipersecreção de muco e contração do músculo liso brônquico.",
-            "Durante a crise, a obstrução expiratória difusa reduz o VEF1 e gera hiperinsuflação; a hiperventilação inicial causa alcalose respiratória, e a normalização ou subida da PaCO2 alerta para fadiga iminente."
-          ],
-          diagnosis: [
-            "Sintomas variáveis (sibilância, dispneia, tosse noturna/matinal, opressão torácica) + limitação variável ao fluxo aéreo.",
-            "Espirometria com aumento do VEF1 ≥ 12% e ≥ 200 mL pós-BD (em crianças, ≥ 12%).",
-            "Classificação de gravidade da crise: fala em frases/palavras, FR, FC, uso de musculatura acessória, SpO2 e PFE."
-          ],
-          treatment: [
-            "Controle (GINA Via 1 preferencial): corticoide inalatório (CI) + formoterol sob demanda ou de manutenção/resgate conforme etapa.",
-            "Crise aguda: SABA em altas doses + ipratrópio (se moderada/grave) + corticoide sistêmico precoce + O2 (alvo 93–95%).",
-            "Refratária/grave: sulfato de magnésio IV; considerar IOT se exaustão, rebaixamento ou instabilidade hemodinâmica."
-          ],
-          differentials: {
-            "dpoc": "Tabagismo importante e obstrução fixa/pouco reversível pós-broncodilatador.",
-            "anafilaxia": "Início agudo após gatilho com acometimento cutâneo, edema de vias aéreas e/ou hipotensão.",
-            "disfunção de pregas": "Estridor inspiratório predominante e curva inspiratória achatada na espirometria."
-          }
-        },
-        {
-          id: "pneumonia",
-          keywords: ["pneumonia", "pac", "curb-65", "curb65", "streptococcus pneumoniae", "pneumococo", "consolidação", "derrame parapneumônico", "broncopneumonia", "empyema", "empiema"],
-          specialty: "Pneumologia",
-          primary: "Pneumonia Adquirida na Comunidade (PAC) e Complicações",
-          secondary: ["Estratificação de Gravidade (CURB-65)", "Antibioticoterapia Empírica", "Derrame Parapneumônico", "Agentes Atípicos"],
-          concepts: ["Escore CURB-65 (Confusão, Ureia, FR, PA, Idade ≥ 65)", "Cobertura de pneumococo vs. atípicos vs. Pseudomonas", "Critérios de derrame pleural complicado/empiema", "Prevenção vacinal"],
-          pathophysiology: [
-            "Microaspiração ou inalação de patógenos supera os mecanismos de defesa alveolar, desencadeando exsudato neutrofílico e preenchimento dos alvéolos (consolidação).",
-            "A perfusão de unidades pulmonares não ventiladas gera shunt intrapulmonar e hipoxemia; a extensão da inflamação à pleura explica a dor ventilatório-dependente e o derrame parapneumônico."
-          ],
-          diagnosis: [
-            "Clínica compatível (febre, tosse produtiva, dispneia, dor pleurítica, estertores/sopro tubário) + infiltrado novo em exame de imagem.",
-            "CURB-65: 0–1 (ambulatorial), 2 (considerar internação), ≥ 3 (internação/avaliar UTI).",
-            "Toracocentese diagnóstica se derrame pleural ≥ 1 cm na incidência lateral ou ultrassom."
-          ],
-          treatment: [
-            "Ambulatorial sem comorbidades: beta-lactâmico (amoxicilina) ou macrolídeo conforme perfil local.",
-            "Ambulatorial com comorbidades: beta-lactâmico + macrolídeo (ou doxiciclina) ou quinolona respiratória.",
-            "Enfermaria/UTI: ceftriaxona + azitromicina (ou quinolona respiratória); ampliar cobertura se risco para Pseudomonas/MRSA."
-          ],
-          differentials: {
-            "tuberculose": "Evolução subaguda/crônica, emagrecimento, sudorese noturna e cavitação em ápices.",
-            "tep": "Dispneia súbita sem febre alta ou consolidação extensa típica; atenção a TVP.",
-            "neoplasia": "Massa/atelectasia persistente após tratamento adequado e perda ponderal."
-          }
-        },
-        {
           id: "tep",
-          keywords: ["tep", "tromboembolismo pulmonar", "embolia pulmonar", "wells", "d-dímero", "angiotc", "tvp", "enoxaparina", "anticoagulação"],
+          keywords: ["tep", "tromboembolismo pulmonar", "embolia pulmonar", "wells", "d-dímero", "d-dimero", "angiotc", "angio-tc", "tvp", "enoxaparina", "anticoagul", "trombólise", "trombolise", "alteplase"],
           specialty: "Pneumologia",
           primary: "Tromboembolismo Pulmonar (TEP)",
-          secondary: ["Escores de Probabilidade (Wells/Genebra)", "D-dímero e Angio-TC", "Anticoagulação", "Instabilidade Hemodinâmica / Trombólise"],
-          concepts: ["Tríade de Virchow", "Valor preditivo negativo do D-dímero em baixa/intermediária probabilidade", "Sobrecarga aguda de VD e choque obstrutivo", "Trombólise sistêmica no TEP maciço"],
+          secondary: ["Escore de Wells / Genebra", "D-dímero vs. Angio-TC", "Anticoagulação Imediata", "Instabilidade & Trombólise"],
+          concepts: ["Tríade de Virchow", "Valor preditivo negativo do D-dímero em baixa/intermediária probabilidade", "Sobrecarga aguda de VD e choque obstrutivo", "Trombólise sistêmica no TEP de alto risco (instável)"],
           pathophysiology: [
-            "A migração de trombos (geralmente de veias profundas de MMII) oclui ramos da artéria pulmonar, aumentando subitamente a resistência vascular pulmonar e o espaço morto alveolar.",
+            "A migração de trombos (geralmente de veias profundas de MMII) oclui ramos da artéria pulmonar, elevando subitamente a resistência vascular pulmonar e o espaço morto alveolar.",
             "A elevação aguda da pós-carga do VD pode causar dilatação, desvio do septo interventricular para a esquerda, queda da pré-carga do VE e choque obstrutivo."
           ],
           diagnosis: [
-            "Aplicar escore de Wells antes de pedir exames.",
-            "Probabilidade baixa/intermediária: solicitar D-dímero (se negativo, exclui TEP; se positivo, angio-TC).",
-            "Alta probabilidade: ir direto para angio-TC de tórax (ou eco à beira-leito se instável)."
+            "Aplicar escore de Wells ou Genebra antes de pedir exames.",
+            "Baixa/intermediária probabilidade: D-dímero (negativo exclui TEP; positivo → angio-TC).",
+            "Alta probabilidade: angio-TC de tórax direto (ou eco à beira-leito se instável)."
           ],
           treatment: [
-            "Estável: anticoagulação plena (DOACs preferidos, ou HBPM/warfarina conforme perfil renal/gestação).",
+            "Estável: anticoagulação plena (DOACs preferidos, ou HBPM/HNF/varfarina conforme função renal e gestação).",
             "Instável (choque/hipotensão persistente): suporte hemodinâmico + trombólise sistêmica (alteplase) se sem contraindicações."
           ],
           differentials: {
             "iam": "Dor opressiva típica com supra/infra de ST e curva de troponina mais expressiva.",
             "dissecção de aorta": "Dor lancinante súbita com irradiação dorsal e assimetria de pulsos/PA.",
             "pneumotórax": "Timpanismo e murmúrio vesicular abolido unilateralmente."
-          }
+          },
+          reasoningSteps: [
+            {
+              title: "Probabilidade pré-teste antes do exame",
+              question: "Diante da suspeita de TEP, você pede Angio-TC logo de cara ou faz algo antes?",
+              check: {
+                options: [
+                  "Peço Angio-TC de tórax em todo paciente com dispneia súbita",
+                  "Aplico o escore de Wells/Genebra para estratificar a probabilidade antes do exame",
+                  "Peço D-dímero para todo mundo, inclusive paciente em choque"
+                ],
+                correct: 1,
+                feedback: "Sempre estratifique primeiro! O D-dímero só tem valor para **excluir** TEP quando a probabilidade é baixa/intermediária — em alta probabilidade ou instabilidade, ele atrasa o diagnóstico."
+              },
+              rule: "**Escore de Wells ou Genebra primeiro.** A escolha do próximo exame depende diretamente da probabilidade clínica pré-teste e da estabilidade hemodinâmica.",
+              branches: [
+                { type: "go", tag: "Se estável + baixa/interm. probabilidade", text: "Solicite **D-dímero**. Se negativo → **exclui TEP**. Se positivo → **Angio-TC de tórax**." },
+                { type: "alert", tag: "Se estável + alta probabilidade", text: "Pule o D-dímero e vá direto para **Angio-TC de tórax**." },
+                { type: "exception", tag: "Exceto se instável (choque / PAS < 90 mmHg)", text: "Não transporte para TC! Faça **ecocardiograma à beira-leito** (disfunção de VD) para confirmar suspeita rapidamente." }
+              ],
+              why: "A Angio-TC expõe a radiação e contraste iodado. Em baixa/intermediária probabilidade, o D-dímero tem altíssimo valor preditivo negativo (VPN) e evita exames desnecessários; já em alta probabilidade, um D-dímero falso-negativo é arriscado.",
+              pitfall: "Pedir D-dímero em paciente com Wells alto ou já internado/pós-operatório recente (quase sempre vem positivo e não ajuda a descartar)."
+            },
+            {
+              title: "Anticoagular vs. Trombolisar (a exceção de ouro)",
+              question: "Antes de pensar em trombólise, qual é a conduta terapêutica padrão — e em qual situação você pula direto para trombólise?",
+              check: {
+                options: [
+                  "Sempre anticoagular primeiro; exceto se o paciente estiver instável hemodinamicamente, quando indicamos trombólise",
+                  "Fazer trombólise em todo TEP confirmado na Angio-TC",
+                  "Esperar o resultado definitivo da Angio-TC antes de iniciar qualquer terapia, mesmo com alta suspeita"
+                ],
+                correct: 0,
+                feedback: "Exato! A base do TEP é **anticoagulação** (evita propagação do trombo enquanto o próprio sistema fibrinolítico age). A **exceção crítica** é a instabilidade hemodinâmica (TEP de alto risco/maciço)."
+              },
+              rule: "**Anticoagulação plena é a primeira regra** (inclusive empiricamente se alta/intermediária suspeita sem risco alto de sangramento), **exceto se o paciente estiver instável**.",
+              branches: [
+                { type: "go", tag: "Se estável (mesmo com troponina/VD alterado)", text: "Mantenha **anticoagulação plena** e monitorize de perto (risco intermediário-alto exige vigilância, não trombólise de rotina)." },
+                { type: "exception", tag: "Exceto se instável (choque obstrutivo / hipotensão)", text: "A prioridade muda: suporte hemodinâmico + **trombólise sistêmica (alteplase)** se não houver contraindicação absoluta." },
+                { type: "alert", tag: "Se instável + contraindicação à trombólise", text: "Considere **embolectomia cirúrgica** ou tratamento dirigido por cateter." }
+              ],
+              why: "No paciente estável, o risco de sangramento grave (especialmente hemorragia intracraniana) da trombólise supera o benefício. No choque obstrutivo, a pós-carga aguda do VD colapsa o débito do VE — é preciso lisar o coágulo rapidamente.",
+              pitfall: "Confundir TEP de risco intermediário (VD dilatado/troponina alta, mas **normotenso**) com indicação automática de trombólise de rotina."
+            },
+            {
+              title: "Qual anticoagulante escolher?",
+              question: "Decidiu anticoagular: todo mundo sai com DOAC (rivaroxabana/apixabana)?",
+              rule: "**DOACs são 1ª linha na maioria dos adultos estáveis**, mas três cenários clássicos mudam a escolha.",
+              branches: [
+                { type: "go", tag: "Adulto estável sem exceções", text: "**DOAC** (apixabana/rivaroxabana podem ser iniciados direto; dabigatrana/edoxabana exigem 5 dias de heparina antes)." },
+                { type: "exception", tag: "Se gestante", text: "**HBPM (enoxaparina)** — DOAC e varfarina são contraindicados na gestação." },
+                { type: "alert", tag: "Se DRC grave (ClCr < 30) ou instabilidade/risco de trombólise", text: "Prefira **HNF IV** (meia-vida curta e reversível com protamina) ou ajuste conforme protocolo." },
+                { type: "alert", tag: "Se Síndrome Antifosfolípide (SAF)", text: "Evite DOACs — use **varfarina**." }
+              ],
+              why: "A HNF tem meia-vida curta e ação imediatamente interrompível/reversível caso o paciente descompense e precise de trombólise ou sangrar.",
+              pitfall: "Prescrever rivaroxabana ou varfarina para gestante, ou iniciar dabigatrana sem ponte prévia com heparina."
+            },
+            {
+              title: "Diferenciais que mudam tudo na emergência",
+              question: "Se o paciente tiver dor torácica súbita e dispneia, qual achado te faz PARAR a anticoagulação e pensar em outro diagnóstico?",
+              rule: "Antes de anticoagular no susto, **exclua causas fatais** em que a anticoagulação pode matar.",
+              branches: [
+                { type: "exception", tag: "Dor lancinante dorsal + assimetria de pulsos/PA", text: "**Dissecção aguda de aorta** — anticoagular aqui é catastrófico!" },
+                { type: "alert", tag: "Timpanismo + MV abolido unilateralmente", text: "**Pneumotórax hipertensivo** — conduta é descompressão imediata." },
+                { type: "go", tag: "Dor opressiva + supra/infra ST + curva de troponina", text: "**IAM / SCA** — protocolo de síndrome coronariana aguda." }
+              ],
+              why: "O TEP pode mimetizar IAM (até com troponina levemente positiva e inversão de T em V1–V4 por sobrecarga de VD), mas a história e o exame físico dirigem o fluxo."
+            }
+          ]
+        },
+        {
+          id: "dpoc",
+          keywords: ["dpoc", "doença pulmonar obstrutiva", "enfisema", "bronquite crônica", "vef1", "gold", "exacerbação de dpoc", "tabagis"],
+          specialty: "Pneumologia",
+          primary: "DPOC — Fisiopatologia, Classificação e Manejo",
+          secondary: ["Espirometria (VEF1/CVF < 0,70)", "Classificação GOLD ABE", "Exacerbação Aguda & VNI", "Oxigenoterapia Alvo 88–92%"],
+          concepts: ["Limitação fixa ao fluxo aéreo (VEF1/CVF < 0,70 pós-BD)", "Classificação GOLD ABE (sintomas + exacerbações)", "Hiperinsuflação dinâmica e aprisionamento aéreo", "Indicações de VNI e antibiótico na exacerbação"],
+          pathophysiology: [
+            "Inflamação crônica de pequenas vias aéreas e destruição alveolar (enfisema) levam à perda da retração elástica e ao colapso expiratório precoce.",
+            "Na exacerbação, o aumento da resistência ao fluxo e a taquipneia agravam a hiperinsuflação dinâmica (auto-PEEP), elevando o trabalho respiratório e podendo gerar acidose respiratória hipercápnica.",
+            "A hipoxemia decorre principalmente do desequilíbrio V/Q, justificando oxigenoterapia titulada (alvo SpO2 88–92%)."
+          ],
+          diagnosis: [
+            "Espirometria obrigatória: VEF1/CVF < 0,70 pós-broncodilatador.",
+            "Estratificação GOLD ABE: mMRC/CAT + histórico de exacerbações/hospitalizações.",
+            "Na exacerbação grave: gasometria arterial para checar pH e PaCO2."
+          ],
+          treatment: [
+            "Manutenção: LAMA, LABA ou LABA+LAMA; ICS se eosinófilos ≥ 300/µL ou exacerbações frequentes.",
+            "Exacerbação: SABA ± SAMA, corticoide sistêmico (prednisona 40 mg/dia 5 dias), O2 alvo 88–92%, VNI se pH ≤ 7,35 e PaCO2 ≥ 45.",
+            "Cessação do tabagismo, vacinação e O2 domiciliar se PaO2 ≤ 55 mmHg."
+          ],
+          differentials: {
+            "asma": "Limitação variável ao fluxo aéreo, resposta significativa ao BD e início geralmente precoce/atópico.",
+            "insuficiência cardíaca": "Congestão pulmonar, ortopneia, BNP elevado e melhora com diuréticos.",
+            "tep": "Dispneia súbita com dor pleurítica e taquicardia; pensar quando não há melhora com terapia de DPOC."
+          },
+          reasoningSteps: [
+            {
+              title: "Confirmar o diagnóstico (não é só história de cigarro)",
+              question: "Qual critério fecha o diagnóstico de DPOC na espirometria — e o que o diferencia da asma?",
+              check: {
+                options: [
+                  "VEF1/CVF < 0,70 **pós-broncodilatador**",
+                  "VEF1 isolado reduzido antes do broncodilatador",
+                  "Melhora do VEF1 > 12% e > 200 mL após BD"
+                ],
+                correct: 0,
+                feedback: "Perfeito! A marca registrada do DPOC é a **limitação fixa** ao fluxo aéreo (VEF1/CVF < 0,70 pós-BD)."
+              },
+              rule: "**Espirometria pós-BD obrigatória:** relação **VEF1/CVF < 0,70** confirma limitação fixa ao fluxo aéreo.",
+              branches: [
+                { type: "go", tag: "Se confirmou DPOC estável", text: "Classifique em **GOLD A, B ou E** usando sintomas (mMRC/CAT) e número de exacerbações/internações no último ano." },
+                { type: "alert", tag: "Se há grande reversibilidade pós-BD", text: "Investigue **asma** ou sobreposição asma-DPOC." }
+              ],
+              why: "Na DPOC, a destruição alveolar (enfisema) reduz a retração elástica e a inflamação estreita pequenas vias aéreas, tornando a obstrução expiratória irreversível."
+            },
+            {
+              title: "Oxigênio na exacerbação: menos pode ser mais",
+              question: "Na exacerbação de DPOC com SpO2 84%, você mira em 98–100% ou em um alvo menor?",
+              rule: "**Oxigenoterapia titulada: alvo SpO2 88–92%.** Evite hiperóxia de rotina no DPOC retentor de CO2.",
+              branches: [
+                { type: "go", tag: "SpO2 88–92%", text: "Alvo ideal: corrige a hipoxemia perigosa sem precipitar hipercapnia." },
+                { type: "exception", tag: "Se pH ≤ 7,35 + PaCO2 ≥ 45 mmHg (acidose respiratória)", text: "Indique **VNI (BiPAP)** imediatamente — reduz intubação e mortalidade." },
+                { type: "alert", tag: "Se rebaixamento grave, vômitos ou instabilidade", text: "Contraindicação à VNI → **intubação orotraqueal**." }
+              ],
+              why: "Hiperóxia piora o desequilíbrio V/Q (liberação da vasoconstrição hipóxica), gera efeito Haldane e deprime o drive ventilatório, retendo mais CO2.",
+              pitfall: "Colocar máscara de reservatório a 15 L/min buscando SpO2 100% sem checar gasometria."
+            },
+            {
+              title: "Tratamento da exacerbação e manutenção (GOLD ABE)",
+              question: "Quando entra **corticoide inalatório (ICS)** na manutenção — e quando entra **antibiótico** na exacerbação?",
+              rule: "Broncodilatador é a base sempre; **ICS e antibiótico têm indicações seletivas**.",
+              branches: [
+                { type: "go", tag: "Exacerbação aguda (3 pilares)", text: "**SABA ± SAMA** + **corticoide sistêmico** (prednisona 40 mg/dia por 5 dias) + **O2 88–92%**." },
+                { type: "alert", tag: "Antibiótico na exacerbação", text: "Apenas se **escarro purulento** + piora de dispneia/volume (critérios de Anthonisen) ou necessidade de **VM/VNI**." },
+                { type: "go", tag: "Manutenção GOLD E (≥ 2 exac. ou 1 internação)", text: "**LABA + LAMA**. Só associe **ICS** se **eosinófilos ≥ 300/µL** (ou 100–299 com histórico de exacerbações)." }
+              ],
+              why: "O uso indiscriminado de ICS aumenta risco de pneumonia no DPOC; por isso os eosinófilos guiam quem realmente se beneficia."
+            }
+          ]
+        },
+        {
+          id: "asma",
+          keywords: ["asma", "sibilo", "broncoespasmo", "pico de fluxo", "pef", "gina", "crise asmática", "corticoide inalatório", "formoterol"],
+          specialty: "Pneumologia",
+          primary: "Asma — Controle, Escalonamento (GINA) e Crise Aguda",
+          secondary: ["Espirometria Reversível", "GINA Via 1 (CI + Formoterol)", "Crise Asmática Grave", "Magnésio IV"],
+          concepts: ["Hiper-reatividade brônquica e inflamação eosinofílica (Th2)", "Reversibilidade ao BD (↑ VEF1 ≥ 12% e ≥ 200 mL)", "Proibição de SABA isolado no adulto/adolescente (GINA)", "Sinais de gravidade/iminência de fadiga na crise"],
+          pathophysiology: [
+            "A inflamação crônica mediada por mastócitos, eosinófilos e linfócitos Th2 promove edema de mucosa, muco e broncoespasmo.",
+            "Na crise grave, a normalização ou subida da PaCO2 alerta para fadiga respiratória iminente."
+          ],
+          diagnosis: [
+            "Sintomas variáveis + limitação variável ao fluxo aéreo.",
+            "Espirometria com aumento do VEF1 ≥ 12% e ≥ 200 mL pós-BD."
+          ],
+          treatment: [
+            "Manutenção/resgate (GINA Via 1): CI + formoterol.",
+            "Crise: SABA em altas doses + ipratrópio (moderada/grave) + corticoide sistêmico precoce + O2 (93–95%).",
+            "Refratária/grave: sulfato de magnésio IV."
+          ],
+          differentials: {
+            "dpoc": "Tabagismo importante e obstrução fixa/pouco reversível pós-BD.",
+            "anafilaxia": "Início agudo após gatilho com urticária, edema de vias aéreas e/ou hipotensão."
+          },
+          reasoningSteps: [
+            {
+              title: "SABA isolado não é mais permitido",
+              question: "Paciente adulto com asma leve e sintomas raros: qual o tratamento de resgate preferencial pela GINA?",
+              check: {
+                options: [
+                  "Salbutamol (SABA) isolado sob demanda",
+                  "Corticoide inalatório (CI) + formoterol em baixa dose sob demanda",
+                  "Beta-2 de longa ação (LABA) isolado"
+                ],
+                correct: 1,
+                feedback: "Isso! A GINA proíbe SABA isolado em adultos/adolescentes porque ele não trata a inflamação e aumenta risco de exacerbação fatal."
+              },
+              rule: "**Toda asma precisa de corticoide inalatório (CI).** Na Via 1 preferencial, **CI + formoterol** serve tanto de resgate quanto de manutenção.",
+              branches: [
+                { type: "go", tag: "Etapas 1–2 (sintomas esporádicos)", text: "**CI + formoterol** em baixa dose sob demanda." },
+                { type: "alert", tag: "Etapas 3–5 (sintomas frequentes)", text: "**CI + formoterol** diário (manutenção) + sob demanda (terapia MART)." },
+                { type: "exception", tag: "Nunca faça", text: "**LABA isolado** (sem CI) ou **SABA isolado** como tratamento contínuo de asma." }
+              ],
+              why: "O formoterol tem início rápido (como um SABA) e longa duração, permitindo alívio imediato enquanto entrega anti-inflamatório exatamente quando a crise começa."
+            },
+            {
+              title: "Estratificar a crise aguda (atenção à PaCO2!)",
+              question: "Na crise de asma, o paciente estava com PaCO2 baixa e agora a gasometria mostra PaCO2 'normal' (42 mmHg). Isso é melhora?",
+              rule: "**NÃO! PaCO2 normal ou alta na crise asmática é sinal de fadiga/exaustão iminente.**",
+              branches: [
+                { type: "go", tag: "Crise leve/moderada", text: "**SABA** repetido + **corticoide sistêmico** precoce + O2 (alvo **93–95%**)." },
+                { type: "alert", tag: "Crise grave (não fala frases, FR > 30, PFE < 50%)", text: "Some **ipratrópio (SAMA)** ao SABA + **sulfato de magnésio IV** se resposta ruim." },
+                { type: "exception", tag: "Sinais de exaustão (tórax silencioso, sonolência, PaCO2 ↑)", text: "Prepare **intubação orotraqueal (IOT)** imediatamente." }
+              ],
+              why: "No início da crise o paciente hiperventila (alcalose respiratória, PaCO2 baixa). Se a PaCO2 sobe para o 'normal', significa que ele não consegue mais manter o esforço ventilatório.",
+              pitfall: "Interpretar gasometria 'normocápnica' como melhora clínica e atrasar o suporte ventilatório."
+            }
+          ]
+        },
+        {
+          id: "pneumonia",
+          keywords: ["pneumonia", "pac", "curb-65", "curb65", "streptococcus pneumoniae", "pneumococo", "consolidação", "derrame parapneumônico", "broncopneumonia", "empiema"],
+          specialty: "Pneumologia",
+          primary: "Pneumonia Adquirida na Comunidade (PAC) e Complicações",
+          secondary: ["CURB-65", "Antibioticoterapia Empírica", "Derrame Parapneumônico", "Empiema"],
+          concepts: ["Escore CURB-65 (Confusão, Ureia, FR, PA, Idade ≥ 65)", "Cobertura de pneumococo vs. atípicos vs. Pseudomonas", "Critérios de derrame pleural complicado/empiema"],
+          pathophysiology: [
+            "Microaspiração de patógenos gera exsudato alveolar (consolidação), shunt intrapulmonar e hipoxemia.",
+            "Extensão à pleura explica dor pleurítica e derrame parapneumônico."
+          ],
+          diagnosis: [
+            "Clínica + infiltrado novo na imagem.",
+            "CURB-65: 0–1 (ambulatorial), 2 (considerar internação), ≥ 3 (internação/UTI).",
+            "Toracocentese se derrame pleural ≥ 1 cm no decúbito lateral/USG."
+          ],
+          treatment: [
+            "Ambulatorial hígido: beta-lactâmico (amoxicilina) ou macrolídeo.",
+            "Ambulatorial com comorbidades: beta-lactâmico + macrolídeo ou quinolona respiratória.",
+            "Enfermaria/UTI: ceftriaxona + azitromicina (ou quinolona respiratória)."
+          ],
+          differentials: {
+            "tuberculose": "Evolução subaguda/crônica, sudorese noturna e cavitação em ápices.",
+            "tep": "Dispneia súbita sem febre alta ou consolidação típica."
+          },
+          reasoningSteps: [
+            {
+              title: "Definir ONDE tratar (CURB-65)",
+              question: "Antes de escolher o antibiótico, como você decide entre casa, enfermaria e UTI?",
+              check: {
+                options: [
+                  "Pela extensão do infiltrado na radiografia de tórax",
+                  "Pelo escore **CURB-65** + avaliação clínica/social e SpO2",
+                  "Todo paciente > 65 anos precisa de UTI"
+                ],
+                correct: 1,
+                feedback: "O **CURB-65** (Confusão, Ureia > 43–50, FR ≥ 30, PA < 90/60, Idade ≥ 65) orienta o local de tratamento e a intensidade do esquema antimicrobiano."
+              },
+              rule: "**Escore CURB-65** define o cenário de tratamento antes da prescrição.",
+              branches: [
+                { type: "go", tag: "0–1 ponto (sem hipoxemia/instabilidade)", text: "Tratamento **ambulatorial** (reavaliar em 48–72h)." },
+                { type: "alert", tag: "2 pontos", text: "Considerar **internação em enfermaria** (ou observação supervisionada)." },
+                { type: "exception", tag: "≥ 3 pontos (ou choque / VM)", text: "**Internação hospitalar / avaliar UTI** imediatamente." }
+              ],
+              why: "A mortalidade sobe de < 2% (CURB 0–1) para > 15–30% (CURB ≥ 3), justificando antibiótico IV precoce e monitorização intensiva."
+            },
+            {
+              title: "Escolher o antibiótico empírico pelo cenário",
+              question: "Qual diferença separa a PAC ambulatorial do paciente internado ou com risco de Pseudomonas?",
+              rule: "Sempre cubra **pneumococo**; amplie para **atípicos** e **Gram-negativos** conforme gravidade/comorbidades.",
+              branches: [
+                { type: "go", tag: "Ambulatorial sem comorbidades", text: "**Amoxicilina** (ou macrolídeo/doxiciclina)." },
+                { type: "alert", tag: "Ambulatorial com comorbidades ou uso recente de ATB", text: "**Beta-lactâmico + macrolídeo** ou **quinolona respiratória** (levofloxacino/moxifloxacino)." },
+                { type: "exception", tag: "Enfermaria / UTI", text: "**Ceftriaxona + azitromicina** IV (ou quinolona respiratória); adicione cobertura antipseudomonas (piperacilina-tazobactam/cefepime) se bronquiectasia, DPOC grave ou internação recente." }
+              ],
+              why: "Em pacientes internados, cobrir simultaneamente *S. pneumoniae* e patógenos atípicos (*Legionella*, *Mycoplasma*) reduz mortalidade."
+            },
+            {
+              title: "Se houver derrame pleural: quando drenar?",
+              question: "Todo derrame parapneumônico precisa de dreno de tórax?",
+              rule: "**Toracocentese diagnóstica primeiro** (se lâmina ≥ 1 cm) — só drena se for **complicado ou empiema**.",
+              branches: [
+                { type: "go", tag: "Não complicado (pH > 7,20, glicose > 60, Gram/cultura neg)", text: "Apenas **antibiótico** — não drena!" },
+                { type: "exception", tag: "Complicado ou Empiema (pus, Gram+, pH < 7,20 ou glicose < 40–60)", text: "**Drenagem pleural em selo d'água** + antibiótico IV." }
+              ],
+              pitfall: "Tratar empiema apenas com antibiótico sem drenar o foco purulento (a febre persiste e evolui para fibrotórax)."
+            }
+          ]
         },
         {
           id: "has_crise",
-          keywords: ["hipertensão", "has ", "crise hipertensiva", "emergência hipertensiva", "urgência hipertensiva", "nitroprussiato", "lesão de órgão-alvo", "losartana", "amlodipina", "anlodipino", "enalapril", "hipertensão secundária", "hiperaldosteronismo", "feocromocitoma", "estenose de artéria renal"],
+          keywords: ["hipertensão", "has ", "crise hipertensiva", "emergência hipertensiva", "urgência hipertensiva", "nitroprussiato", "lesão de órgão-alvo", "losartana", "anlodipino", "enalapril", "hipertensão secundária", "hiperaldosteronismo", "feocromocitoma", "estenose de artéria renal"],
           specialty: "Nefrologia / Cardiologia",
-          primary: "Hipertensão Arterial — Diagnóstico, Tratamento e Crise Hipertensiva",
-          secondary: ["HAS Primária vs. Secundária", "Emergência vs. Urgência Hipertensiva", "Lesão de Órgão-Alvo (LOA)", "Farmacologia Anti-hipertensiva"],
-          concepts: ["Diferenciação clínica entre emergência (com LOA) e urgência (sem LOA)", "1ª linha: IECA/BRA, BCC diidropiridínico e tiazídico", "Proscrição da associação IECA + BRA", "Rastreio de HAS secundária (apneia, DRC, renovascular, hiperaldosteronismo, feocromocitoma)"],
+          primary: "Hipertensão Arterial & Crise Hipertensiva",
+          secondary: ["Emergência vs. Urgência vs. Pseudocrise", "Alvos de Queda Pressórica", "1ª Linha (IECA/BRA, BCC, Tiazídico)", "HAS Secundária"],
+          concepts: ["Diferenciação entre emergência (com LOA) e urgência (sem LOA)", "1ª linha: IECA/BRA, BCC diidropiridínico e tiazídico", "Proscrição da associação IECA + BRA", "Rastreio de HAS secundária"],
           pathophysiology: [
-            "A elevação crônica da resistência vascular periférica e a desregulação do SRAA promovem remodelamento arterial, hipertrofia ventricular esquerda e lesão endotelial microvascular (rim, retina, cérebro).",
-            "Na emergência hipertensiva, a pressão elevada supera os limites de autorregulação de órgãos-alvo, gerando necrose fibrinoide arteriolar, isquemia e/ou edema agudo."
+            "A elevação crônica da RVP e ativação do SRAA promovem remodelamento arterial e lesão de órgãos-alvo.",
+            "Na emergência hipertensiva, a PA supera a autorregulação orgânica, causando necrose fibrinoide arteriolar e isquemia."
           ],
           diagnosis: [
-            "Confirmação por medidas ambulatoriais repetidas, MAPA ou MRPA.",
-            "Na crise (PA ≥ 180x120 mmHg): investigar ativamente dor torácica, dispneia, déficit neurológico, papiledema e LRA para definir LOA aguda.",
-            "Suspeitar de HAS secundária em início precoce (< 30 anos), HAS resistente, hipocalemia (hiperaldosteronismo) ou sopro abdominal."
+            "Na crise (PA ≥ 180×120 mmHg): procurar ativamente LOA aguda (dor torácica, dispneia, déficit neurológico, papiledema, LRA).",
+            "Suspeitar de HAS secundária se início < 30 anos, HAS resistente ou hipocalemia."
           ],
           treatment: [
-            "Emergência hipertensiva: droga IV titulável (nitroprussiato, nitroglicerina, labetalol/esmolol) — reduzir PAM em geral até 20–25% na 1ª hora (exceções: dissecção de aorta e AVE).",
-            "Urgência hipertensiva: ajuste de terapia oral e observação; evitar queda abrupta da PA.",
-            "Manutenção crônica: IECA/BRA, BCC ou tiazídico; preferir IECA/BRA em DRC com albuminúria e DM."
+            "Emergência: vasodilatador IV titulável — reduzir PAM em até 20–25% na 1ª hora (exceto dissecção de aorta e AVE).",
+            "Urgência: ajuste oral gradual; evitar queda abrupta da PA."
           ],
           differentials: {
-            "pseudocrise": "Elevação pressórica reativa à dor, ansiedade ou desconforto, sem LOA aguda; tratar a causa base.",
-            "feocromocitoma": "Crises de cefaleia, sudorese e palpitações (tríade clássica) com metanefrinas elevadas.",
+            "pseudocrise": "Elevação reativa à dor/ansiedade sem LOA; tratar a causa base.",
+            "feocromocitoma": "Tríade cefaleia + sudorese + palpitações com metanefrinas elevadas.",
             "hiperaldosteronismo": "HAS resistente + hipocalemia + relação aldosterona/renina elevada."
-          }
+          },
+          reasoningSteps: [
+            {
+              title: "O número da PA não define emergência — a LOA define!",
+              question: "Chegou um paciente com PA 210×120 mmHg. Você baixa a PA imediatamente na veia?",
+              check: {
+                options: [
+                  "Sim, toda PA ≥ 180×120 mmHg recebe nitroprussiato IV",
+                  "Primeiro pesquiso **lesão aguda de órgão-alvo (LOA)** — sem LOA, não faço droga IV",
+                  "Faço nifedipina sublingual para normalizar em 30 minutos"
+                ],
+                correct: 1,
+                feedback: "Correto! **PA ≥ 180×120 sem LOA aguda** é urgência (ou pseudocrise por dor/ansiedade). Baixar a PA rápido demais causa isquemia cerebral/renal/coronariana."
+              },
+              rule: "Primeiro separe **Emergência (COM LOA aguda)** de **Urgência (SEM LOA aguda)** e **Pseudocrise** (dor/ansiedade).",
+              branches: [
+                { type: "exception", tag: "COM LOA aguda (EAP, IAM, encefalopatia, dissecção, LRA)", text: "**Emergência hipertensiva:** UTI/sala vermelha + **droga IV titulável** (nitroprussiato, nitroglicerina, esmolol)." },
+                { type: "go", tag: "SEM LOA aguda", text: "**Urgência hipertensiva:** ajuste/reintrodução de terapia **oral**, repouso e reavaliação ambulatorial." },
+                { type: "alert", tag: "Dor intensa / ansiedade / estresse", text: "**Pseudocrise:** trate a dor/ansiedade antes de prescrever anti-hipertensivo." }
+              ],
+              pitfall: "Usar **nifedipina sublingual** — causa queda abrupta e imprevisível da PA (risco de AVE isquêmico e IAM)."
+            },
+            {
+              title: "Quanto baixar na 1ª hora? (E as 2 exceções clássicas!)",
+              question: "Na emergência hipertensiva, a regra é cair até 20–25% da PAM na 1ª hora. Quais situações FOGEM dessa regra?",
+              rule: "**Regra geral:** reduzir **PAM em até 20–25% na 1ª hora** — **exceto** em **dissecção de aorta** e **AVE**.",
+              branches: [
+                { type: "exception", tag: "Exceção 1: Dissecção aguda de aorta", text: "Baixar **rápido e agressivo** (PAS < 120 mmHg e FC < 60 bpm em minutos) — **betabloqueador IV primeiro**, depois vasodilatador." },
+                { type: "alert", tag: "Exceção 2: AVE isquêmico agudo", text: "**Não baixe** a PA a menos que **≥ 220×120 mmHg** (ou **≥ 185×110 mmHg** se candidato a trombólise)." },
+                { type: "go", tag: "Edema agudo de pulmão / SCA", text: "Prefira **nitroglicerina IV** (evite nitroprussiato na isquemia miocárdica pelo roubo coronariano)." }
+              ],
+              why: "Na dissecção, a força de cisalhamento da parede aórtica aumenta a ruptura se você não controlar FC e PA juntas. No AVE isquêmico, a penumbra depende da pressão de perfusão."
+            },
+            {
+              title: "Manutenção crônica e suspeita de HAS secundária",
+              question: "Quando investigar HAS secundária e qual combinação de anti-hipertensivos é PROIBIDA?",
+              rule: "1ª linha: **IECA/BRA**, **BCC diidropiridínico** e **tiazídico**. **Nunca associe IECA + BRA**.",
+              branches: [
+                { type: "exception", tag: "Nunca faça", text: "**IECA + BRA** juntos (risco de hipercalemia, LRA e hipotensão sem benefício adicional)." },
+                { type: "alert", tag: "Sinais de HAS secundária", text: "Início < 30 anos, HAS resistente (≥ 3 drogas incl. diurético), **hipocalemia** → pensar em hiperaldosteronismo; **sopro abdominal** → renovascular; **tríade cefaleia/sudorese/palpitação** → feocromocitoma." }
+              ]
+            }
+          ]
         },
         {
           id: "glomerular",
           keywords: ["nefrótica", "nefrítica", "glomerul", "proteinúria", "hematúria dismórfica", "cilindro hemático", "lesão mínima", "gesf", "iga", "berger", "pós-estreptocócica", "lúpus", "nefrite"],
           specialty: "Nefrologia",
-          primary: "Doenças Glomerulares — Síndrome Nefrótica vs. Nefrítica",
-          secondary: ["Sedimento Urinário (Dismorfismo/Cilindros)", "Complemento Sérico (C3/C4)", "Biopsia Renal", "Hipoalbuminemia e Edema"],
-          concepts: ["Nefrótica: proteinúria > 3,5 g/24h, hipoalbuminemia, edema, hiperlipidemia", "Nefrítica: hematúria dismórfica, cilindros hemáticos, HAS, edema e oligúria", "Consumo de complemento (GNPE, LES, membranoproliferativa, endocardite)", "Risco tromboembólico na síndrome nefrótica"],
+          primary: "Doenças Glomerulares — Nefrótica vs. Nefrítica",
+          secondary: ["Sedimento Urinário", "Consumo de Complemento (C3/C4)", "Biópsia Renal"],
+          concepts: ["Nefrótica: proteinúria > 3,5 g/24h, hipoalbuminemia, edema, hiperlipidemia", "Nefrítica: hematúria dismórfica, cilindros hemáticos, HAS, edema e oligúria", "Consumo de complemento (GNPE, LES, membranoproliferativa, endocardite)"],
           pathophysiology: [
-            "Na síndrome nefrótica, a perda de integridade da barreira de filtração glomerular (podócitos/membrana basal) gera proteinúria maciça, queda da pressão oncótica e edema.",
-            "Na síndrome nefrítica, a deposição de imunocomplexos e a inflamação glomerular rompem capilares (hematúria/cilindros hemáticos) e reduzem a TFG com retenção de sódio e água."
+            "Nefrótica: lesão de podócitos/membrana basal gera perda maciça de proteínas e queda da pressão oncótica.",
+            "Nefrítica: inflamação/imunocomplexos rompem capilares glomerulares (hematúria/cilindros hemáticos) e reduzem a TFG."
           ],
           diagnosis: [
-            "EAS/sedimento urinário + relação proteína/creatinina urinária ou proteinúria de 24h.",
-            "Complemento sérico (C3 e C4), sorologias (HIV, Hep B/C), FAN/anti-DNA e ASLO conforme suspeita.",
-            "Biópsia renal na maioria dos adultos com síndrome nefrótica ou nefrítica atípica/rapidamente progressiva."
+            "EAS/sedimento urinário + proteinúria de 24h (ou P/C urinária).",
+            "Dosar C3/C4, sorologias e FAN/anti-DNA."
           ],
           treatment: [
-            "Medidas nefroprotetoras e antiproteinúricas: IECA ou BRA, restrição de sódio e diuréticos.",
-            "Imunossupressão direcionada conforme histologia e etiologia (ex.: corticoide na doença de lesões mínimas).",
-            "Atenção a complicações: infecções (peritonite espontânea), trombose venosa renal/TEP e dislipidemia."
+            "Nefroproteção antiproteinúrica: IECA/BRA, restrição de sódio e diuréticos.",
+            "Imunossupressão conforme etiologia/biópsia (ex.: corticoide na lesão mínima)."
           ],
           differentials: {
-            "drc": "Evolução crônica com rins diminuídos e perda da diferenciação corticomedular.",
-            "itu": "Piúria e bacteriúria predominantes, sem cilindros hemáticos típicos.",
-            "ic": "Edema com turgência jugular, estertores pulmonares e BNP elevado."
-          }
+            "drc": "Rins reduzidos com perda de diferenciação corticomedular.",
+            "itu": "Piúria e bacteriúria sem cilindros hemáticos."
+          },
+          reasoningSteps: [
+            {
+              title: "Separar Síndrome Nefrótica vs. Nefrítica",
+              question: "Qual achado na urina fecha o diagnóstico sindrômico antes mesmo da biópsia?",
+              check: {
+                options: [
+                  "Hematúria dismórfica + cilindros hemáticos → Nefrótica",
+                  "Proteinúria > 3,5 g/24h + hipoalbuminemia + edema → Nefrótica",
+                  "Leucocitúria + nitrito positivo → Nefrítica"
+                ],
+                correct: 1,
+                feedback: "Exato! **Nefrótica** = perde proteína (> 3,5 g/24h, espuma na urina, hipoalbuminemia, hiperlipidemia). **Nefrítica** = inflamação glomerular (hematúria dismórfica, cilindros hemáticos, HAS, oligúria)."
+              },
+              rule: "Olhe **proteína vs. hemácia dismórfica/HAS** para definir a síndrome.",
+              branches: [
+                { type: "go", tag: "Síndrome Nefrótica", text: "Proteinúria > 3,5 g/24h + hipoalbuminemia + edema + dislipidemia. Atenção a **trombose (TVP/TVR/TEP)** e infecção por encapsulados!" },
+                { type: "alert", tag: "Síndrome Nefrítica", text: "Hematúria dismórfica + **cilindros hemáticos** + **HAS** + edema + queda da TFG." }
+              ]
+            },
+            {
+              title: "Usar o Complemento (C3/C4) para estreitar a causa",
+              question: "Complemento sérico veio **consumido (baixo)**: quais glomerulopatias entram na sua cabeça?",
+              rule: "Em glomerulopatia, **complemento baixo = imunocomplexos ativando a cascata**.",
+              branches: [
+                { type: "go", tag: "C3 baixo (C4 normal) pós-infecção", text: "**GNPE** (pós-estreptocócica): período de latência de 1–3 semanas; C3 normaliza em **6–8 semanas**!" },
+                { type: "exception", tag: "Se C3 continuar baixo > 8 semanas na GNPE", text: "Exceção! Indique **biópsia renal** para afastar glomerulonefrite membranoproliferativa ou lúpus." },
+                { type: "alert", tag: "C3 normal + hematúria sinfaríngea", text: "Pense em **Nefropatia por IgA (Berger)** — ocorre **junto** com a infecção de vias aéreas (sem latência)." }
+              ],
+              why: "Comparar o **tempo de latência** (dias na IgA vs. semanas na GNPE) + o **C3** (normal na IgA vs. baixo na GNPE) resolve a maioria das questões!"
+            },
+            {
+              title: "Quando fazer biópsia renal?",
+              question: "Criança de 4 anos com síndrome nefrótica pura: você já faz biópsia ou trata empiricamente?",
+              rule: "**Adulto** quase sempre biopsia; **criança típica** trata primeiro com corticoide.",
+              branches: [
+                { type: "go", tag: "Criança (1–8 anos) com nefrótica típica", text: "Assuma **Doença de Lesões Mínimas** → inicie **corticoide** sem biópsia inicial." },
+                { type: "exception", tag: "Exceto se corticorresistente, idade atípica ou nefrótica em adulto", text: "Indique **biópsia renal** para guiar imunossupressão." }
+              ]
+            }
+          ]
         },
         {
           id: "itu",
           keywords: ["infecção do trato urinário", "itu", "cistite", "pielonefrite", "bacteriúria", "escherichia coli", "nitrofurantoína", "fosfomicina", "disúria", "giordano"],
           specialty: "Nefrologia / Infectologia",
-          primary: "Infecção do Trato Urinário (Cistite, Pielonefrite e Bacteriúria)",
-          secondary: ["Estratificação Complicada vs. Não Complicada", "Urocultura e EAS", "Antibioticoterapia Empírica", "Bacteriúria Assintomática"],
-          concepts: ["Agente mais comum: Escherichia coli", "Cistite: sintomas baixos sem febre/dor lombar", "Pielonefrite: febre, calafrios, sinal de Giordano", "Indicações estritas de tratar bacteriúria assintomática (gestantes e procedimentos urológicos invasivos)"],
+          primary: "ITU — Cistite, Pielonefrite e Bacteriúria Assintomática",
+          secondary: ["Complicada vs. Não Complicada", "Urocultura", "Bacteriúria Assintomática"],
+          concepts: ["E. coli como agente mais comum", "Cistite: sintomas baixos sem febre/Giordano", "Bacteriúria assintomática: só trata gestante e pré-procedimento urológico invasivo"],
           pathophysiology: [
-            "Ascensão de uropatógenos da flora periuretral (sobretudo E. coli com fímbrias P/tipo 1) pela uretra até a bexiga (cistite) e potencialmente pelve/parênquima renal (pielonefrite).",
-            "Fatores obstrutivos, gestação, diabetes e instrumentação aumentam o risco de complicações e sepse de foco urinário."
+            "Ascensão de uropatógenos da flora periuretral (principalmente E. coli) até bexiga e rins."
           ],
           diagnosis: [
-            "Cistite não complicada em mulher jovem: diagnóstico clínico (urocultura dispensável).",
-            "Pielonefrite, gestante, homem ou ITU complicada: solicitar urocultura antes do antibiótico e considerar exame de imagem se refratário ou obstrução."
+            "Cistite não complicada em mulher jovem: diagnóstico clínico.",
+            "Pielonefrite, gestante, homem ou ITU complicada: urocultura antes do ATB."
           ],
           treatment: [
-            "Cistite não complicada: nitrofurantoína, fosfomicina (dose única) ou SMX-TMP (conforme resistência local).",
-            "Pielonefrite não complicada: fluoroquinolona ou ceftriaxona; internação e terapia IV se sepse, gestação, vômitos ou obstrução.",
-            "Bacteriúria assintomática: NÃO tratar, exceto em gestantes e antes de procedimento urológico com sangramento mucoso."
+            "Cistite: nitrofurantoína, fosfomicina ou SMX-TMP.",
+            "Pielonefrite: quinolona ou ceftriaxona.",
+            "Bacteriúria assintomática: NÃO tratar (exceto gestante e pré-urologia invasiva)."
           ],
           differentials: {
-            "vulvovaginite": "Corrimento vaginal, prurido e disúria externa sem polaciúria importante.",
-            "uretrite": "Secreção uretral e exposição sexual de risco; pensar em gonococo/clamídia.",
+            "vulvovaginite": "Corrimento, prurido e disúria externa.",
             "nefrolitíase": "Dor lombar em cólica com irradiação inguinal e hematúria."
-          }
+          },
+          reasoningSteps: [
+            {
+              title: "Tem sintoma? (Cuidado com a armadilha da urocultura!)",
+              question: "Chegou urocultura com *E. coli* > 100.000 UFC/mL, mas o paciente NÃO tem sintoma algum. Tratar?",
+              check: {
+                options: [
+                  "Sim, sempre tratar para evitar pielonefrite",
+                  "**NÃO tratar**, exceto se for gestante ou antes de procedimento urológico com sangramento mucoso",
+                  "Tratar apenas se for idoso ou diabético"
+                ],
+                correct: 1,
+                feedback: "Exato! Essa é a questão mais clássica de ITU: em idoso, diabético ou sondado sem sintomas, **bacteriúria assintomática não se trata**."
+              },
+              rule: "**Bacteriúria assintomática = NÃO tratar**, **exceto** em **2 situações** clássicas.",
+              branches: [
+                { type: "go", tag: "Idoso, diabético, mulher não gestante, cateterizado", text: "**Não prescreva antibiótico** — aumenta resistência sem benefício clínico." },
+                { type: "exception", tag: "Exceção 1: Gestante", text: "**SEMPRE tratar** (e repetir urocultura de controle) pelo risco de pielonefrite e parto prematuro!" },
+                { type: "exception", tag: "Exceção 2: Procedimento urológico invasivo", text: "Tratar antes de procedimento com risco de sangramento de mucosa (ex.: RTU de próstata)." }
+              ]
+            },
+            {
+              title: "Baixa (cistite) vs. Alta (pielonefrite)",
+              question: "Nitrofurantoína e fosfomicina servem para tratar pielonefrite?",
+              rule: "**NÃO!** Nitrofurantoína e fosfomicina não atingem boa concentração no parênquima renal.",
+              branches: [
+                { type: "go", tag: "Cistite não complicada (sem febre/dor lombar)", text: "Diagnóstico clínico (urocultura dispensável em mulher jovem): **nitrofurantoína (5 dias)** ou **fosfomicina (dose única)**." },
+                { type: "alert", tag: "Pielonefrite (febre, calafrios, sinal de Giordano)", text: "Colha **urocultura antes** do ATB e use **ceftriaxona** ou **fluoroquinolona** (conforme gravidade/resistência)." },
+                { type: "exception", tag: "Se gestante, vômitos, sepse ou obstrução", text: "**Internação + ATB IV** (e imagem para afastar obstrução/abscesso)." }
+              ]
+            }
+          ]
         },
         {
           id: "dm2",
           keywords: ["diabetes", "dm2", "glicemia", "hba1c", "hemoglobina glicada", "metformina", "insulina", "sglt2", "glp-1", "cetoacidose"],
           specialty: "Endocrinologia",
-          primary: "Diabetes Mellitus Tipo 2 — Diagnóstico e Tratamento",
-          secondary: ["Critérios Diagnósticos (SBD/ADA)", "Terapia Inicial e Proteção Cardiorrenal", "Metas Glicêmicas", "Rastreio de Complicações"],
-          concepts: ["HbA1c ≥ 6,5% ou glicemia de jejum ≥ 126 mg/dL (em 2 ocasiões)", "Metformina como primeira linha na ausência de contraindicação (TFGe < 30)", "Análogos de GLP-1 e iSGLT2 em doença cardiovascular, IC ou DRC", "Rastreio de retinopatia, nefropatia e neuropatia"],
+          primary: "Diabetes Mellitus Tipo 2 — Diagnóstico e Conduta",
+          secondary: ["Critérios Diagnósticos", "Proteção Cardiorrenal (iSGLT2 / GLP-1)", "Quando Iniciar Insulina"],
+          concepts: ["HbA1c ≥ 6,5% ou jejum ≥ 126 mg/dL (em 2 ocasiões)", "Metformina como 1ª linha", "iSGLT2 (IC/DRC) e GLP-1 (DCV/peso)"],
           pathophysiology: [
-            "Resistência periférica à insulina associada à disfunção progressiva das células beta pancreáticas resulta em hiperglicemia crônica.",
-            "O estresse oxidativo e a glicação avançada de proteínas desencadeiam lesões microvasculares (retina, glomérulo, nervos) e aceleram a aterosclerose."
+            "Resistência periférica à insulina + disfunção progressiva de células beta pancreáticas."
           ],
           diagnosis: [
-            "Confirmar com 2 exames alterados (exceto se sintomas clássicos + glicemia casual ≥ 200 mg/dL).",
-            "Jejum ≥ 126 mg/dL | HbA1c ≥ 6,5% | TOTG 2h ≥ 200 mg/dL."
+            "Confirmar com 2 exames alterados (ou 1 se sintomas clássicos + glicemia casual ≥ 200 mg/dL)."
           ],
           treatment: [
-            "Mudança de estilo de vida + Metformina (observar TFGe e risco de deficiência de B12).",
-            "Associar iSGLT2 (se IC ou DRC) e/ou análogo de GLP-1 (se doença aterosclerótica ou necessidade de perda ponderal).",
-            "Insulina se sintomas catabólicos, hiperglicemia acentuada (HbA1c > 10% / glicemia ≥ 300 mg/dL) ou falha de esquema otimizado."
+            "MEV + Metformina; somar iSGLT2 (IC/DRC) ou GLP-1 (doença aterosclerótica/obesidade).",
+            "Insulina se sintomas catabólicos, HbA1c > 10% ou glicemia ≥ 300 mg/dL."
           ],
           differentials: {
-            "dm1": "Início geralmente agudo/jovem, magro, tendência à cetoacidose e autoanticorpos positivos.",
-            "glicemia alterada": "Pré-diabetes: jejum 100–125 mg/dL ou HbA1c 5,7–6,4%."
-          }
+            "dm1": "Início agudo/jovem, cetose e autoanticorpos."
+          },
+          reasoningSteps: [
+            {
+              title: "Confirmar DM2 (1 exame vs. 2 exames)",
+              question: "Um único exame alterado fecha diagnóstico de DM2?",
+              rule: "**2 exames alterados**, **exceto** se houver **sintomas clássicos** (poliúria, polidipsia, perda de peso) + **glicemia casual ≥ 200 mg/dL**.",
+              branches: [
+                { type: "go", tag: "Cortes diagnósticos", text: "Jejum **≥ 126 mg/dL** | HbA1c **≥ 6,5%** | TOTG 2h **≥ 200 mg/dL**." },
+                { type: "alert", tag: "Se assintomático", text: "Repita para confirmar (mesmo exame ou outro método)." }
+              ]
+            },
+            {
+              title: "Escolher o remédio pensando em coração e rim (não só glicemia)",
+              question: "Qual classe vai além de baixar glicose e protege contra **IC/DRC** vs. **aterosclerose**?",
+              rule: "**Metformina** é a base (se TFGe ≥ 30), mas **comorbidade define o 2º fármaco**.",
+              branches: [
+                { type: "go", tag: "Se IC ou DRC (albuminúria)", text: "Associe **iSGLT2** (empagliflozina/dapagliflozina) — benefício comprovado independente da HbA1c." },
+                { type: "go", tag: "Se doença aterosclerótica ou obesidade", text: "Prefira **agonista de GLP-1** (semaglutida/liraglutida) ou tirzepatida." },
+                { type: "exception", tag: "Exceção: catabolismo, HbA1c > 10% ou glicemia ≥ 300 mg/dL", text: "Não insista só em comprimido — inicie **insulina**!" }
+              ],
+              pitfall: "Esquecer de checar **TFGe < 30 mL/min** antes de manter metformina (risco de acidose lática)."
+            }
+          ]
         },
         {
           id: "ic_cardio",
-          keywords: ["insuficiência cardíaca", "icfer", "icfep", "fração de ejeção", "bnp", "nt-probnp", "ortopneia", "dpn", "turgência jugular", "cardiopatia congênita", "fallot", "cia", "civ"],
+          keywords: ["insuficiência cardíaca", "icfer", "icfep", "fração de ejeção", "bnp", "nt-probnp", "ortopneia", "dpn", "turgência jugular", "cardiopatia congênita", "fallot", "cia", "civ", "nohria"],
           specialty: "Cardiologia",
-          primary: "Insuficiência Cardíaca e Cardiopatias Estruturais",
-          secondary: ["Perfis Hemodinâmicos (Nohria-Stevenson)", "Fração de Ejeção (ICFEr vs. ICFEP)", "Terapia Modificadora de Mortalidade", "Sinais de Congestão"],
-          concepts: ["Quarteto da ICFEr: IECA/BRA/INRA + Betabloqueador + Espironolactona + iSGLT2", "Perfis A (quente/seco), B (quente/úmido), C (frio/úmido), L (frio/seco)", "Critérios de Framingham e uso de BNP/NT-proBNP", "Shunt E→D (acianóticas) vs. D→E (cianóticas)"],
+          primary: "Insuficiência Cardíaca — Perfis e Terapia",
+          secondary: ["Perfis Nohria-Stevenson", "4 Pilares da ICFEr", "Descompensação Aguda"],
+          concepts: ["Quarteto da ICFEr: ARNI/IECA/BRA + BB + Espironolactona + iSGLT2", "Perfis A, B, C e L"],
           pathophysiology: [
-            "A queda do débito cardíaco ou elevação das pressões de enchimento ativa o SRAA e o sistema nervoso simpático, levando a retenção hidrossalina, vasoconstrição e remodelamento ventricular mal-adaptativo.",
-            "Nas cardiopatias congênitas, o sentido do shunt e a presença de obstrução ao fluxo pulmonar definem o quadro cianótico vs. acianótico."
+            "Ativação neuro-hormonal (SRAA + simpático) promove retenção hidrossalina e remodelamento ventricular mal-adaptativo."
           ],
           diagnosis: [
-            "História (ortopneia, DPN, dispneia aos esforços) + exame físico (B3, estase jugular, estertores, edema).",
-            "BNP/NT-proBNP para apoiar/excluir IC aguda e ecocardiograma para definir fração de ejeção e etiologia."
+            "História + exame físico (B3, estase jugular, estertores) + BNP + ecocardiograma."
           ],
           treatment: [
-            "Congestão aguda (perfil B): diurético de alça IV (furosemida) e vasodilatador se PA permitir.",
-            "ICFEr crônica: iniciar/otimizar os 4 pilares (ARNI/IECA/BRA, betabloqueador específico, antagonista mineralocorticoide e iSGLT2)."
+            "Perfil B (quente/úmido): furosemida IV ± vasodilatador.",
+            "ICFEr crônica: iniciar/otimizar os 4 pilares que reduzem mortalidade."
           ],
           differentials: {
-            "dpoc": "Predomínio de sibilância expiratória, história de tabagismo e BNP normal/baixo.",
-            "pneumonia": "Febre, leucocitose e infiltrado focal mais evidente que congestão bilateral."
-          }
+            "dpoc": "Sibilância expiratória, tabagismo e BNP baixo."
+          },
+          reasoningSteps: [
+            {
+              title: "Classificar o perfil hemodinâmico (Nohria-Stevenson)",
+              question: "Antes de prescrever diurético ou betabloqueador na IC descompensada, o que você checa primeiro?",
+              rule: "Avalie **congestão** (úmido vs. seco) e **perfusão** (quente vs. frio).",
+              branches: [
+                { type: "go", tag: "Perfil B (quente e úmido — mais comum)", text: "**Diurético de alça IV (furosemida)** + vasodilatador (se PA permitir)." },
+                { type: "exception", tag: "Perfil C (frio e úmido — baixa perfusão!)", text: "**Inotrópico (dobutamina)** antes/junto do diurético. **Evite vasodilatador e não inicie betabloqueador!**" },
+                { type: "alert", tag: "Perfil L (frio e seco)", text: "Prova cautelosa de volume (se sem congestão)." }
+              ],
+              pitfall: "Iniciar betabloqueador em paciente descompensado em choque (perfil C) — derruba ainda mais o débito cardíaco!"
+            },
+            {
+              title: "ICFEr crônica: os 4 pilares que salvam vidas",
+              question: "Qual droga na ICFEr alivia edema, mas NÃO reduz mortalidade?",
+              rule: "**Furosemida** alivia sintomas; quem reduz mortalidade são os **4 pilares**: **ARNI/IECA/BRA + Betabloqueador específico + Espironolactona + iSGLT2**.",
+              branches: [
+                { type: "go", tag: "Betabloqueadores com benefício comprovado", text: "Apenas **bisoprolol, carvedilol e succinato de metoprolol**." },
+                { type: "exception", tag: "Quando suspender/reduzir BB na descompensação?", text: "Apenas em **choque cardiogênico/perfil C**, bradicardia grave ou BAV avançado." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "avc",
+          keywords: ["avc", "ave", "acidente vascular", "isquêmico", "hemorrágico", "trombólise", "alteplase", "nihss", "tc de crânio", "penumbra", "trombectomia", "ataque isquêmico"],
+          specialty: "Neurologia",
+          primary: "AVC Agudo — Isquêmico vs. Hemorrágico",
+          secondary: ["TC sem Contraste Primeiro", "Janela de Trombólise", "Controle da PA no AVC"],
+          concepts: ["TC sem contraste obrigatória antes de antitrombótico/trombólise", "Janela alteplase 4,5h; trombectomia até 24h selecionados", "Alvo pressórico diferente se trombólise vs. não trombólise"],
+          pathophysiology: [
+            "Oclusão arterial gera núcleo isquêmico cercado por zona de **penumbra** viável e tempo-dependente."
+          ],
+          diagnosis: [
+            "TC de crânio sem contraste imediata para afastar hemorragia (e glicemia capilar para afastar hipoglicemia!)."
+          ],
+          treatment: [
+            "Isquêmico em janela sem contraindicação: trombólise IV (alteplase) até 4,5h e/ou trombectomia mecânica.",
+            "Hemorragia: controle rigoroso da PA e reversão de anticoagulação."
+          ],
+          differentials: {
+            "hipoglicemia": "Pode mimetizar déficit focal agudo; corrigir imediatamente com glicose IV."
+          },
+          reasoningSteps: [
+            {
+              title: "Glicemia + TC sem contraste ANTES de qualquer droga",
+              question: "Déficit neurológico súbito: você dá AAS na ambulância?",
+              check: {
+                options: [
+                  "Sim, quanto antes der AAS melhor para o cérebro",
+                  "**NÃO!** Primeiro glicemia capilar + **TC de crânio sem contraste** para afastar hemorragia",
+                  "Peço ressonância magnética antes de qualquer conduta"
+                ],
+                correct: 1,
+                feedback: "Nunca dê AAS ou anticoagulante antes da TC sem contraste — se for AVC hemorrágico, você transforma um hematoma em sangramento fatal!"
+              },
+              rule: "**Passo 1 obrigatório:** checar **glicemia capilar** (excluir hipoglicemia) e fazer **TC de crânio sem contraste**.",
+              branches: [
+                { type: "go", tag: "TC sem sangramento (AVC isquêmico)", text: "Cheque **tempo do último momento normal (LKW)** e elegibilidade para reperfusão." },
+                { type: "exception", tag: "TC com sangue (AVC hemorrágico)", text: "**Suspenda/reverta** anticoagulantes e controle PA de forma mais estrita." }
+              ]
+            },
+            {
+              title: "Janela de reperfusão e a regra da PA no AVCi",
+              question: "Paciente com AVCi e PA 205×115 mmHg: você baixa a PA agora ou deixa alta?",
+              rule: "A resposta depende se o paciente **vai ou não trombolisar**!",
+              branches: [
+                { type: "go", tag: "Candidato à trombólise (≤ 4,5h)", text: "Baixar PA para **< 185×110 mmHg** antes do alteplase (e manter < 180×105 por 24h)." },
+                { type: "alert", tag: "NÃO vai trombolisar", text: "**Hipertensão permissiva!** Só reduza se **≥ 220×120 mmHg** (ou outra emergência hipertensiva)." },
+                { type: "exception", tag: "Após trombólise: NÃO dê AAS/heparina por 24h", text: "Aguarde TC de controle em 24h antes de iniciar antiagregação." }
+              ],
+              why: "Na ausência de reperfusão, baixar demais a PA reduz a perfusão colateral da zona de penumbra e aumenta a área de infarto."
+            }
+          ]
+        },
+        {
+          id: "coma",
+          keywords: ["coma", "rebaixamento", "glasgow", "ecg", "anisocoria", "herniação", "encefalopatia", "naloxona", "flumazenil", "morte encefálica"],
+          specialty: "Neurologia / Emergência",
+          primary: "Coma e Alterações da Consciência",
+          secondary: ["Estabilização ABCDE + Glicemia", "Focal vs. Difuso/Tóxico", "Morte Encefálica"],
+          concepts: ["Glasgow ≤ 8 = indicar IOT para proteção de via aérea", "Glicemia capilar imediata antes de imagem", "Diferenciar lesão estrutural focal de causa metabólica/tóxica"],
+          pathophysiology: [
+            "O coma exige lesão bilateral difusa dos hemisférios cerebrais OU comprometimento do sistema reticular ativador ascendente (SRAA) no tronco."
+          ],
+          diagnosis: [
+            "Exame neurológico focado: pupilas, reflexos de tronco, padrão respiratório e resposta motora."
+          ],
+          treatment: [
+            "ABCDE, glicemia capilar (+ tiamina antes da glicose se etilista/desnutrido), naloxona se suspeita de opioide."
+          ],
+          differentials: {
+            "intoxicação": "Pupilas simétricas, sem déficit focal e melhora com antídoto específico."
+          },
+          reasoningSteps: [
+            {
+              title: "Antes da TC: via aérea e causas reversíveis em segundos",
+              question: "Paciente chega em coma (Glasgow 7): qual a sequência imediata?",
+              rule: "**ABCDE + Glicemia capilar imediata.** **Glasgow ≤ 8 = proteger via aérea (IOT).**",
+              branches: [
+                { type: "exception", tag: "Se suspeita de alcoolismo/desnutrição", text: "Administre **tiamina antes (ou junto) da glicose** para evitar encefalopatia de Wernicke." },
+                { type: "go", tag: "Se miose puntiforme + bradipneia", text: "Considere **naloxona** (intoxicação por opioide)." },
+                { type: "alert", tag: "Se anisocoria / sinal focal", text: "Emergência estrutural (herniação!) → **TC urgente** + medidas de HIC." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "neuromuscular",
+          keywords: ["guillain", "barré", "barre", "miastenia", "polineuropatia", "dissociação", "proteino", "citológic", "eletroneuromiografia", "arreflexia", "paralisia flácida", "piridostigmina"],
+          specialty: "Neurologia",
+          primary: "Doenças Neuromusculares — Guillain-Barré vs. Miastenia",
+          secondary: ["Paralisia Flácida Ascendente", "Dissociação Proteico-Citológica", "Junção Neuromuscular"],
+          concepts: ["SGB: fraqueza ascendente + arreflexia + dissociação proteico-citológica", "Miastenia Gravis: fatigabilidade flutuante que melhora com repouso", "SGB: IGIV ou plasmaférese (NÃO corticoide!)"],
+          pathophysiology: [
+            "Na SGB há desmielinização autoimune pós-infecciosa de raízes e nervos periféricos; na Miastenia há anticorpos contra receptores de acetilcolina na placa motora."
+          ],
+          diagnosis: [
+            "Líquor na SGB: proteína alta com celularidade normal (dissociação proteico-citológica). ENMG confirma."
+          ],
+          treatment: [
+            "SGB: IGIV ou plasmaférese + vigilância respiratória (capacidade vital!).",
+            "Miastenia: piridostigmina + imunossupressão; crise miastênica = IGIV/plasmaférese."
+          ],
+          differentials: {
+            "esclerose lateral": "Sinais combinados de neurônio motor superior e inferior."
+          },
+          reasoningSteps: [
+            {
+              title: "SGB vs. Miastenia: o que o exame físico entrega",
+              question: "Qual pista separa **Guillain-Barré** de **Miastenia Gravis** em segundos?",
+              rule: "Olhe **reflexos** e **padrão da fraqueza**.",
+              branches: [
+                { type: "go", tag: "Guillain-Barré", text: "Fraqueza **ascendente e simétrica** + **arreflexia/hiporreflexia** + líquor com **dissociação proteico-citológica**." },
+                { type: "alert", tag: "Miastenia Gravis", text: "**Fatigabilidade** que piora ao longo do dia (ptose, diplopia), **reflexos preservados** e sensibilidade normal." }
+              ]
+            },
+            {
+              title: "A pegadinha clássica de tratamento da SGB",
+              question: "Na Síndrome de Guillain-Barré, corticoide ajuda?",
+              rule: "**NÃO!** Use **Imunoglobulina IV (IGIV)** ou **plasmaférese** — **corticoide não é indicado** na SGB.",
+              branches: [
+                { type: "exception", tag: "Prioridade vital na SGB e crise miastênica", text: "Monitorize **capacidade vital forçada (CVF)** e sinais de fadiga respiratória — não espere a SpO2 cair para entubar!" },
+                { type: "alert", tag: "Na Miastenia: cuidado com drogas proibidas", text: "Evite aminoglicosídeos, fluoroquinolonas e bloqueadores neuromusculares que precipitam crise." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "melanoma",
+          keywords: ["melanoma", "câncer de pele", "carcinoma basocelular", "carcinoma espinocelular", "cbc", "cec", "breslow", "abcde", "biópsia excisional", "sentinela"],
+          specialty: "Dermatologia / Cirurgia",
+          primary: "Câncer de Pele & Melanoma",
+          secondary: ["Regra ABCDE", "Biópsia Excisional vs. Incisional", "Índice de Breslow"],
+          concepts: ["Regra ABCDE (Assimetria, Bordas, Cor, Diâmetro, Evolução)", "Biópsia excisional com margem estreita (1–3 mm) na suspeita de melanoma", "Ampliação de margem guiada pelo índice de Breslow"],
+          pathophysiology: [
+            "Proliferação maligna de melanócitos (melanoma), queratinócitos basais (CBC) ou espinhosos (CEC) associada à radiação UV."
+          ],
+          diagnosis: [
+            "Biópsia excisional com margens estreitas (1–3 mm) é o padrão-ouro para estadiar o Breslow."
+          ],
+          treatment: [
+            "Ampliação de margens conforme espessura de Breslow + pesquisa de linfonodo sentinela se indicado."
+          ],
+          differentials: {
+            "cbc": "Mais comum; pápula perolada com telangiectasias, crescimento lento e raro risco de metástase.",
+            "cec": "Lesão ceratótica/ulcerada em área fotoexposta com risco de metástase."
+          },
+          reasoningSteps: [
+            {
+              title: "Suspeita de melanoma: como biopsiar?",
+              question: "Lesão pigmentada suspeita (ABCDE positivo): já faço ressecção com margem ampla de 2 cm?",
+              rule: "**NÃO!** Primeiro faça **biópsia excisional com margem estreita (1–3 mm)**.",
+              branches: [
+                { type: "go", tag: "Padrão-ouro", text: "Biópsia **excisional** (remove a lesão inteira em profundidade para medir o **índice de Breslow** com precisão)." },
+                { type: "exception", tag: "Exceto se lesão extensa / face / acral", text: "Aceita-se biópsia **incisional** (punch/fuso) na área mais espessa/escura." }
+              ],
+              why: "Uma margem ampla precoce atrapalha a drenagem linfática e inviabiliza a pesquisa correta do linfonodo sentinela!"
+            },
+            {
+              title: "Depois do anatomopatológico: Breslow manda na margem",
+              question: "O que define o tamanho da ampliação cirúrgica e a necessidade de linfonodo sentinela?",
+              rule: "**A espessura (índice de Breslow)** é o principal fator prognóstico e define a margem final.",
+              branches: [
+                { type: "go", tag: "In situ", text: "Margem de **0,5 a 1 cm**." },
+                { type: "alert", tag: "≤ 1 mm / 1–2 mm / > 2 mm", text: "Margens de **1 cm** (≤ 1 mm), **1–2 cm** (1–2 mm) e **2 cm** (> 2 mm). Avaliar sentinela geralmente a partir de **≥ 0,8 mm** (ou com ulceração)." }
+              ]
+            }
+          ]
+        },
+        {
+          id: "epilepsia",
+          keywords: ["epilepsia", "convulsão", "crise epiléptica", "estado de mal", "status epilepticus", "diazepam", "fenitoína", "levetiracetam", "lorazepam", "tônico-clônica"],
+          specialty: "Neurologia / Emergência",
+          primary: "Crises Epilépticas & Estado de Mal Epiléptico",
+          secondary: ["Escalonamento por Tempo (0–5 / 5–20 / 20–40 min)", "Benzodiazepínico Primeiro"],
+          concepts: ["Estado de mal operacional ≥ 5 min de crise contínua", "1ª linha (5–20 min): benzodiazepínico", "2ª linha (20–40 min): fenitoína, valproato ou levetiracetam IV"],
+          pathophysiology: [
+            "Descarga neuronal excessiva e hipersincrônica; se prolongada, causa excitotoxicidade e dano neuronal permanente."
+          ],
+          diagnosis: [
+            "Clínico; investigar glicemia, eletrólitos, infecção, intoxicação e imagem conforme primeiro episódio/sinais focais."
+          ],
+          treatment: [
+            "5–20 min: benzodiazepínico (diazepam IV ou midazolam IM). 20–40 min: anticonvulsivante IV. > 40 min: anestésicos contínuos + IOT."
+          ],
+          differentials: {
+            "síncope": "Perda breve sem período pós-ictal prolongado."
+          },
+          reasoningSteps: [
+            {
+              title: "Cronômetro na mão: cada minuto muda a droga",
+              question: "Paciente convulsionando há 7 minutos: você já começa fenitoína direto?",
+              rule: "**NÃO!** Entre **5 e 20 min**, a **1ª linha é benzodiazepínico** (rápido para cortar a crise).",
+              branches: [
+                { type: "go", tag: "0–5 min", text: "Estabilização (ABC, lateralizar, proteger cabeça, **glicemia capilar**)." },
+                { type: "alert", tag: "5–20 min (1ª linha)", text: "**Diazepam IV** (ou **midazolam IM** se sem acesso venoso!). Pode repetir 1×." },
+                { type: "exception", tag: "20–40 min (2ª linha — se persistiu)", text: "**Fenitoína IV**, **valproato IV** ou **levetiracetam IV**." }
+              ]
+            }
+          ]
         }
       ];
 
@@ -11696,10 +12688,96 @@
         return ["A", "B", "C", "D", "E", "F"].slice(0, (q.options || []).length);
       }
 
+      // Extrai pistas clínicas concretas do enunciado (sem dar spoiler do gabarito!)
+      function extractCaseClues(q) {
+        const stem = String(q.stem || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+        const clues = [];
+
+        const ageM = stem.match(/\b(\d{1,2})\s*(anos|meses|dias)\b/i);
+        if (ageM) clues.push({ text: `Idade: ${ageM[0]}`, alert: false });
+
+        const paM = stem.match(/PA\s*[:=]?\s*(\d{2,3}\s*[x×/]\s*\d{2,3})/i);
+        if (paM) {
+          const sys = parseInt(paM[1], 10);
+          const isAlert = (!isNaN(sys) && (sys < 90 || sys >= 180));
+          clues.push({ text: `PA ${paM[1]}`, alert: isAlert });
+        }
+
+        const fcM = stem.match(/FC\s*[:=]?\s*(\d{2,3})\s*(bpm)?/i);
+        if (fcM) {
+          const fc = parseInt(fcM[1], 10);
+          clues.push({ text: `FC ${fcM[1]} bpm`, alert: !isNaN(fc) && (fc > 100 || fc < 50) });
+        }
+
+        const spo2M = stem.match(/(SpO2|sat(?:uração)?(?:\s*de\s*O2)?)\s*[:=]?\s*(\d{2,3})\s*%/i);
+        if (spo2M) {
+          const sp = parseInt(spo2M[2], 10);
+          clues.push({ text: `SpO2 ${spo2M[2]}%`, alert: !isNaN(sp) && sp < 92 });
+        }
+
+        const frM = stem.match(/FR\s*[:=]?\s*(\d{1,2})\s*(irpm|rpm)?/i);
+        if (frM) {
+          const fr = parseInt(frM[1], 10);
+          clues.push({ text: `FR ${frM[1]} irpm`, alert: !isNaN(fr) && fr >= 24 });
+        }
+
+        if (/(instável|choque|hipotens|rebaixamento|cianose|esforço respiratório|síncope|syncope)/i.test(stem)) {
+          clues.push({ text: "⚠ Possível sinal de alarme/instabilidade", alert: true });
+        }
+        if (/gestante|grávida|semanas de gestação|trimestre/i.test(stem)) {
+          clues.push({ text: "Gestante (atenção a exceções!)", alert: true });
+        }
+        if (/(creatinina|clcr|tfg|drc|renal|insuficiência renal)/i.test(stem)) {
+          clues.push({ text: "Função renal relevante", alert: false });
+        }
+
+        return clues.slice(0, 6);
+      }
+
+      // Gera passos dinâmicos de aprendizagem ativa mesmo quando o tema não está no grafo fixo
+      function buildFallbackSteps(q, primary, focusLabel, clues) {
+        const stem = String(q.stem || "").replace(/<[^>]+>/g, " ").replace(/\s+/g, " ");
+        const clueText = clues.length
+          ? `Observe as pistas objetivas do caso: **${clues.map(c => c.text).join(" · ")}**.`
+          : "Sublinhe mentalmente: **idade/perfil**, **tempo de evolução** (agudo vs. crônico) e **sinais de gravidade**.";
+        const askTrap = /(exceto|incorret|errad|não\s+é|falsa)/i.test(stem);
+
+        return [
+          {
+            title: "Passo 1 — Mapeie o cenário antes de ler as alternativas",
+            question: "Qual é o dado do enunciado que mais restringe suas hipóteses?",
+            rule: clueText,
+            branches: [
+              { type: "go", tag: "O que a questão pede?", text: `Foco identificado: **${focusLabel}**${askTrap ? " (**ATENÇÃO: enunciado com exceção/incorreta!**)" : ""}.` },
+              { type: "alert", tag: "Regra de ouro", text: "Antes de escolher uma letra, forme **uma hipótese própria** e verifique se há sinal de **instabilidade/emergência**." }
+            ],
+            why: "Ler as alternativas cedo demais induz ancoragem cognitiva em distratores plausíveis. Formular a hipótese antes aumenta muito a retenção ativa."
+          },
+          {
+            title: "Passo 2 — Regra geral vs. Exceção",
+            question: `Em "${primary}", existe alguma exceção clássica que muda a conduta de 1ª linha?`,
+            rule: "Toda diretriz clínica segue a lógica **Regra geral → Exceto se…**. Teste se este paciente foge do padrão.",
+            branches: [
+              { type: "go", tag: "Se caso típico e estável", text: "Aplique a **conduta/exame padrão de 1ª linha** para a síndrome." },
+              { type: "exception", tag: "Exceto se houver modificador crítico", text: "Cheque **instabilidade hemodinâmica**, **gestação**, **idade extrema**, **disfunção renal/hepática** ou **contraindicações**." }
+            ]
+          },
+          {
+            title: "Passo 3 — Compare as alternativas em pares",
+            question: "Qual alternativa parece quase certa, mas peca em UM detalhe decisivo?",
+            rule: "Elimine primeiro as opções incompatíveis com o **tempo de evolução**, a **gravidade** ou o **grupo do paciente**. Entre as duas finalistas, pergunte: *qual dado do enunciado justifica uma e invalida a outra?*",
+            branches: [
+              { type: "go", tag: "Para aprofundar este tema", text: "Abra a aba **Diferenciais das alternativas** após confirmar para contrastar cada letra, ou configure **⚙ IA** para gerar uma árvore exclusiva deste enunciado." }
+            ]
+          }
+        ];
+      }
+
       function runLocalAnalysis(q) {
         const stemText = String(q.stem || "").replace(/<[^>]+>/g, " ");
         const optsText = (q.options || []).join(" ");
-        const combined = normalizeText(`${q.module || ""} ${q.topic || ""} ${q.subtopic || ""} ${stemText} ${optsText} ${q.explanation || ""}`);
+        const combined = normalizeText(`${q.module || ""} ${q.topic || ""} ${q.subtopic || ""} ${stemText} ${optsText}`);
+        const clues = extractCaseClues(q);
 
         // Seleciona nó com maior pontuação de aderência contextual
         let bestNode = null;
@@ -11726,7 +12804,6 @@
               ? "Diagnóstico e Propedêutica"
               : "Raciocínio Clínico e Fisiopatologia";
 
-        // Diferenciais aproveitando optionNotes nativas do site (ex.: Dispneia) quando existirem
         const diffs = (q.options || []).map((optText, idx) => {
           const letter = letters[idx] || String(idx + 1);
           const isAnswer = idx === q.correct;
@@ -11763,20 +12840,22 @@
 
           return {
             source: "local",
+            version: 2,
             specialty: bestNode.specialty,
             focus: focusLabel,
             primary,
             secondary,
+            clues,
             concepts: bestNode.concepts,
             pathophysiology: bestNode.pathophysiology,
             diagnosis: bestNode.diagnosis,
             treatment: bestNode.treatment,
+            reasoningSteps: bestNode.reasoningSteps || buildFallbackSteps(q, primary, focusLabel, clues),
             differentials: diffs,
             topicTree: buildTopicTree(primary, secondary, bestNode.concepts, bestNode.pathophysiology, bestNode.diagnosis, bestNode.treatment)
           };
         }
 
-        // Fallback contextual inteligente para qualquer questão dos outros módulos (SUS, Pediatria, Distúrbios Sensoriais, etc.)
         const primary = (q.subtopic && q.subtopic.trim())
           ? `${q.topic || "Tema"} — ${q.subtopic}`
           : (q.topic || q.module || "Conhecimento Clínico");
@@ -11795,9 +12874,7 @@
 
         const patho = [
           `Compreender o mecanismo central de "${primary}" permite diferenciar os achados típicos dos distratores presentes nas alternativas.`,
-          q.explanation
-            ? `Síntese do comentário: ${String(q.explanation).replace(/\s+/g, " ").slice(0, 240)}${String(q.explanation).length > 240 ? "…" : ""}`
-            : "Relacione os sinais, sintomas, fatores de risco e exames citados no enunciado para mapear a cascata fisiopatológica envolvida."
+          "Relacione sinais, sintomas, fatores de risco e exames citados no enunciado para mapear a cascata fisiopatológica envolvida."
         ];
 
         const diag = [
@@ -11812,14 +12889,17 @@
 
         return {
           source: "local",
+          version: 2,
           specialty: q.module || "Clínica Geral",
           focus: focusLabel,
           primary,
           secondary,
+          clues,
           concepts,
           pathophysiology: patho,
           diagnosis: diag,
           treatment: treat,
+          reasoningSteps: buildFallbackSteps(q, primary, focusLabel, clues),
           differentials: diffs,
           topicTree: buildTopicTree(primary, secondary, concepts, patho, diag, treat)
         };
@@ -11831,27 +12911,41 @@
           const cleanStem = String(q.stem || "").replace(/<[^>]+>/g, " ");
           const letters = getQuestionLetters(q);
           const altsText = (q.options || []).map((o, i) => `${letters[i]}) ${o}`).join("\n");
-          const prompt = `Você é um preceptor médico especialista em provas de residência e ENAMED.
-Analise o contexto clínico da questão abaixo (não apenas palavras-chave) e retorne APENAS um JSON válido com as seguintes chaves em português:
+          const prompt = `Você é um preceptor médico focado em **aprendizagem ativa e raciocínio clínico** para provas de residência e ENAMED.
+Em vez de comentários genéricos, construa uma **escada de abas progressivas** ("reasoningSteps") que ensine o aluno a PENSAR passo a passo (no estilo: "antes de X, fazemos Y, exceto se Z").
+NÃO entregue o gabarito logo no passo 1 — guie o raciocínio!
+Retorne APENAS um JSON válido em português com:
 {
-  "specialty": "especialidade médica",
+  "specialty": "especialidade",
   "primary": "assunto principal específico",
-  "secondary": ["assunto secundário 1", "assunto secundário 2", "assunto secundário 3"],
-  "concepts": ["conceito médico 1", "conceito médico 2", "conceito médico 3"],
-  "pathophysiology": ["parágrafo curto de mecanismo fisiopatológico 1", "parágrafo 2"],
-  "diagnosis": ["ponto diagnóstico 1", "ponto diagnóstico 2"],
-  "treatment": ["ponto de conduta/tratamento 1", "ponto 2"],
-  "flow": [
+  "secondary": ["subtema 1", "subtema 2", "subtema 3"],
+  "concepts": ["conceito 1", "conceito 2", "conceito 3"],
+  "pathophysiology": ["parágrafo curto 1", "parágrafo 2"],
+  "diagnosis": ["critério 1", "critério 2"],
+  "treatment": ["conduta 1", "conduta 2"],
+  "reasoningSteps": [
     {
-      "title": "Subtítulo clínico curto e direto",
-      "root": "Regra inicial ou conduta imediata (use **negrito** no ponto-chave)",
+      "title": "Nome curto do passo de decisão (ex.: Anticoagular vs. Trombolisar)",
+      "question": "Pergunta instigante para o aluno pensar ANTES de abrir a aba",
+      "check": {
+        "options": ["opção plausível A", "opção correta B", "opção C"],
+        "correct": 1,
+        "feedback": "Feedback curto explicando o porquê (use **negrito**)"
+      },
+      "rule": "Regra de ouro direta (use **negrito** no ponto-chave)",
       "branches": [
-        { "label": "Condição ou achado", "text": "Conduta ou conclusão objetiva (use **negrito** no essencial)", "tone": "teal" }
-      ]
+        { "type": "go", "tag": "Se estável / regra", "text": "Conduta ou conclusão" },
+        { "type": "exception", "tag": "Exceto se...", "text": "Exceção crítica que muda tudo" },
+        { "type": "alert", "tag": "Atenção / sinal de alarme", "text": "Cuidado importante" }
+      ],
+      "why": "Mecanismo fisiopatológico curto por trás dessa regra",
+      "pitfall": "Armadilha clássica de prova relacionada a esse passo"
     }
   ],
-  "differentials": [{"letter": "A", "rationale": "explicação clínica concisa"}, ...]
+  "differentials": [{"letter": "A", "rationale": "justificativa concisa"}]
 }
+
+Gere entre 3 e 5 "reasoningSteps" progressivos e específicos para esta questão.
 
 Questão (${q.topic || ""} / ${q.subtopic || ""}):
 ${cleanStem}
@@ -11867,7 +12961,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({
               contents: [{ parts: [{ text: prompt }] }],
-              generationConfig: { responseMimeType: "application/json", temperature: 0.25 }
+              generationConfig: { responseMimeType: "application/json", temperature: 0.3 }
             })
           });
           if (!resp.ok) throw new Error("HTTP " + resp.status);
@@ -11887,22 +12981,27 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
             };
           });
 
+          const clues = extractCaseClues(q);
           return {
             source: "ai",
+            version: 2,
             specialty: parsed.specialty || q.topic || "Medicina",
-            focus: "Análise Clínica Contextual (IA)",
+            focus: "Raciocínio Ativo (IA)",
             primary: parsed.primary || q.topic || "Tema principal",
             secondary: Array.isArray(parsed.secondary) ? parsed.secondary : [],
+            clues,
             concepts: Array.isArray(parsed.concepts) ? parsed.concepts : [],
             pathophysiology: Array.isArray(parsed.pathophysiology) ? parsed.pathophysiology : [],
             diagnosis: Array.isArray(parsed.diagnosis) ? parsed.diagnosis : [],
             treatment: Array.isArray(parsed.treatment) ? parsed.treatment : [],
-            flow: Array.isArray(parsed.flow) ? parsed.flow : null,
+            reasoningSteps: Array.isArray(parsed.reasoningSteps) && parsed.reasoningSteps.length
+              ? parsed.reasoningSteps
+              : buildFallbackSteps(q, parsed.primary || q.topic || "Tema", "Raciocínio Clínico", clues),
             differentials: diffs,
             topicTree: buildTopicTree(parsed.primary, parsed.secondary, parsed.concepts, parsed.pathophysiology, parsed.diagnosis, parsed.treatment)
           };
         } catch (err) {
-          eaToast("Falha na IA opcional; usando análise local.");
+          eaToast("Falha na IA opcional; usando trilha local.");
           return null;
         }
       }
@@ -11929,6 +13028,268 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
         }
       }
 
+      function ensureStepMaps(qId) {
+        if (!eaState.openSteps[qId]) eaState.openSteps[qId] = {};
+        if (!eaState.openWhy[qId]) eaState.openWhy[qId] = {};
+        if (!eaState.checkAnswers[qId]) eaState.checkAnswers[qId] = {};
+        if (!eaState.stepStatus[qId]) eaState.stepStatus[qId] = {};
+      }
+
+      function renderActiveReasoningTab(body, q, analysis) {
+        const qId = q.id;
+        ensureStepMaps(qId);
+        const steps = Array.isArray(analysis.reasoningSteps) && analysis.reasoningSteps.length
+          ? analysis.reasoningSteps
+          : buildFallbackSteps(q, analysis.primary, analysis.focus, analysis.clues || []);
+
+        const openMap = eaState.openSteps[qId];
+        const whyMap = eaState.openWhy[qId];
+        const ansMap = eaState.checkAnswers[qId];
+        const stMap = eaState.stepStatus[qId];
+
+        const exploredCount = steps.filter((_, i) => Boolean(openMap[i]) || stMap[i] === "mastered").length;
+        const masteredCount = steps.filter((_, i) => stMap[i] === "mastered").length;
+        const pct = steps.length ? Math.round((exploredCount / steps.length) * 100) : 0;
+
+        // Encontra próximo passo ainda não aberto
+        let nextUnopened = steps.findIndex((_, i) => !openMap[i]);
+
+        const cluesHtml = (analysis.clues && analysis.clues.length)
+          ? `<div class="ea-ar-clues">
+              <span class="ea-ar-clues-label">🔍 Pistas desta questão:</span>
+              ${analysis.clues.map(c => `<span class="ea-ar-clue-chip ${c.alert ? "is-alert" : ""}">${eaEsc(c.text)}</span>`).join("")}
+            </div>`
+          : "";
+
+        const stepsHtml = steps.map((step, i) => {
+          const isOpen = Boolean(openMap[i]);
+          const isWhyOpen = Boolean(whyMap[i]);
+          const status = stMap[i] || "none";
+          const isCurrent = i === nextUnopened;
+          const userChoice = ansMap[i];
+          const hasCheck = step.check && Array.isArray(step.check.options) && step.check.options.length > 0;
+
+          const badgeHtml = status === "mastered"
+            ? `<span class="ea-ar-badge is-mastered">Dominado</span>`
+            : status === "review"
+              ? `<span class="ea-ar-badge is-review">Revisar</span>`
+              : isOpen
+                ? `<span class="ea-ar-badge is-open">Aberta</span>`
+                : `<span class="ea-ar-badge">Toque para pensar</span>`;
+
+          const checkHtml = hasCheck
+            ? `<div class="ea-ar-check">
+                <span class="ea-ar-check-label">⚡ Teste rápido antes de ler a regra</span>
+                <div class="ea-ar-check-opts">
+                  ${step.check.options.map((opt, oi) => {
+                    let cls = "ea-ar-opt-btn";
+                    if (userChoice !== undefined) {
+                      if (oi === step.check.correct) cls += " is-correct";
+                      else if (oi === userChoice) cls += " is-wrong";
+                    }
+                    return `<button type="button" class="${cls}" data-ea-check-step="${i}" data-ea-check-opt="${oi}">${eaBold(opt)}</button>`;
+                  }).join("")}
+                </div>
+                ${userChoice !== undefined
+                  ? `<div class="ea-ar-check-fb ${userChoice === step.check.correct ? "" : "is-wrong"}">${userChoice === step.check.correct ? "<strong>Isso aí!</strong> " : "<strong>Atenção:</strong> "}${eaBold(step.check.feedback || "")}</div>`
+                  : ""}
+              </div>`
+            : "";
+
+          const branchesHtml = (Array.isArray(step.branches) && step.branches.length)
+            ? `<div class="ea-ar-branches">
+                ${step.branches.map(b => {
+                  const bType = b.type === "exception" ? "is-exception" : (b.type === "alert" ? "is-alert" : (b.type === "go" ? "is-go" : ""));
+                  return `<div class="ea-ar-branch ${bType}">
+                    ${b.tag ? `<span class="ea-ar-branch-tag">${eaEsc(b.tag)}</span><br>` : ""}
+                    ${eaBold(b.text)}
+                  </div>`;
+                }).join("")}
+              </div>`
+            : "";
+
+          const pitfallHtml = step.pitfall
+            ? `<div class="ea-ar-pitfall"><strong>⚠ Armadilha de prova:</strong> ${eaBold(step.pitfall)}</div>`
+            : "";
+
+          const whyHtml = step.why
+            ? `<div class="ea-ar-why-wrap">
+                <button type="button" class="ea-ar-why-btn" data-ea-why-step="${i}">${isWhyOpen ? "▾ Esconder por quê (mecanismo)" : "▸ Por quê? (ver fisiopatologia / lógica)"}</button>
+                ${isWhyOpen ? `<div class="ea-ar-why-box">${eaBold(step.why)}</div>` : ""}
+              </div>`
+            : "";
+
+          const hasNext = i < steps.length - 1;
+          const revealRule = !hasCheck || userChoice !== undefined || whyMap[`forceRule_${i}`];
+
+          return `
+            <div class="ea-ar-step ${isOpen ? "is-open" : ""} ${isCurrent ? "is-current" : ""} ${status === "mastered" ? "is-mastered" : ""}">
+              <button type="button" class="ea-ar-step-head" data-ea-toggle-step="${i}" aria-expanded="${isOpen ? "true" : "false"}">
+                <span class="ea-ar-num">${status === "mastered" ? "✓" : i + 1}</span>
+                <span class="ea-ar-head-main">
+                  <span class="ea-ar-step-title-row">
+                    <span class="ea-ar-step-title">${eaEsc(step.title)}</span>
+                    ${badgeHtml}
+                  </span>
+                  ${step.question ? `<p class="ea-ar-think-q"><strong>Pense antes de abrir:</strong> ${eaEsc(step.question)}</p>` : ""}
+                </span>
+                <span class="ea-ar-caret" aria-hidden="true">▼</span>
+              </button>
+              <div class="ea-ar-step-body">
+                ${checkHtml}
+                ${revealRule
+                  ? `<div class="ea-ar-rule">${eaBold(step.rule)}</div>
+                     ${branchesHtml}
+                     ${pitfallHtml}
+                     ${whyHtml}`
+                  : `<div style="display:flex;justify-content:flex-start;">
+                       <button type="button" class="ea-btn-sm" data-ea-show-rule="${i}">Pular teste e mostrar a regra →</button>
+                     </div>`}
+                <div class="ea-ar-step-footer">
+                  <div class="ea-mastery-btns">
+                    <button type="button" class="ea-m-btn ${status === "review" ? "active-review" : ""}" data-ea-rate-step="${i}" data-ea-rate-val="review">Revisar</button>
+                    <button type="button" class="ea-m-btn ${status === "mastered" ? "active-mastered" : ""}" data-ea-rate-step="${i}" data-ea-rate-val="mastered">Entendi ✓</button>
+                  </div>
+                  ${hasNext
+                    ? `<button type="button" class="ea-ar-next-btn" data-ea-open-next="${i + 1}">Abrir passo ${i + 2} →</button>`
+                    : `<span style="font-size:11.5px;color:var(--green);font-weight:700;">Último passo da trilha!</span>`}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        body.innerHTML = `
+          <div class="ea-ar-wrap">
+            <div class="ea-ar-top">
+              <div class="ea-ar-top-left">
+                <span class="ea-ar-kicker">🧭 Trilha de Aprendizagem Ativa · ${eaEsc(analysis.specialty)}</span>
+                <h4 class="ea-ar-title">${eaEsc(analysis.primary)}</h4>
+                <p class="ea-ar-subtitle">Abra uma aba por vez: tente responder mentalmente antes de revelar cada regra e suas exceções.</p>
+              </div>
+              <div class="ea-ar-controls">
+                ${nextUnopened !== -1
+                  ? `<button type="button" class="ea-ar-next-btn" id="eaBtnNextStep">Abrir passo ${nextUnopened + 1} →</button>`
+                  : `<button type="button" class="ea-btn-sm" id="eaBtnResetTrail">↺ Reiniciar</button>`}
+                <button type="button" class="ea-btn-sm" id="eaBtnExpandAll">${exploredCount === steps.length ? "Fechar todas" : "Abrir todas"}</button>
+              </div>
+            </div>
+
+            <div class="ea-ar-progress-row">
+              <span><strong>${exploredCount}/${steps.length}</strong> abas exploradas (${masteredCount} dominadas)</span>
+              <div class="ea-ar-progress-track"><div class="ea-ar-progress-fill" style="width:${pct}%"></div></div>
+              <span><strong>${pct}%</strong></span>
+            </div>
+
+            ${cluesHtml}
+
+            <div class="ea-ar-steps">${stepsHtml}</div>
+
+            <div class="ea-ar-footer-bar">
+              <span>${analysis.source === "ai"
+                ? "✨ Trilha gerada dinamicamente pela IA para esta questão."
+                : "💡 Dica: para gerar uma trilha 100% personalizada por enunciado, configure sua chave em <strong>⚙ IA</strong>."}</span>
+              ${!analysis.source || analysis.source !== "ai"
+                ? (eaState.apiKey
+                    ? `<button type="button" class="ea-btn-sm" id="eaBtnGenAiInline">✨ Gerar com IA</button>`
+                    : `<button type="button" class="ea-btn-sm" id="eaBtnOpenConfigInline">⚙ Configurar IA</button>`)
+                : ""}
+            </div>
+          </div>
+        `;
+
+        // Wire interactive events inside "Entenda o assunto"
+        body.querySelectorAll("[data-ea-toggle-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.eaToggleStep);
+            openMap[idx] = !openMap[idx];
+            renderPanel(false);
+          });
+        });
+
+        body.querySelectorAll("[data-ea-check-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.eaCheckStep);
+            const opt = Number(btn.dataset.eaCheckOpt);
+            ansMap[idx] = opt;
+            openMap[idx] = true;
+            renderPanel(false);
+          });
+        });
+
+        body.querySelectorAll("[data-ea-show-rule]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.eaShowRule);
+            whyMap[`forceRule_${idx}`] = true;
+            renderPanel(false);
+          });
+        });
+
+        body.querySelectorAll("[data-ea-why-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.eaWhyStep);
+            whyMap[idx] = !whyMap[idx];
+            renderPanel(false);
+          });
+        });
+
+        body.querySelectorAll("[data-ea-rate-step]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const idx = Number(btn.dataset.eaRateStep);
+            const val = btn.dataset.eaRateVal;
+            stMap[idx] = stMap[idx] === val ? "none" : val;
+            eaSave();
+            renderPanel(false);
+          });
+        });
+
+        body.querySelectorAll("[data-ea-open-next]").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const nextIdx = Number(btn.dataset.eaOpenNext);
+            openMap[nextIdx] = true;
+            renderPanel(false);
+            const target = body.querySelector(`[data-ea-toggle-step="${nextIdx}"]`);
+            target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          });
+        });
+
+        document.getElementById("eaBtnNextStep")?.addEventListener("click", () => {
+          if (nextUnopened !== -1) {
+            openMap[nextUnopened] = true;
+            renderPanel(false);
+            const target = body.querySelector(`[data-ea-toggle-step="${nextUnopened}"]`);
+            target?.scrollIntoView({ behavior: "smooth", block: "nearest" });
+          }
+        });
+
+        document.getElementById("eaBtnResetTrail")?.addEventListener("click", () => {
+          eaState.openSteps[qId] = {};
+          eaState.openWhy[qId] = {};
+          eaState.checkAnswers[qId] = {};
+          eaState.stepStatus[qId] = {};
+          eaSave();
+          renderPanel(false);
+        });
+
+        document.getElementById("eaBtnExpandAll")?.addEventListener("click", () => {
+          const allOpen = steps.every((_, i) => Boolean(openMap[i]));
+          if (allOpen) {
+            eaState.openSteps[qId] = {};
+          } else {
+            steps.forEach((_, i) => { openMap[i] = true; });
+          }
+          renderPanel(false);
+        });
+
+        document.getElementById("eaBtnGenAiInline")?.addEventListener("click", () => {
+          renderPanel(true);
+        });
+
+        document.getElementById("eaBtnOpenConfigInline")?.addEventListener("click", () => {
+          document.getElementById("eaBtnConfig")?.click();
+        });
+      }
+
       function renderPanel(forceAi = false) {
         const panel = document.getElementById("entendaAssuntoPanel");
         const body = document.getElementById("eaBody");
@@ -11952,7 +13313,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
         }
 
         let analysis = eaState.cache[q.id];
-        if (!analysis) {
+        if (!analysis || (analysis.version !== 2 && !forceAi)) {
           analysis = runLocalAnalysis(q);
           eaState.cache[q.id] = analysis;
         }
@@ -11964,10 +13325,10 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
             if (aiRes) {
               eaState.cache[q.id] = aiRes;
               eaSave();
-              eaToast("Análise contextual aprofundada atualizada!");
+              eaToast("Trilha de raciocínio atualizada via IA!");
               renderPanel(false);
             } else {
-              pill.textContent = "Análise local";
+              pill.textContent = "Trilha local";
               pill.classList.remove("ai");
             }
           });
@@ -11975,131 +13336,13 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
 
         pill.textContent = analysis.source === "ai"
           ? `IA · ${analysis.specialty}`
-          : `Análise local · ${analysis.specialty}`;
+          : `Raciocínio ativo · ${analysis.specialty}`;
         pill.classList.toggle("ai", analysis.source === "ai");
 
         const revealed = isAnswerRevealed(q);
 
         if (eaState.activeTab === "entenda") {
-          const formatFlowText = (raw) => {
-            const safe = eaEsc(String(raw || "").trim());
-            if (!safe) return "";
-            // Respeita **negrito** explícito (ex.: retorno da IA)
-            if (/\*\*[^*]+\*\*/.test(safe)) {
-              return safe.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-            }
-            // Caso contrário, destaca automaticamente a primeira expressão-chave curta
-            const match = safe.match(/^([^,;:.(]{3,56}?(?:\([^)]{1,22}\))?)([,;:]\s+.+)$/);
-            if (match) {
-              return `<strong>${match[1]}</strong>${match[2]}`;
-            }
-            return safe;
-          };
-
-          const splitLabelBody = (raw) => {
-            const text = String(raw || "").trim();
-            const idx = text.indexOf(":");
-            if (idx > 2 && idx <= 58) {
-              const label = text.slice(0, idx).trim();
-              const rest = text.slice(idx + 1).trim();
-              if (rest && !/^\/\//.test(rest)) {
-                return { label, text: rest };
-              }
-            }
-            return { label: "", text };
-          };
-
-          const listToSection = (title, items, tone) => {
-            const clean = (items || []).map(s => String(s || "").trim()).filter(Boolean);
-            if (!clean.length) return null;
-            const parsed = clean.map(splitLabelBody);
-            if (parsed.length === 1) {
-              return { title, root: clean[0], branches: [] };
-            }
-            // Se o primeiro item não tem rótulo "Condição:", ele vira o nó raiz branco do fluxograma
-            if (!parsed[0].label) {
-              return {
-                title,
-                root: parsed[0].text,
-                branches: parsed.slice(1).map(b => ({ label: b.label, text: b.text, tone }))
-              };
-            }
-            // Se todos têm "Condição:", agrupa todos sob ramos limpos com conector lateral
-            return {
-              title,
-              root: "",
-              branches: parsed.map(b => ({ label: b.label, text: b.text, tone }))
-            };
-          };
-
-          const buildSections = (an) => {
-            if (Array.isArray(an.flow) && an.flow.length) {
-              return an.flow
-                .filter(sec => sec && (sec.root || (Array.isArray(sec.branches) && sec.branches.length)))
-                .map(sec => ({
-                  title: sec.title || "Pontos-chave",
-                  root: sec.root || "",
-                  branches: Array.isArray(sec.branches) ? sec.branches.filter(b => b && b.text) : []
-                }));
-            }
-            const out = [];
-            const diagSec = listToSection("Diagnóstico e Propedêutica", an.diagnosis, "teal");
-            const treatSec = listToSection("Conduta e Tratamento", an.treatment, "teal");
-            const pathoSec = listToSection("Mecanismos Fisiopatológicos", an.pathophysiology, "neutral");
-            if (diagSec) out.push(diagSec);
-            if (treatSec) out.push(treatSec);
-            if (pathoSec) out.push(pathoSec);
-            return out;
-          };
-
-          const sections = buildSections(analysis);
-          const flowHtml = sections.map(sec => {
-            const rootHtml = sec.root
-              ? `<div class="ea-flow-root">${formatFlowText(sec.root)}</div>`
-              : "";
-            const branchesHtml = sec.branches.length
-              ? `<div class="ea-flow-branches ${sec.root ? "" : "no-root"}">${sec.branches.map(b => {
-                  const hasLabel = Boolean(b.label && b.label.trim());
-                  const leafCls = b.tone === "neutral" ? "ea-flow-leaf is-neutral" : "ea-flow-leaf";
-                  return `
-                    <div class="ea-flow-branch ${hasLabel ? "" : "no-label"}">
-                      ${hasLabel ? `<div class="ea-flow-branch-label">${eaEsc(b.label)}</div>` : ""}
-                      <div class="${leafCls}">${formatFlowText(b.text)}</div>
-                    </div>
-                  `;
-                }).join("")}</div>`
-              : "";
-            return `
-              <section class="ea-flow-section">
-                <h5 class="ea-flow-section-title">${eaEsc(sec.title)}</h5>
-                ${rootHtml}
-                ${branchesHtml}
-              </section>
-            `;
-          }).join("");
-
-          body.innerHTML = `
-            <div class="ea-flow-card ${eaState.flowExpanded ? "" : "is-collapsed"}" id="eaFlowCard">
-              <button type="button" class="ea-flow-accordion-head" id="eaFlowToggleBtn" aria-expanded="${eaState.flowExpanded ? "true" : "false"}">
-                <span class="ea-flow-caret" aria-hidden="true">▼</span>
-                <span class="ea-flow-head-text">
-                  <span class="ea-flow-main-title">${eaEsc(analysis.primary)}</span>
-                  <span class="ea-flow-main-meta">${eaEsc(analysis.focus)}${analysis.specialty ? ` · ${eaEsc(analysis.specialty)}` : ""}</span>
-                </span>
-              </button>
-              <div class="ea-flow-body">
-                ${flowHtml || `<p class="ea-muted-note" style="margin:0;">Sem pontos estruturados para esta questão.</p>`}
-              </div>
-            </div>
-          `;
-
-          document.getElementById("eaFlowToggleBtn")?.addEventListener("click", () => {
-            eaState.flowExpanded = !eaState.flowExpanded;
-            const card = document.getElementById("eaFlowCard");
-            const btn = document.getElementById("eaFlowToggleBtn");
-            card?.classList.toggle("is-collapsed", !eaState.flowExpanded);
-            btn?.setAttribute("aria-expanded", eaState.flowExpanded ? "true" : "false");
-          });
+          renderActiveReasoningTab(body, q, analysis);
         } else if (eaState.activeTab === "resumo") {
           body.innerHTML = `
             <div class="ea-card highlight" style="margin-bottom:12px;">
@@ -12210,14 +13453,13 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
           renderPanel(true);
         } else {
           renderPanel(false);
-          eaToast("Análise contextual local atualizada!");
+          eaToast("Trilha de raciocínio local atualizada!");
         }
       });
 
       document.getElementById("btnQuickEntenda")?.addEventListener("click", () => {
         eaState.activeTab = "entenda";
         eaState.collapsed = false;
-        eaState.flowExpanded = true;
         eaSave();
         renderPanel(false);
         document.getElementById("entendaAssuntoPanel")?.scrollIntoView({ behavior: "smooth", block: "nearest" });
@@ -12246,7 +13488,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
         eaSave();
         modal?.classList.add("hidden");
         if (eaState.apiKey) {
-          eaToast("Chave salva! Clique em Reanalisar para usar a IA.");
+          eaToast("Chave salva! Clique em Reanalisar para gerar trilha via IA.");
         } else {
           eaToast("Modo local ativo.");
         }
@@ -12256,7 +13498,7 @@ Gabarito: ${letters[q.correct] || "aberto"}`;
         if (e.target === modal) modal.classList.add("hidden");
       });
 
-      // Hook não-invasivo em renderSidebar (chamado sempre que renderWorkspace atualiza a questão)
+      // Hook não-invasivo em renderSidebar
       if (typeof renderSidebar === "function") {
         const _origRenderSidebar = renderSidebar;
         renderSidebar = function() {
